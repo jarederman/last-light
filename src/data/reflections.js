@@ -2,13 +2,6 @@
 // The game itself ends before these notes begin.
 export const reflections = [
   {
-    title: "The three clicks",
-    paragraphs: [
-      "Nell's father gave three taps a meaning before anyone heard them. The spare receiver made the same sound with its microphone unplugged. The recording was worth passing to the search team, but it could not tell Nell whether her father meant to answer.",
-      "We often meet another mind through what it does, without seeing the understanding behind it. Finding out how one reply can be produced changes the evidence. It does not, by itself, tell us what every reply means.",
-    ],
-  },
-  {
     title: "The suggested draft",
     paragraphs: [
       "The replies you chose in the practice calls became ECHO's history. Praise made some kinds of answer more likely to appear beside Nell's call. The suggestion carried that history, even when it sounded like a fresh judgment about her father.",
@@ -16,10 +9,17 @@ export const reflections = [
     ],
   },
   {
+    title: "What would make you change your mind?",
+    paragraphs: [
+      "Last time the Kestrel made it home. Tonight that memory might feel like a reason to say Nell's father is safe. The relay log gives you a different kind of reason: somewhere to ask the search team to look first. Both matter to Nell, in different ways.",
+      "Imagine telling Nell again that you can change your answer. What would you need to hear before you did? What would she need to hear from you to tell why you changed it?",
+    ],
+  },
+  {
     title: "The open line",
     paragraphs: [
-      "If you stay with Nell, she asks for a minute of quiet. Keeping the line open can mean waiting for her to speak first. Think back to what she heard from you. Which parts could have been said to anyone? Which depended on what she had just asked?",
-      "Nell could hear the reply and decide what to do next. She couldn't see who was making the choices. If she called back tomorrow, what could she ask or notice that would change your mind about who understood her tonight?",
+      "If you tell Nell you'll wait for her to speak first, she puts the radio down. When she picks it up again, the line is still open. She has something besides your answer to go on: you did what she asked, when she asked for it.",
+      "Now imagine every station was built to do exactly that when someone asked for quiet. Would knowing how it worked change what you thought happened on that call? What if the next caller asked for something slightly different?",
     ],
   },
 ];

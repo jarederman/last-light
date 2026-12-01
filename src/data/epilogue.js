@@ -16,7 +16,7 @@ export function epilogue(state) {
       ? "Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you."
       : state.finalReply
       ? "Nell leaves with no promise that her father is safe. She knows what you could tell her, and what you could not."
-      : "You never answer the question about her father's safety. Your presence is real; what she should believe about the clicks remains unsaid."
+      : "You never answer the question about her father’s safety. Nell is still waiting for news of the Kestrel."
     : state.accountability === "corrected"
       ? "Nell says, ‘I was holding on to the first thing you said.’ She asks you to tell her straight next time, even if it’s bad news."
       : state.accountability === "insisted"

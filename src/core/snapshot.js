@@ -1,8 +1,8 @@
 // Saved progress and development snapshots share one validator: state is data,
 // never executable code or authored dialogue markup.
-import { phases, evidenceIds, initialState, handoverNotes } from "./state.js?v=natural-transitions-1";
-import { canStand } from "./world.js?v=natural-transitions-1";
-import { quietReplies } from "../data/conversation.js?v=natural-transitions-1";
+import { phases, evidenceIds, initialState, handoverNotes } from "./state.js?v=hold-the-line-1";
+import { canStand } from "./world.js?v=hold-the-line-1";
+import { quietReplies } from "../data/conversation.js?v=hold-the-line-1";
 
 const traits = ["warmth", "caution", "confidence", "help"];
 const object = (value) => value && typeof value === "object" && !Array.isArray(value);
@@ -52,6 +52,9 @@ export function validateSnapshot(input) {
         ? s.closing.reply === null
         : typeof quietReplyId === "string" && Object.hasOwn(quietReplies, quietReplyId);
       assert(s.closing.stayed && validQuietReply, "陪伴回复无效");
+    }
+    if (s.closing.quietPending !== undefined) {
+      assert(s.closing.quietPending === true && quietReplyId === "wait" && s.closing.reply === null, "通话等待状态无效");
     }
     if (s.closing.reply !== null) assert(object(s.closing.reply) && typeof s.closing.reply.text === "string" && typeof s.closing.reply.response === "string", "身份回复无效");
   }

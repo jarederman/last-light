@@ -1,9 +1,9 @@
-import { show, done } from "../ui/dialog.js?v=natural-transitions-1";
-import { t } from "../i18n/index.js?v=natural-transitions-1";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=natural-transitions-1";
-import { reflectionMenu } from "./reflection.js?v=natural-transitions-1";
-import { epilogue } from "../data/epilogue.js?v=natural-transitions-1";
-import { playEffect } from "../audio/sound.js?v=natural-transitions-1";
+import { show, done, capturePanel } from "../ui/dialog.js?v=hold-the-line-1";
+import { t } from "../i18n/index.js?v=hold-the-line-1";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=hold-the-line-1";
+import { reflectionMenu } from "./reflection.js?v=hold-the-line-1";
+import { epilogue } from "../data/epilogue.js?v=hold-the-line-1";
+import { playEffect } from "../audio/sound.js?v=hold-the-line-1";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -267,26 +267,54 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       show("Live terminal · Channel 04", "A little quiet",
         `<p class="record">“${t("Could we be quiet a minute? If I stop talking, I need to know you won’t hang up.")}”</p>`,
         Object.entries(quietReplies).map(([id, { text }]) => ({ text, run: () => {
-          closing.quietReplyId = id;
+          const current = getState().closing;
+          current.quietReplyId = id;
+          if (id === "wait") current.quietPending = true;
           closingQuestion();
         } })));
       return;
     }
-    const quietReply = quietReplies[closing.quietReplyId];
+    if (closing.quietPending) { holdTheLine(); return; }
+    const lead = closing.quietReplyId === "wait"
+      ? "I set the radio down. When I picked it up, you were still here."
+      : quietReplies[closing.quietReplyId]?.response;
     show("Live terminal · Channel 04", "Are you there?",
-      `${quietReply ? `<p class="record">“${t(quietReply.response)}”</p>` : ""}<p>${t(closing.stayed ? "You wait together. Then Nell speaks again, more quietly." : "Before you end the watch, Nell asks one more question.")}</p><p class="record">“${t(presenceQuestion)}”</p>`,
+      `${lead ? `<p class="record">“${t(lead)}”</p>` : `<p>${t("Before you end the watch, Nell asks one more question.")}</p>`}<p class="record">“${t(presenceQuestion)}”</p>`,
       presenceReplies.map((reply) => ({ text: reply.text, run: () => {
         closing.reply = { ...reply };
         closingResponse();
       } })));
   }
 
+  function holdTheLine() {
+    function nellReturns() {
+      const current = getState().closing;
+      if (!current?.quietPending) return;
+      delete current.quietPending;
+      closingQuestion();
+    }
+    show("Live terminal · Channel 04", "Line held open",
+      `<p class="record">“${t(quietReplies.wait.response)}”</p><p class="terminal">${t("CHANNEL 04 · LINE OPEN")}</p>`,
+      [{ text: "Skip the pause", run: nellReturns }], () => {
+        const waitingPanel = capturePanel();
+        globalThis.setTimeout?.(() => {
+          // A close, restart or rewind may have replaced the waiting panel.
+          if (capturePanel() === waitingPanel) nellReturns();
+        }, 3500);
+      });
+  }
+
   function closingResponse() {
     const state = getState();
     const reply = state.closing.reply;
-    const response = state.accountability === "insisted" && reply.id === "listening"
-      ? "You say you can change your answer. When I asked about my dad, you didn’t. What would have made you change it?"
-      : reply.response;
+    let response = reply.response;
+    if (reply.id === "listening") {
+      if (state.accountability === "insisted") {
+        response = "You say you can change your answer. When I asked about my dad, you didn’t. What would have made you change it?";
+      } else if (state.closing.quietReplyId === "wait") {
+        response = "You did wait. I could put the radio down. Did you know why I needed to, or do you always wait when someone asks?";
+      }
+    }
     show("Live terminal · Channel 04", "At the other end",
       `<p class="record">“${t(response)}”</p><p>Nell leaves a little silence after the question. No new instruction appears in the draft field.</p>`,
       [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }, done("Leave the line open")]);

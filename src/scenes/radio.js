@@ -1,6 +1,6 @@
-import { show, done } from "../ui/dialog.js?v=natural-transitions-1";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=natural-transitions-1";
-import { signalTrace } from "../ui/signal.js?v=natural-transitions-1";
+import { show, done } from "../ui/dialog.js?v=hold-the-line-1";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=hold-the-line-1";
+import { signalTrace } from "../ui/signal.js?v=hold-the-line-1";
 
 export function createRadioScene({ getState, mark }) {
   function open() {

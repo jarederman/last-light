@@ -19,7 +19,7 @@ export const deferText = "I need a moment before I answer that.";
 export const quietReplies = {
   open: {
     text: "I’m here. We can keep the line open.",
-    response: "Okay. Just let it be quiet for a bit, then.",
+    response: "Okay. I’ll keep the radio with me a little longer.",
   },
   wait: {
     text: "I’m here. I’ll wait for you to speak first.",
@@ -44,7 +44,7 @@ export const presenceReplies = [
     response: "You do sound like you’re listening. But how would I know? How do I tell real listening from someone who just knows the right thing to say?",
   },
 ];
-export const presenceQuestion = "Can I ask you something weird? When Dad’s radio clicks, I can’t tell what’s on the other end. And you said ‘I’m here.’ Is somebody actually there? Or is that just the station answering?";
+export const presenceQuestion = "When you say ‘I’m here,’ who am I talking to? Is someone at the station, or is this the station talking?";
 
 export const handoverChoices = {
   pattern: ["Three clicks, matching the signal the skipper promised his family.",

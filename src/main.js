@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=natural-transitions-1";
-import { validateSnapshot } from "./core/snapshot.js?v=natural-transitions-1";
-import { learnedRecommendation } from "./core/learning.js?v=natural-transitions-1";
-import { chapters, exercises } from "./data/story.js?v=natural-transitions-1";
-import { handoverChoices } from "./data/conversation.js?v=natural-transitions-1";
-import { interactionPoints, playerStart } from "./data/station.js?v=natural-transitions-1";
-import { canStand, actorScale } from "./core/world.js?v=natural-transitions-1";
-import { distance, findRoute } from "./core/navigation.js?v=natural-transitions-1";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=natural-transitions-1";
-import { creditsMarkup } from "./data/credits.js?v=natural-transitions-1";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=natural-transitions-1";
+import { initialState } from "./core/state.js?v=hold-the-line-1";
+import { validateSnapshot } from "./core/snapshot.js?v=hold-the-line-1";
+import { learnedRecommendation } from "./core/learning.js?v=hold-the-line-1";
+import { chapters, exercises } from "./data/story.js?v=hold-the-line-1";
+import { handoverChoices } from "./data/conversation.js?v=hold-the-line-1";
+import { interactionPoints, playerStart } from "./data/station.js?v=hold-the-line-1";
+import { canStand, actorScale } from "./core/world.js?v=hold-the-line-1";
+import { distance, findRoute } from "./core/navigation.js?v=hold-the-line-1";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=hold-the-line-1";
+import { creditsMarkup } from "./data/credits.js?v=hold-the-line-1";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=hold-the-line-1";
 
-import { createRadioScene } from "./scenes/radio.js?v=natural-transitions-1";
-import { createCallScene } from "./scenes/call.js?v=natural-transitions-1";
-import { createWeather } from "./scenes/weather.js?v=natural-transitions-1";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=natural-transitions-1";
+import { createRadioScene } from "./scenes/radio.js?v=hold-the-line-1";
+import { createCallScene } from "./scenes/call.js?v=hold-the-line-1";
+import { createWeather } from "./scenes/weather.js?v=hold-the-line-1";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=hold-the-line-1";
 
 configureDialog(stopWalking);
 
@@ -699,8 +699,8 @@ export function createDevelopmentAdapter() {
       else if (record.menu === "pause") pause();
       else if (record.menu === "journal") journal();
       else if (record.panel) {
-        const { label, title, body, actions } = record.panel;
-        show(label, title, body, actions); dialog.dataset.menu = record.menu ?? "";
+        const { label, title, body, actions, afterOpen } = record.panel;
+        show(label, title, body, actions, afterOpen); dialog.dataset.menu = record.menu ?? "";
       } else open();
     },
     loadFixture(next) {

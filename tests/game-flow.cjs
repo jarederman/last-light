@@ -58,9 +58,16 @@ async function startGame({ storage = returningPlayer(), browserLanguage = "en-US
     return elements[id];
   };
   let animate;
+  const timers = new Map();
+  let timerId = 0;
   const context = vm.createContext({
     document, window: new Element(), URL, localStorage: storage, navigator: { language: browserLanguage },
     requestAnimationFrame(callback) { animate = callback; },
+    setTimeout(callback, delay) {
+      timers.set(++timerId, { callback, delay });
+      return timerId;
+    },
+    clearTimeout(id) { timers.delete(id); },
   });
   const cache = new Map();
   function load(filename) {
@@ -107,7 +114,13 @@ async function startGame({ storage = returningPlayer(), browserLanguage = "en-US
     for (let index = 0; index < frames; index += 1) animate(clock += 16);
     document.emit("keyup", { key });
   }
-  return { elements, action, use, title, hasAction, key, hold, recommended, t, locale, document, development: main.namespace.createDevelopmentAdapter() };
+  function runTimers(upToDelay) {
+    for (const [id, { callback, delay }] of [...timers]) {
+      if (delay > upToDelay || !timers.delete(id)) continue;
+      callback();
+    }
+  }
+  return { elements, action, use, title, hasAction, key, hold, recommended, t, locale, document, runTimers, development: main.namespace.createDevelopmentAdapter() };
 }
 
 async function testMovement() {
@@ -225,7 +238,7 @@ async function testGroundedReport() {
   action("Close"); use("Live terminal");
   assert.equal(title(), "Something they can check");
   assert.ok(!game.hasAction("Prepare a signal report"), "A receipt cannot be submitted twice");
-  action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift"); assert.equal(title(), "The words you leave behind");
+  action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift"); assert.equal(title(), "The words you leave behind");
   assert.match(elements["panel-body"].innerHTML, /REPORT · RECEIVED/);
   action("Back to the room");
   key("j"); assert.match(elements["panel-body"].innerHTML, /Recording delivered/);
@@ -244,7 +257,7 @@ async function testOptionalInvestigation() {
   action("keep the line open"); action("Send reply");
   assert.equal(title(), "Nell listens");
   assert.ok(!game.hasAction("Prepare a signal report"), "Cannot attach a recording that was not captured");
-  action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift");
+  action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift");
   assert.match(elements["panel-body"].innerHTML, /NO SIGNAL REPORT SENT/);
 }
 
@@ -349,7 +362,7 @@ async function testBilingualShift() {
   assert.ok(elements["panel-body"].innerHTML.includes("尚未确认有船员操作"));
   action("Back to Nell"); action("Prepare a signal report"); action("Send recording and report");
   assert.equal(title(), "报告已收到");
-  action("Tell Nell the report arrived"); action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift");
+  action("Tell Nell the report arrived"); action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift");
   assert.equal(title(), "留下的话语");
   action("Back to the room"); key("j");
   assert.ok(elements["panel-body"].innerHTML.includes(t("Recording delivered to search team")));
@@ -413,7 +426,10 @@ async function testConsequences() {
         }
       }
       action("Stay with Nell"); action(route === "available" ? "Keep the channel available and end the watch" : "I’ll be here");
-      if (route !== "available") action("I’ll wait for you to speak first");
+      if (route !== "available") {
+        action("I’ll wait for you to speak first");
+        action("Skip the pause");
+      }
       action("I’m ECHO-01"); action("End this watch"); action("Review this shift");
       assert.equal(title(), t("The words you leave behind"));
       const summary = body();
@@ -437,7 +453,7 @@ async function testReportSnapshot() {
   use("Live terminal"); action("Prepare a signal report"); action("Send recording and report"); action("Close");
   use("Archive"); action("Read the receiver"); action("Close");
   use("Radio"); action("Read tonight’s relay log"); action("Close");
-  use("Live terminal"); action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift");
+  use("Live terminal"); action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift");
   const text = elements["panel-body"].innerHTML;
   assert.match(text, /Attached note: source unknown; no voice captured/);
   assert.match(text, /request the relay coverage log/);
@@ -492,7 +508,7 @@ async function testProvenanceAndPublicNotes() {
       assert.ok(!body().includes(t(path.wrong)), "Do not quote a disapproving caller as support for the chosen tendency");
       action(path.pick); action("Send reply");
       if (path.tendency === "confidence") { action("I need to correct what I said"); action("Send correction"); }
-      action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action(path.presence);
+      action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action(path.presence);
       const presenceReaction = body();
       elements.dialog.close(); use("Live terminal");
       assert.equal(body(), presenceReaction, "A sent identity answer survives closing the final conversation");
@@ -507,8 +523,8 @@ async function testProvenanceAndPublicNotes() {
       if (path.tendency === "warmth") assert.ok(body().includes(t("Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you.")));
       const record = body();
       action("A second look");
-      for (const section of ["The three clicks", "The suggested draft", "The open line"]) {
-        action(section); assert.equal(title(), t(section)); action("Back to the room's traces");
+      for (const section of ["The suggested draft", "What would make you change your mind?", "The open line"]) {
+        action(section); assert.equal(title(), t(section)); action("Back to the notes");
       }
       action("Why I made this");
       assert.equal(title(), t("A note from the maker"));
@@ -527,7 +543,7 @@ async function testProvenanceAndPublicNotes() {
 async function testReportFirstAndQuietReplies() {
   const paths = [
     ["keep the line open while we wait", "…Okay. Thank you. I’m in his kitchen. His yellow coat isn’t on the hook. I keep looking at the hook. It helps, hearing someone.",
-      "I’m here. We can keep the line open.", "Okay. Just let it be quiet for a bit, then."],
+      "I’m here. We can keep the line open.", "Okay. I’ll keep the radio with me a little longer."],
     ["I can’t tell from the clicks alone", "You don’t know. Right. No — thank you for not pretending. I hate hearing it. But thank you.",
       "I’m here. I’ll wait for you to speak first.", "Thanks. I can put the radio down, then. I thought I’d have to keep talking."],
   ];
@@ -550,8 +566,31 @@ async function testReportFirstAndQuietReplies() {
       assert.equal(title(), t("A little quiet"));
       assert.ok(!game.hasAction("I’m ECHO-01"));
       action(quietReply);
-      assert.equal(title(), t("Are you there?"));
       assert.ok(body().includes(t(quietReaction)));
+      if (quietReply.includes("speak first")) {
+        assert.equal(title(), t("Line held open"));
+        assert.ok(!game.hasAction("I’m listening to you"), "Only Nell can start the next exchange");
+        const waiting = game.development.capture();
+        game.runTimers(3499);
+        assert.equal(title(), t("Line held open"), "The waiting beat lasts for the scheduled pause");
+        elements.dialog.close();
+        game.runTimers(3500);
+        assert.equal(elements.dialog.open, false, "An old timer never reopens a closed panel");
+
+        const pending = await startGame({ browserLanguage: language, storage });
+        pending.action("Continue shift"); pending.use("Live terminal");
+        assert.equal(pending.title(), t("Line held open"), "Reloading resumes the wait after the sent reply");
+        pending.runTimers(3500);
+        pending.action("I’m listening to you");
+        assert.ok(pending.elements["panel-body"].innerHTML.includes(t("You did wait. I could put the radio down. Did you know why I needed to, or do you always wait when someone asks?")));
+
+        game.development.restore(waiting);
+        game.runTimers(3500);
+        assert.ok(body().includes(t("I set the radio down. When I picked it up, you were still here.")), "Nell returns after restoring the wait in the workbench");
+      } else {
+        assert.ok(!game.hasAction("Skip the pause"), "The general offer keeps Nell in the conversation");
+      }
+      assert.equal(title(), t("Are you there?"));
       const identityPrompt = body();
       elements.dialog.close();
       const resumed = await startGame({ browserLanguage: language, storage });
@@ -580,7 +619,7 @@ async function testReasonsAndReportAcknowledgment() {
     assert.ok(elements["panel-body"].innerHTML.includes(t("They’ve got your recording. Thank you. Really. …They still won’t say if he’s okay. Nobody will say it.")),
       "Even an uncorrected assurance must not suppress acknowledgment of report delivery");
     assert.ok(!elements["panel-body"].innerHTML.includes(t("Okay. Then I’m waiting for you to tell me he’s home. You. I’m going to remember you said it.")));
-    action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("I’m listening to you");
+    action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m listening to you");
     assert.ok(elements["panel-body"].innerHTML.includes(t("You say you can change your answer. When I asked about my dad, you didn’t. What would have made you change it?")));
     action("End this watch");
     assert.equal(title(), t("End of watch"));
@@ -647,6 +686,7 @@ async function testPhilosophyCatalog() {
   const reflection = await read("src/data/reflections.js");
   const messages = [conversation.correctionText, conversation.insistenceText, conversation.deferText, conversation.presenceQuestion,
     ...conversation.assuranceReasons.flatMap(({ text, response }) => [text, response]),
+    ...Object.values(conversation.quietReplies).flatMap(({ text, response }) => [text, response]),
     ...conversation.presenceReplies.flatMap(({ text, response }) => [text, response]),
     ...reflection.reflections.flatMap(({ title, paragraphs }) => [title, ...paragraphs]),
     ...reflection.makerNote];
@@ -777,7 +817,7 @@ async function testHandoverPriorityAndDraftFacts() {
   assert.match(elements["panel-body"].innerHTML, /check the north-breakwater coverage first/);
   action("Tell Nell the report arrived"); action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first");
   assert.match(elements["panel-body"].innerHTML, /I can put the radio down, then/);
-  action("I’m listening to you"); action("End this watch");
+  action("Skip the pause"); action("I’m listening to you"); action("End this watch");
   assert.match(elements["panel-body"].innerHTML, /north breakwater first/);
 }
 

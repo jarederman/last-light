@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=natural-transitions-1";
-import { t, translateHtml } from "../i18n/index.js?v=natural-transitions-1";
+import { stopSignal, playEffect } from "../audio/sound.js?v=hold-the-line-1";
+import { t, translateHtml } from "../i18n/index.js?v=hold-the-line-1";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -117,8 +117,8 @@ dialog.addEventListener("cancel", (event) => {
   if (dialog.dataset.menu === "title") event.preventDefault();
 });
 
-export function show(label, title, body, actions) {
-  currentPanel = { label, title, body, actions };
+export function show(label, title, body, actions, afterOpen) {
+  currentPanel = { label, title, body, actions, afterOpen };
   beforeOpen();
   if (!dialog.open) returnFocus = document.activeElement;
   dialog.dataset.menu = "";
@@ -146,6 +146,7 @@ export function show(label, title, body, actions) {
   for (const element of [byId("panel-body"), byId("panel-body").parentElement]) if (element) element.scrollTop = 0;
   applyLayout();
   byId("panel-title").focus();
+  afterOpen?.();
 }
 
 export const close = () => dialog.close();
