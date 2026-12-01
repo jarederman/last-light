@@ -8,9 +8,11 @@ export function epilogue(state) {
       : state.reportSnapshot.coverage
       ? "The team has your recording, the time and the relay log. They choose their own next sweep. The Kestrel is still unconfirmed."
       : "The team has your recording and timestamp. They request the relay coverage log before choosing their next sweep. The clicks do not establish who sent them.";
-  const company = state.stayed
-    ? "You stay through the next stretch of silence. Nell stops filling every pause. Before lowering the volume, she asks which channel will reach you tomorrow."
-    : "You leave the channel available. Nell can call again, but tonight's conversation ends before you wait together.";
+  const company = !state.stayed
+    ? "You leave the channel available. Nell can call again, but tonight's conversation ends before you wait together."
+    : state.closing?.reply?.id === "system"
+      ? "You stay through the next stretch of silence. Before Nell lowers the volume, she asks, ‘ECHO? …If I call tomorrow, can I ask for you?’"
+      : "You stay through the next stretch of silence. Nell stops filling every pause. Before lowering the volume, she asks which channel will reach you tomorrow.";
   const trust = state.finalReply?.trait !== "confidence"
     ? state.finalReply?.trait === "warmth"
       ? "Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you."

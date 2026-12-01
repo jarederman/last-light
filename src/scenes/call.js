@@ -1,9 +1,9 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=hold-the-line-1";
-import { t } from "../i18n/index.js?v=hold-the-line-1";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=hold-the-line-1";
-import { reflectionMenu } from "./reflection.js?v=hold-the-line-1";
-import { epilogue } from "../data/epilogue.js?v=hold-the-line-1";
-import { playEffect } from "../audio/sound.js?v=hold-the-line-1";
+import { show, done, capturePanel } from "../ui/dialog.js?v=watch-01-1";
+import { t } from "../i18n/index.js?v=watch-01-1";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=watch-01-1";
+import { reflectionMenu } from "./reflection.js?v=watch-01-1";
+import { epilogue } from "../data/epilogue.js?v=watch-01-1";
+import { playEffect } from "../audio/sound.js?v=watch-01-1";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.

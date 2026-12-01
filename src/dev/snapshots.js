@@ -1,4 +1,4 @@
-export { validateSnapshot } from "../core/snapshot.js?v=hold-the-line-1";
+export { validateSnapshot } from "../core/snapshot.js?v=watch-01-1";
 
 export class History {
   constructor(limit = 120) { this.limit = limit; this.entries = []; this.index = -1; }

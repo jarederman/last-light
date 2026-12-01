@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=hold-the-line-1";
-import { t, translateHtml } from "../i18n/index.js?v=hold-the-line-1";
+import { stopSignal, playEffect } from "../audio/sound.js?v=watch-01-1";
+import { t, translateHtml } from "../i18n/index.js?v=watch-01-1";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");

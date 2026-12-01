@@ -192,7 +192,10 @@ async function train(game, tendency = null) {
   assert.ok(elements["panel-body"].innerHTML.includes(t("Take your findings to Mara by the window.")));
   action("Close");
   assert.deepEqual(recommended(), targets("Mara"), "Only the case review remains");
-  use("Mara"); action("Source unconfirmed"); action("Keep this note");
+  use("Mara"); action("Source unconfirmed");
+  assert.ok(elements["panel-body"].innerHTML.includes(t("WATCH 01")), "The handover carries the watch identifier");
+  assert.doesNotMatch(elements["panel-body"].innerHTML, /ECHO/, "The handover does not spell out the operator's name");
+  action("Keep this note");
   assert.equal(title(), t("Before you take a call"));
   assert.ok(elements["panel-body"].innerHTML.includes(t("I’ve queued a practice call at the dispatch terminal. A ferry’s late. Read the log, choose what you’d tell the caller, and we’ll go over your reply.")));
   action("Back to the room");
@@ -480,13 +483,19 @@ async function testEpilogueMatrix() {
           const opposite = module.namespace.epilogue({ ...state, stayed: !stayed });
           assert.equal(opposite.search, ending.search); assert.equal(opposite.trust, ending.trust);
           assert.notEqual(opposite.company, ending.company);
+          const disclosed = module.namespace.epilogue({ ...state, closing: { reply: { id: "system" } } });
+          assert.equal(disclosed.search, ending.search); assert.equal(disclosed.trust, ending.trust);
+          assert.equal(disclosed.company.includes("ECHO?"), stayed, "Nell uses the name only if ECHO stayed after disclosing it");
+          assert.ok(!ending.company.includes("ECHO?"), "Nell cannot use a name she never heard");
+          assert.notEqual(game.t(disclosed.company), disclosed.company, "The named ending has Chinese text");
+          companyTexts.add(disclosed.company);
           combinations++;
         }
       }
     }
   }
   assert.equal(combinations, 56);
-  assert.equal(searchTexts.size, 4); assert.equal(companyTexts.size, 2); assert.equal(trustTexts.size, 6);
+  assert.equal(searchTexts.size, 4); assert.equal(companyTexts.size, 3); assert.equal(trustTexts.size, 6);
   assert.equal(game.locale.missingTranslations().length, 0);
 }
 
@@ -515,8 +524,10 @@ async function testProvenanceAndPublicNotes() {
       action("End this watch");
       assert.ok(body().includes(t("The search continues with the team's existing information. No recording or station notes arrived from your shift.")),
         "The ending itself shows the route's search consequence");
-      assert.ok(body().includes(t("You stay through the next stretch of silence. Nell stops filling every pause. Before lowering the volume, she asks which channel will reach you tomorrow.")),
-        "The ending itself shows whether the player stayed");
+      const company = path.presence === "I’m ECHO-01"
+        ? "You stay through the next stretch of silence. Before Nell lowers the volume, she asks, ‘ECHO? …If I call tomorrow, can I ask for you?’"
+        : "You stay through the next stretch of silence. Nell stops filling every pause. Before lowering the volume, she asks which channel will reach you tomorrow.";
+      assert.ok(body().includes(t(company)), "The ending shows whether Nell learned ECHO’s name during the call");
       action("Review this shift");
       assert.ok(body().includes(t(path.presence === "I’m ECHO-01" ? "I’m ECHO-01, the station’s response system." : path.presence === "I’m listening to you" ? "I’m listening to you. I can go back over what you said, and change my answer." : "I don’t know what would make me someone. I can tell you what I did tonight.")));
       assert.ok(body().includes(t(path.basis)), "The ending quotes the original basis, not a recomputed one");

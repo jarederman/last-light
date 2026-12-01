@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=hold-the-line-1";
-import { validateSnapshot } from "./core/snapshot.js?v=hold-the-line-1";
-import { learnedRecommendation } from "./core/learning.js?v=hold-the-line-1";
-import { chapters, exercises } from "./data/story.js?v=hold-the-line-1";
-import { handoverChoices } from "./data/conversation.js?v=hold-the-line-1";
-import { interactionPoints, playerStart } from "./data/station.js?v=hold-the-line-1";
-import { canStand, actorScale } from "./core/world.js?v=hold-the-line-1";
-import { distance, findRoute } from "./core/navigation.js?v=hold-the-line-1";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=hold-the-line-1";
-import { creditsMarkup } from "./data/credits.js?v=hold-the-line-1";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=hold-the-line-1";
+import { initialState } from "./core/state.js?v=watch-01-1";
+import { validateSnapshot } from "./core/snapshot.js?v=watch-01-1";
+import { learnedRecommendation } from "./core/learning.js?v=watch-01-1";
+import { chapters, exercises } from "./data/story.js?v=watch-01-1";
+import { handoverChoices } from "./data/conversation.js?v=watch-01-1";
+import { interactionPoints, playerStart } from "./data/station.js?v=watch-01-1";
+import { canStand, actorScale } from "./core/world.js?v=watch-01-1";
+import { distance, findRoute } from "./core/navigation.js?v=watch-01-1";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=watch-01-1";
+import { creditsMarkup } from "./data/credits.js?v=watch-01-1";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=watch-01-1";
 
-import { createRadioScene } from "./scenes/radio.js?v=hold-the-line-1";
-import { createCallScene } from "./scenes/call.js?v=hold-the-line-1";
-import { createWeather } from "./scenes/weather.js?v=hold-the-line-1";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=hold-the-line-1";
+import { createRadioScene } from "./scenes/radio.js?v=watch-01-1";
+import { createCallScene } from "./scenes/call.js?v=watch-01-1";
+import { createWeather } from "./scenes/weather.js?v=watch-01-1";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=watch-01-1";
 
 configureDialog(stopWalking);
 
@@ -510,7 +510,7 @@ function handover() {
 function handoverReply(id) {
   const [note, reply] = handoverChoices[id];
   show("Mara · Case review", "Mara reads it",
-    `<p class="record">“${t(note)}”</p><p>“${t(reply)}”</p>`, [
+    `<p class="record">“${t(note)}”</p><p class="muted">WATCH 01</p><p>“${t(reply)}”</p>`, [
       { text: "Keep this note", primary: true, run: () => {
         state.handoverNote = id;
         setPhase("lesson");
