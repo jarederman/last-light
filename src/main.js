@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-flow-1";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-flow-1";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-flow-1";
-import { chapters, exercises } from "./data/story.js?v=playtest-flow-1";
-import { handoverChoices } from "./data/conversation.js?v=playtest-flow-1";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-flow-1";
-import { canStand, actorScale } from "./core/world.js?v=playtest-flow-1";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-flow-1";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-flow-1";
-import { creditsMarkup } from "./data/credits.js?v=playtest-flow-1";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-flow-1";
+import { initialState } from "./core/state.js?v=public-philosophy-1";
+import { validateSnapshot } from "./core/snapshot.js?v=public-philosophy-1";
+import { learnedRecommendation } from "./core/learning.js?v=public-philosophy-1";
+import { chapters, exercises } from "./data/story.js?v=public-philosophy-1";
+import { handoverChoices } from "./data/conversation.js?v=public-philosophy-1";
+import { interactionPoints, playerStart } from "./data/station.js?v=public-philosophy-1";
+import { canStand, actorScale } from "./core/world.js?v=public-philosophy-1";
+import { distance, findRoute } from "./core/navigation.js?v=public-philosophy-1";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=public-philosophy-1";
+import { creditsMarkup } from "./data/credits.js?v=public-philosophy-1";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=public-philosophy-1";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-flow-1";
-import { createCallScene } from "./scenes/call.js?v=playtest-flow-1";
-import { createWeather } from "./scenes/weather.js?v=playtest-flow-1";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-flow-1";
+import { createRadioScene } from "./scenes/radio.js?v=public-philosophy-1";
+import { createCallScene } from "./scenes/call.js?v=public-philosophy-1";
+import { createWeather } from "./scenes/weather.js?v=public-philosophy-1";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=public-philosophy-1";
 
 configureDialog(stopWalking);
 
@@ -366,12 +366,12 @@ function confirmExit() {
 function nextStep() {
   if (state.phase !== "archive") return null;
   const has = (id) => state.evidence.has(id);
-  if (!has("tape")) return "Next: listen to the old tape at the Radio, by the left wall.";
-  if (!has("letter")) return "Next: read Nell’s letter in the Archive cabinet, on the right.";
-  if (!has("manual")) return "Next: read the receiver manual in the Archive cabinet.";
-  if (!has("bench") || !has("bench-silent")) return "Next: at the Radio, open the receiver bench. Send a ping with the switch off, then with it on.";
-  if (!has("comparison")) return "Next: on the receiver bench, compare your test with the old tape.";
-  return "Next: tell Mara what you found.";
+  if (!has("tape")) return ["radio", "Next: listen to the old tape at the Radio, by the left wall."];
+  if (!has("letter")) return ["archive", "Next: read Nell’s letter in the Archive cabinet, on the right."];
+  if (!has("manual")) return ["archive", "Next: read the receiver manual in the Archive cabinet."];
+  if (!has("bench") || !has("bench-silent")) return ["radio", "Next: at the Radio, open the receiver bench. Send a ping with the switch off, then with it on."];
+  if (!has("comparison")) return ["radio", "Next: on the receiver bench, compare your test with the old tape."];
+  return ["mara", "Next: tell Mara what you found."];
 }
 
 let hintTimer = null;
@@ -379,13 +379,13 @@ let hintTimer = null;
 // chance; it stays available in the field journal throughout.
 function flashNextStep() {
   const hint = byId("next-step");
-  const step = nextStep();
+  const step = nextStep()?.[1];
   globalThis.clearTimeout?.(hintTimer);
   hint.hidden = true;
   if (!step) return;
   hint.textContent = t(step);
   hintTimer = globalThis.setTimeout?.(() => {
-    if (dialog.open || nextStep() !== step) return;
+    if (dialog.open || nextStep()?.[1] !== step) return;
     hint.hidden = false;
     hintTimer = globalThis.setTimeout?.(() => { hint.hidden = true; }, 8000);
   }, 9000);
@@ -394,7 +394,14 @@ dialog.addEventListener("close", () => { if (state) flashNextStep(); });
 
 function journal() {
   const [chapter, title, chapterObjective] = chapters[state.phase];
-  const objective = nextStep() ? `${t(chapterObjective)}<br>${t(nextStep())}` : chapterObjective;
+  const step = nextStep();
+  const objective = step?.[1] ?? chapterObjective;
+  const actions = [];
+  if (step) {
+    const [station] = step;
+    const label = { radio: "Go to the Radio", archive: "Go to the Archive", mara: "Return to Mara" }[station];
+    actions.push({ text: label, primary: true, run: () => goTo(station) });
+  }
   // Each recorded clue keeps one short fact, so players need not reopen files.
   const items = journalRecords().map(([id, label, fact]) => state.evidence.has(id)
     ? `<li data-done="true">${t(label)}<br><span class="muted">${t(fact)}</span></li>`
@@ -402,7 +409,7 @@ function journal() {
   const note = state.handoverNote ? `<p class="muted">${t("Your handover note")}: “${t(handoverChoices[state.handoverNote][0])}”</p>` : "";
   gameMenu("journal", chapter, "Field journal",
     `<p class="record"><strong>${title}</strong><br>${objective}</p><ol class="notes">${items}</ol>${note}`,
-    [done("Close journal")]);
+    [...actions, done("Close journal")]);
 }
 
 byId("pause-key").addEventListener("click", pause);

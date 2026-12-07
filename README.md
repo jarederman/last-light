@@ -47,8 +47,8 @@ Runtime state is owned by `src/main.js`. Closing a menu or interaction pauses mo
 
 ## Development entry
 
-The default page currently redirects to `dev.html`. The clean player entry is
-always `player.html`; it contains no development controls. Only the workbench
+The homepage opens the public player at `player.html`. The workbench remains
+available at `dev.html`. Only the workbench
 frame (`player.html?dev=1`) loads the message bridge. It accepts commands from
 its same-origin parent only. No credentials or server are needed.
 
@@ -84,7 +84,7 @@ across a reset.
 
 Run `python3 -m http.server 8000` from the repository root, then open `http://localhost:8000`. JavaScript modules require an HTTP server for local play.
 
-Move with **WASD** or the **arrow keys**, and press **E** near an object or NPC. Click the floor to walk, or click an object marker to approach and interact. **J** opens the journal and **Esc** opens the pause menu or closes the current panel. Touch devices have small menu buttons.
+Move with **WASD** or the **arrow keys**, and press **E** near an object or NPC. Click the floor to walk, or click an object marker to approach and interact. **J** opens the journal, which can take you to the next station during the archive investigation. **Esc** opens the pause menu or closes the current panel. Touch devices have small menu buttons.
 
 Open **Settings** from the title or pause menu to select **English** or **简体中文**
 and toggle sound. The browser remembers the language choice. On a first visit,
@@ -155,7 +155,7 @@ the terminal can reopen the frozen recap. Starting a new shift resets it.
 
 The game-flow suite covers the four acceptance routes in both languages, the
 unanswered-question route, report-first ordering, unsent corrections and recap
-stability after exploration. It also checks all 42 modular epilogue combinations
+stability after exploration. It also checks all 56 modular epilogue combinations
 and their Chinese translations. Additional regressions cover all three learned
 tendencies, unapproved habits, reason-specific objections, closing identity
 answers, report acknowledgment after an uncorrected assurance, receiver-before-
@@ -165,8 +165,9 @@ letter ordering, reflection navigation and replay.
 
 The sign-off returns the old signal’s ambiguity to ECHO’s own voice. The watch
 ends quietly before any optional interpretation. Players can then revisit
-three moments from the room and read a short maker's note about the questions
-behind the story. These pages contain no reading list or philosophical score.
+three moments from the room, try a hypothetical follow-up call with two stations,
+and read a short maker's note about the questions behind the story. These pages
+contain no reading list or philosophical score.
 The separate course explanation retains sources for the instructor.
 
 See [docs/philosophy.md](docs/philosophy.md) for the bilingual course explanation,

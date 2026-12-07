@@ -1,4 +1,4 @@
-import { t } from "../i18n/index.js?v=playtest-flow-1";
+import { t } from "../i18n/index.js?v=public-philosophy-1";
 
 export function signalTrace(label, clicks = true) {
   const trace = clicks

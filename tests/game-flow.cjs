@@ -174,10 +174,14 @@ async function train(game, tendency = null) {
   action("What case?"); action("Where do I start?"); action("I'll take a look");
   assert.deepEqual(recommended(), targets("Radio", "Archive"), "Do not suggest Mara before the evidence is ready");
   assert.equal(elements["next-step"].textContent, t("Next: listen to the old tape at the Radio, by the left wall."));
-  use("Radio"); action("Close");
+  key("j"); action("Go to the Radio"); arrive();
+  assert.equal(title(), t("Kestrel recording"));
+  action("Close");
   assert.equal(elements["next-step"].textContent, t("Next: read Nell’s letter in the Archive cabinet, on the right."),
     "Closing a clue names the one next step");
-  use("Archive"); action("Read Nell"); action("Back to the file");
+  key("j"); action("Go to the Archive"); arrive();
+  assert.equal(title(), t("The Kestrel file"));
+  action("Read Nell"); action("Back to the file");
   action("Read the receiver"); action("Close");
   assert.equal(elements["next-step"].textContent, t("Next: at the Radio, open the receiver bench. Send a ping with the switch off, then with it on."));
   assert.deepEqual(recommended(), targets("Radio"));
@@ -543,6 +547,14 @@ async function testProvenanceAndPublicNotes() {
       if (path.tendency === "warmth") assert.ok(body().includes(t("Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you.")));
       const record = body();
       action("A second look");
+      action("Try another call");
+      assert.equal(title(), t("Two stations"));
+      assert.equal(body().split(t("I’ll wait.")).length - 1, 2, "Both stations give the same initial answer");
+      action("Ask for a little longer");
+      assert.equal(title(), t("A different request"));
+      assert.ok(body().includes(t("After one minute, it asks whether Nell is still there.")));
+      assert.ok(body().includes(t("It holds the line in silence until Nell speaks.")));
+      action("Back to the notes");
       for (const section of ["The suggested draft", "What would make you change your mind?", "The open line"]) {
         action(section); assert.equal(title(), t(section)); action("Back to the notes");
       }
@@ -828,8 +840,9 @@ async function testHandoverPriorityAndDraftFacts() {
   action("Close journal");
   use("Radio");
   assert.match(elements["panel-body"].innerHTML, /attach the recording to a signal report at the Terminal/);
-  action("Read tonight’s relay log"); action("Close");
-  use("Live terminal"); action("Compose a reply");
+  action("Read tonight’s relay log"); action("Back to Nell"); game.arrive();
+  assert.equal(title(), "Nell is on the line");
+  action("Compose a reply");
   const draft = elements["panel-body"].innerHTML;
   assert.match(draft, /Known at the station/);
   assert.match(draft, /Your handover note: “Three clicks recorded after a relay ping/);

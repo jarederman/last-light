@@ -4,17 +4,17 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 ## Project statement
 
-*Last Light* is a short browser RPG in which the player takes the night shift at a harbor station and discovers they have been playing ECHO, its automated operator. In the training calls, one caller praises a definite answer while the harbor log is still inconclusive. The player’s choices and the praise they received shape the draft ECHO sees when Nell asks whether her missing father is safe. That mechanic draws on Turing’s learning machines. His imitation game informs Nell’s position on the other end of the line, where she has to judge the responder through conversation.
+In *Last Light* ([play the game](https://jarederman.github.io/last-light/player.html)), the player starts a night shift at a harbor radio station and discovers they’ve been playing ECHO, its automated operator. In one practice call, a caller prefers a definite answer before the harbor confirms it. That feedback can later make ECHO suggest telling Nell that her missing father is safe. When the player sees their own practice reply beside that draft, they have to decide whether a response they helped teach ECHO is one they can stand behind.
 
-Nell can challenge a claim ECHO makes, and the player can reconsider it. The relay log can also change what ECHO asks the search team to do. If the player promises to wait for Nell to speak first, she puts her radio down. The player stays on the line through a brief silence. When Nell returns, she can ask whether ECHO understood why she needed quiet or follows that routine whenever anyone asks. I argue that responsiveness to reasons and requests gives Nell more to judge than a convincing line of dialogue. Whether it is enough for understanding remains open.
+Turing’s learning-machine proposal treats education and feedback as ways to shape how a machine behaves. His imitation game asks what an unseen interlocutor’s conversation can reveal. Nell faces a version of that problem when she asks who is listening. The player knows how the draft was formed. Nell can judge the answer and what follows, including whether ECHO keeps quiet until she speaks again.
 
-Copeland’s account of Searle’s Chinese Room raises the challenge of whether appropriate replies and actions could be produced by following rules without grasping their meaning. Boden’s response asks what changes when we consider how the whole system connects Nell’s request to what it does. Both readings apply to the same exchange. The choices are scripted and made by a human player, which makes attribution part of the thought experiment. An optional reflection asks what could happen on another call that would change the player’s judgment about ECHO.
+In Copeland’s discussion of Searle’s Chinese Room, a person can produce appropriate Chinese answers by manipulating symbols according to rules while understanding no Chinese. Boden questions what that picture leaves out about how a running program’s operations connect to the system’s actions. In an optional second call, two stations say the same thing. Only when Nell changes her request does their behavior differ. That gives her more evidence about how each responds to what she asks, while leaving open whether both behaviors could come from different rules. I want players to ask what would count as understanding and what might change their judgment. The scripted choices let players explore that question from both sides of the line.
 
 ## 中文摘要
 
 《Last Light》是一款面向公众的双语叙事游戏。玩家接下港口信号站的夜班，后来发现自己一直在扮演应答系统 ECHO。练习里的选择和收到的赞许，会影响 ECHO 在内尔真的打来时看到的建议。内尔听得见回答，看不见它是怎么来的。这两个视角分别呼应图灵关于学习机器和模仿游戏的讨论。
 
-玩家可以回应内尔的质疑，改变自己的判断，也可以在她请求安静时等她先开口。内尔回来时，能判断 ECHO 有没有按她的意思做。中文房间的争论就在这通电话里发生：善于回应的系统是否可能一直在按规则办事，还是说请求、判断和行动能在整个系统中连起来，本身就是我们归属理解的理由？游戏最后留给玩家一个可选问题：如果明天再打来，通话里发生什么，会让你改变对 ECHO 的看法？
+玩家可以在内尔请求安静时等她先开口。游戏结束后，有一个可选的假想来电：两个信号站说出同样的话，但内尔换了请求之后，它们的做法不同。Copeland 对 Searle 中文房间的讨论提醒我们，按规则处理符号也能给出得体的答复。Boden 则请我们考虑，运行中的程序怎样把收到的请求和系统实际采取的行动连起来。两种表现给了内尔不同的判断依据。它们是否足以说明谁理解了她，玩家可以自己想。
 
 ## Course readings
 

@@ -1,6 +1,6 @@
-import { show, done } from "../ui/dialog.js?v=playtest-flow-1";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-flow-1";
-import { signalTrace } from "../ui/signal.js?v=playtest-flow-1";
+import { show, done } from "../ui/dialog.js?v=public-philosophy-1";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=public-philosophy-1";
+import { signalTrace } from "../ui/signal.js?v=public-philosophy-1";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open() {
@@ -14,6 +14,7 @@ export function createRadioScene({ getState, mark, goTo }) {
     const actions = [{ text: "Play recording", run: playSignal }];
     if (live) actions.push({ text: "Read tonight’s relay log", run: relayLog });
     actions.push({ text: "Open receiver bench", run: bench });
+    if (state.phase === "investigation") actions.push({ text: "Back to Nell", run: () => goTo("terminal") });
     actions.push(done());
     show(live ? "Radio · Channel 04" : "Radio · Archive tape 07",
       live ? "Tonight’s signal" : "Kestrel recording",
@@ -25,10 +26,12 @@ Captured after the coast station’s relay ping.</p>
   }
 
   function relayLog() {
+    const returningToCall = getState().phase === "investigation";
     mark("coverage");
     show("Radio · Relay log", "A place to check",
       '<p class="terminal">00:17:04 · NORTH BREAKWATER RELAY PING\n00:17:06 · THREE-CLICK RETURN\nCOVERAGE · NORTH BREAKWATER / OUTER APPROACH</p><p>This route narrows where dispatch can check next. It cannot identify the sender or confirm anyone is safe.</p>',
-      [{ text: "Back to the radio", run: open }, done()]);
+      [...(returningToCall ? [{ text: "Back to Nell", primary: true, run: () => goTo("terminal") }] : []),
+        { text: "Back to the radio", run: open }, done()]);
   }
 
   function bench() {

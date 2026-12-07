@@ -1,10 +1,10 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-flow-1";
-import { t } from "../i18n/index.js?v=playtest-flow-1";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-flow-1";
-import { reflectionMenu } from "./reflection.js?v=playtest-flow-1";
-import { epilogue } from "../data/epilogue.js?v=playtest-flow-1";
-import { exercises } from "../data/story.js?v=playtest-flow-1";
-import { playEffect } from "../audio/sound.js?v=playtest-flow-1";
+import { show, done, capturePanel } from "../ui/dialog.js?v=public-philosophy-1";
+import { t } from "../i18n/index.js?v=public-philosophy-1";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=public-philosophy-1";
+import { reflectionMenu } from "./reflection.js?v=public-philosophy-1";
+import { epilogue } from "../data/epilogue.js?v=public-philosophy-1";
+import { exercises } from "../data/story.js?v=public-philosophy-1";
+import { playEffect } from "../audio/sound.js?v=public-philosophy-1";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
