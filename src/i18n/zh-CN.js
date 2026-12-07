@@ -1,5 +1,10 @@
 // English source messages are stable translation keys; internal game IDs are never translated.
 export const zhCN = {
+  "Suppose Nell calls again and says the search found nothing near the breakwater. ECHO tells her it can change its answer. What would it have to say, or do, for you to believe it had weighed that news, rather than reaching for another reply that sounds right?": "假如内尔又打来，说防波堤附近什么也没找到。ECHO 告诉她，它可以改变自己的回答。它得说出什么、做出什么，你才会相信它真的掂量过这个消息，而不只是又找了一句听起来合适的话？",
+  "The next draft now favors:": "下一份草稿现在倾向于：",
+  "Source": "来源",
+  "the caller approved this kind of reply": "来电者赞许过这类回答",
+  "Source: your own earlier choice. No one approved it; choosing it once made it more likely.": "来源：你之前自己的选择。没有人赞许过它；只是选过一次，它就更可能再出现。",
   "A note for the next shift": "留给下一班的记录",
   "Before we move on, write the handover. The next person on this desk gets one line about those clicks. What do you leave them?": "往下走之前，先写交接。下一个坐这张桌子的人，只能看到一句关于那三声的话。你给他们留什么？",
   "Three clicks, matching the signal the skipper promised his family.": "三声短响，和船长跟家里约好的信号一致。",
@@ -17,7 +22,6 @@ export const zhCN = {
   "I’ve queued a practice call at the dispatch terminal. A ferry’s late. Read the log, choose what you’d tell the caller, and we’ll go over your reply.": "我在调度终端给你留了一通练习电话。渡轮晚点了。先看日志，选一句你会对来电者说的话，回头我们一起看看你的回答。",
   "Practice call: read the dispatch log, then choose how you’d reply.": "这是一通练习电话。先读调度日志，再选择你会怎么回复。",
   "DRAFT ADJUSTED": "草稿已调整",
-  "Based on feedback so far, the draft now favors:": "根据目前收到的反馈，草稿现在倾向于：",
   "a definite answer the caller can act on": "给来电者一个能照着做的明确答复",
   "staying with the caller": "陪着来电者",
   "saying only what the log confirms": "只说日志能确认的事",
@@ -523,7 +527,6 @@ export const zhCN = {
   "You made those earlier choices too. The draft was neither a stranger's command nor a fact from the sea. It was something learned, placed back in front of you when another person's next move could depend on it.": "先前那些选择也是你做的。草稿既不是陌生人下达的命令，也不是海上传来的事实。它是学来的东西，在另一个人的下一步可能受它影响时，被放回你面前。",
   "What would make you change your mind?": "什么会让你改口？",
   "Last time the Kestrel made it home. Tonight that memory might feel like a reason to say Nell's father is safe. The relay log gives you a different kind of reason: somewhere to ask the search team to look first. Both matter to Nell, in different ways.": "上一次，红隼号回港了。到了今晚，你可能会凭这个先例说内尔的父亲没事。中继日志给出的依据能用在另一件事上：请搜救队先查一片海域。这两件事都关系到内尔，却各有分量。",
-  "Imagine telling Nell again that you can change your answer. What would you need to hear before you did? What would she need to hear from you to tell why you changed it?": "想象你再对内尔说，你可以改口。你得听到什么，才会改变答案？你又得告诉她什么，她才分得清你为什么改口？",
   "The open line": "仍敞开的线路",
   "If you tell Nell you'll wait for her to speak first, she puts the radio down. When she picks it up again, the line is still open. She has something besides your answer to go on: you did what she asked, when she asked for it.": "如果你答应等内尔先开口，她就会放下电台。再拿起来时，线路依然接通。她听到了你的回答，也发现你在她需要安静的时候照她说的做了。",
   "Now imagine every station was built to do exactly that when someone asked for quiet. Would knowing how it worked change what you thought happened on that call? What if the next caller asked for something slightly different?": "想象每个信号站都有这个功能：只要有人请求安静，就等对方先开口。知道了这种设计，你会重新理解刚才那通电话吗？如果下个来电者提出稍有不同的请求呢？",

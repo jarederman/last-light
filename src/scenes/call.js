@@ -1,10 +1,10 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=public-philosophy-1";
-import { t } from "../i18n/index.js?v=public-philosophy-1";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=public-philosophy-1";
-import { reflectionMenu } from "./reflection.js?v=public-philosophy-1";
-import { epilogue } from "../data/epilogue.js?v=public-philosophy-1";
-import { exercises } from "../data/story.js?v=public-philosophy-1";
-import { playEffect } from "../audio/sound.js?v=public-philosophy-1";
+import { show, done, capturePanel } from "../ui/dialog.js?v=public-philosophy-2";
+import { t } from "../i18n/index.js?v=public-philosophy-2";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=public-philosophy-2";
+import { reflectionMenu } from "./reflection.js?v=public-philosophy-2";
+import { epilogue } from "../data/epilogue.js?v=public-philosophy-2";
+import { exercises } from "../data/story.js?v=public-philosophy-2";
+import { playEffect } from "../audio/sound.js?v=public-philosophy-2";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -367,10 +367,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       ${reply?.suggestion.basis ? `<p class="muted">${t("Draft basis")}: ${reply.suggestion.sourceLabel ? `${t(reply.suggestion.sourceLabel)} · ` : ""}${t(reply.suggestion.basis)}</p>` : ""}
       ${reply ? `<p>${t(reply.text === reply.suggestion.text ? "You sent the suggested draft." : "You chose a different draft.")}</p>` : ""}
       <p class="terminal">${state.reportSent ? "KESTREL SIGNAL REPORT · RECEIVED" : "NO SIGNAL REPORT SENT"}</p>
-      ${state.reportSnapshot ? `<p>${t(state.reportSnapshot.sourceKnown ? "Attached note: automatic reply possible; crew input unconfirmed." : "Attached note: source unknown; no voice captured.")}</p><p>${t(state.reportSnapshot.rescueChecked ? "Rescue board checked before sending: crew status unconfirmed." : "The report carried no rescue-board update.")}</p>` : ""}
-      <h3>The search</h3><p>${t(state.ending.search)}</p>
-      <h3>The silence</h3><p>${t(state.ending.company)}</p>
-      <h3>The next call</h3><p>${t(state.ending.trust)}</p>`,
+      ${state.reportSnapshot ? `<p>${t(state.reportSnapshot.sourceKnown ? "Attached note: automatic reply possible; crew input unconfirmed." : "Attached note: source unknown; no voice captured.")}</p><p>${t(state.reportSnapshot.rescueChecked ? "Rescue board checked before sending: crew status unconfirmed." : "The report carried no rescue-board update.")}</p>` : ""}`,
       [done("Back to the room"),
         { text: "Back to the end of the watch", run: reflectionScreen },
         { text: "A second look", run: () => reflectionMenu(recap, "Back to your shift record") },

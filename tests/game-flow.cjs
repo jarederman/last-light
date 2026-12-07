@@ -469,12 +469,15 @@ async function testReportSnapshot() {
   use("Live terminal"); action("Prepare a signal report"); action("Send recording and report"); action("Close");
   use("Archive"); action("Read the receiver"); action("Close");
   use("Radio"); action("Read tonight’s relay log"); action("Close");
-  use("Live terminal"); action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift");
+  use("Live terminal"); action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch");
+  const ending = elements["panel-body"].innerHTML;
+  assert.match(ending, /request the relay coverage log/);
+  assert.doesNotMatch(ending, /north breakwater first/,
+    "Investigation after delivery must not be silently attached to an old report");
+  action("Review this shift");
   const text = elements["panel-body"].innerHTML;
   assert.match(text, /Attached note: source unknown; no voice captured/);
-  assert.match(text, /request the relay coverage log/);
-  assert.doesNotMatch(text, /north breakwater first/,
-    "Investigation after delivery must not be silently attached to an old report");
+  assert.doesNotMatch(text, /request the relay coverage log/, "The recap does not repeat the end of watch");
 }
 
 async function testEpilogueMatrix() {
@@ -541,10 +544,10 @@ async function testProvenanceAndPublicNotes() {
         ? "You stay through the next stretch of silence. Before Nell lowers the volume, she asks, ‘ECHO? …If I call tomorrow, can I ask for you?’"
         : "You stay through the next stretch of silence. Nell stops filling every pause. Before lowering the volume, she asks which channel will reach you tomorrow.";
       assert.ok(body().includes(t(company)), "The ending shows whether Nell learned ECHO’s name during the call");
+      if (path.tendency === "warmth") assert.ok(body().includes(t("Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you.")));
       action("Review this shift");
       assert.ok(body().includes(t(path.presence === "I’m ECHO-01" ? "I’m ECHO-01, the station’s response system." : path.presence === "I’m listening to you" ? "I’m listening to you. I can go back over what you said, and change my answer." : "I don’t know what would make me someone. I can tell you what I did tonight.")));
       assert.ok(body().includes(t(path.basis)), "The ending quotes the original basis, not a recomputed one");
-      if (path.tendency === "warmth") assert.ok(body().includes(t("Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you.")));
       const record = body();
       action("A second look");
       action("Try another call");
@@ -824,7 +827,11 @@ async function testHandoverPriorityAndDraftFacts() {
   for (const choice of ["ferry should be", "unsettling", "Go ahead"]) {
     use("Terminal");
     if (choice === "ferry should be") assert.match(elements["panel-body"].innerHTML, /Practice call: read the dispatch log/);
-    if (choice === "Go ahead") assert.match(elements["panel-body"].innerHTML, /DRAFT ADJUSTED/, "Earlier feedback visibly shapes the next draft");
+    if (choice === "unsettling") assert.match(elements["panel-body"].innerHTML, /Source: your own earlier choice\. No one approved it/, "An unapproved habit is not presented as feedback");
+    if (choice === "Go ahead") {
+      assert.match(elements["panel-body"].innerHTML, /DRAFT ADJUSTED/, "Earlier feedback visibly shapes the next draft");
+      assert.match(elements["panel-body"].innerHTML, /Source: Trial · Caller 01 · the caller approved this kind of reply/);
+    }
     action(choice);
     if (choice === "ferry should be") assert.match(elements["panel-body"].innerHTML, /two more practice calls at this terminal/);
     if (choice === "Go ahead") assert.match(elements["panel-body"].innerHTML, /Find Mara by the window/);

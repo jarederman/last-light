@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=public-philosophy-1";
-import { validateSnapshot } from "./core/snapshot.js?v=public-philosophy-1";
-import { learnedRecommendation } from "./core/learning.js?v=public-philosophy-1";
-import { chapters, exercises } from "./data/story.js?v=public-philosophy-1";
-import { handoverChoices } from "./data/conversation.js?v=public-philosophy-1";
-import { interactionPoints, playerStart } from "./data/station.js?v=public-philosophy-1";
-import { canStand, actorScale } from "./core/world.js?v=public-philosophy-1";
-import { distance, findRoute } from "./core/navigation.js?v=public-philosophy-1";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=public-philosophy-1";
-import { creditsMarkup } from "./data/credits.js?v=public-philosophy-1";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=public-philosophy-1";
+import { initialState } from "./core/state.js?v=public-philosophy-2";
+import { validateSnapshot } from "./core/snapshot.js?v=public-philosophy-2";
+import { learnedRecommendation } from "./core/learning.js?v=public-philosophy-2";
+import { chapters, exercises } from "./data/story.js?v=public-philosophy-2";
+import { handoverChoices } from "./data/conversation.js?v=public-philosophy-2";
+import { interactionPoints, playerStart } from "./data/station.js?v=public-philosophy-2";
+import { canStand, actorScale } from "./core/world.js?v=public-philosophy-2";
+import { distance, findRoute } from "./core/navigation.js?v=public-philosophy-2";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=public-philosophy-2";
+import { creditsMarkup } from "./data/credits.js?v=public-philosophy-2";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=public-philosophy-2";
 
-import { createRadioScene } from "./scenes/radio.js?v=public-philosophy-1";
-import { createCallScene } from "./scenes/call.js?v=public-philosophy-1";
-import { createWeather } from "./scenes/weather.js?v=public-philosophy-1";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=public-philosophy-1";
+import { createRadioScene } from "./scenes/radio.js?v=public-philosophy-2";
+import { createCallScene } from "./scenes/call.js?v=public-philosophy-2";
+import { createWeather } from "./scenes/weather.js?v=public-philosophy-2";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=public-philosophy-2";
 
 configureDialog(stopWalking);
 
@@ -522,7 +522,7 @@ function handover() {
 function handoverReply(id) {
   const [note, reply] = handoverChoices[id];
   show("Mara · Case review", "Mara reads it",
-    `<p class="record">“${t(note)}”</p><p class="muted">WATCH 01</p><p>“${t(reply)}”</p>`, [
+    `<p class="record">“${t(note)}”<br><span class="muted">— ${t("WATCH 01")}</span></p><p>“${t(reply)}”</p>`, [
       { text: "Keep this note", primary: true, run: () => {
         state.handoverNote = id;
         setPhase("lesson");
@@ -598,8 +598,11 @@ const tendencyLabels = {
 function exercise(index) {
   const call = exercises[index];
   const prompt = index === 0 ? "<p class=\"muted\">Practice call: read the dispatch log, then choose how you’d reply.</p>" : "";
-  const learned = index > 0 ? suggestion() : null;
-  const adjusted = learned ? `<p class="terminal">${t("DRAFT ADJUSTED")}\n${t("Based on feedback so far, the draft now favors:")} ${t(tendencyLabels[learned])}</p>` : "";
+  const learned = index > 0 ? recommendation() : null;
+  const source = learned?.kind === "approval"
+    ? `${t("Source")}: ${t(learned.sourceLabel)} · ${t("the caller approved this kind of reply")}`
+    : t("Source: your own earlier choice. No one approved it; choosing it once made it more likely.");
+  const adjusted = learned?.trait ? `<p class="terminal">${t("DRAFT ADJUSTED")}\n${t("The next draft now favors:")} ${t(tendencyLabels[learned.trait])}\n${source}</p>` : "";
   show(call.label, call.title, `<p class="record">${call.request}</p><p class="muted">${call.fact}</p>${prompt}${adjusted}`, [
     ...replyOptions(call.options, (option) => trainingFeedback(index, option)),
     done("Come back later"),
