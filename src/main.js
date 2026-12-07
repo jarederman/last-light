@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=public-philosophy-4";
-import { validateSnapshot } from "./core/snapshot.js?v=public-philosophy-4";
-import { learnedRecommendation } from "./core/learning.js?v=public-philosophy-4";
-import { chapters, exercises } from "./data/story.js?v=public-philosophy-4";
-import { handoverChoices } from "./data/conversation.js?v=public-philosophy-4";
-import { interactionPoints, playerStart } from "./data/station.js?v=public-philosophy-4";
-import { canStand, actorScale } from "./core/world.js?v=public-philosophy-4";
-import { distance, findRoute } from "./core/navigation.js?v=public-philosophy-4";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=public-philosophy-4";
-import { creditsMarkup } from "./data/credits.js?v=public-philosophy-4";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=public-philosophy-4";
+import { initialState } from "./core/state.js?v=playtest-round-1";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-1";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-1";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-1";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-1";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-1";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-1";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-1";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-1";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-1";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-1";
 
-import { createRadioScene } from "./scenes/radio.js?v=public-philosophy-4";
-import { createCallScene } from "./scenes/call.js?v=public-philosophy-4";
-import { createWeather } from "./scenes/weather.js?v=public-philosophy-4";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=public-philosophy-4";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-1";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-1";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-1";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-1";
 
 configureDialog(stopWalking);
 
@@ -293,6 +293,10 @@ function leaveInstructions() {
 
 function instructions(origin) {
   instructionsOrigin = origin;
+  if (!instructionsSeen) {
+    instructionsSeen = true;
+    try { globalThis.localStorage?.setItem(instructionsSeenKey, "1"); } catch { /* Remember for this session only. */ }
+  }
   gameMenu("instructions", "SIGNAL HOUSE", "Instructions",
     '<p class="record">WASD / arrows · Move<br>E · Interact<br>J · Field journal<br>Esc · Pause</p><p>You can also click the floor to walk or select an object marker.</p>' + orientationHint,
     [{ text: { title: "Back to title", pause: "Back to pause menu", start: "Start the shift" }[origin], run: leaveInstructions, primary: origin === "start" }]);
@@ -367,8 +371,8 @@ function nextStep() {
   if (state.phase !== "archive") return null;
   const has = (id) => state.evidence.has(id);
   if (!has("tape")) return ["radio", "Next: listen to the old tape at the Radio, by the left wall."];
-  if (!has("letter")) return ["archive", "Next: read Nell’s letter in the Archive cabinet, on the right."];
-  if (!has("manual")) return ["archive", "Next: read the receiver manual in the Archive cabinet."];
+  if (!has("letter")) return ["archive", "Next: read Nell’s letter at the Archive desk, on the right."];
+  if (!has("manual")) return ["archive", "Next: read the receiver manual at the Archive desk."];
   if (!has("bench") || !has("bench-silent")) return ["radio", "Next: at the Radio, open the receiver bench. Send a ping with the switch off, then with it on."];
   if (!has("comparison")) return ["radio", "Next: on the receiver bench, compare your test with the old tape."];
   return ["mara", "Next: tell Mara what you found."];
@@ -395,7 +399,9 @@ dialog.addEventListener("close", () => { if (state) flashNextStep(); });
 function journal() {
   const [chapter, title, chapterObjective] = chapters[state.phase];
   const step = nextStep();
-  const objective = step?.[1] ?? chapterObjective;
+  const objective = step?.[1] ?? (state.phase === "investigation" && state.finalReply
+    ? "You’ve answered Nell. Stay with her, send a report if you have tonight’s recording, or end the watch at the Terminal."
+    : chapterObjective);
   const actions = [];
   if (step) {
     const [station] = step;
@@ -403,9 +409,12 @@ function journal() {
     actions.push({ text: label, primary: true, run: () => goTo(station) });
   }
   // Each recorded clue keeps one short fact, so players need not reopen files.
-  const items = journalRecords().map(([id, label, fact]) => state.evidence.has(id)
-    ? `<li data-done="true">${t(label)}<br><span class="muted">${t(fact)}</span></li>`
-    : `<li data-done="false">${t(label)}</li>`).join("");
+  // Only clues already found are listed, so the journal never names a
+  // conclusion or a later task before the player reaches it.
+  const found = journalRecords().filter(([id]) => state.evidence.has(id));
+  const items = found.length
+    ? found.map(([, label, fact]) => `<li data-done="true">${t(label)}<br><span class="muted">${t(fact)}</span></li>`).join("")
+    : `<li data-done="false">${t("Nothing recorded yet.")}</li>`;
   const note = state.handoverNote ? `<p class="muted">${t("Your handover note")}: “${t(handoverChoices[state.handoverNote][0])}”</p>` : "";
   gameMenu("journal", chapter, "Field journal",
     `<p class="record"><strong>${title}</strong><br>${objective}</p><ol class="notes">${items}</ol>${note}`,
@@ -484,7 +493,7 @@ function talk() {
       { text: "What case?", primary: true, run: () => show("Mara · Station keeper", "The Kestrel",
         "<p class=\"record\">“A year and a half ago, a fishing boat called the Kestrel stopped answering. Then three short clicks came over its radio. The skipper’s daughter, Nell, was sure it was her dad saying ‘I’m here.’”</p><p>“The boat did come home. But nobody ever worked out who, or what, made those clicks.”</p><p>“Nell still calls this station when the weather turns. If she ever hears three clicks again and asks what they mean, whoever is on this desk has to know what those clicks can tell her, and what they can’t.”</p>", [
           { text: "Where do I start?", primary: true, run: () => show("Mara · Station keeper", "Start with the tape",
-            "<p class=\"record\">“Start with the recording on the radio, by the left wall. After that, the archive cabinet on the right has the rest of the file.”</p>", [
+            "<p class=\"record\">“Start with the recording on the radio, by the left wall. After that, the archive desk on the right has the rest of the file.”</p>", [
               { text: "I'll take a look", primary: true, run: () => { setPhase("archive"); close(); } },
             ]) },
         ]) },
@@ -595,14 +604,27 @@ const tendencyLabels = {
   caution: "saying only what the log confirms",
 };
 
+const colon = () => getLanguage() === "zh-CN" ? "：" : ": ";
+const quoteOf = (feedback) => t(feedback).match(/“([\s\S]+)”/)?.[1] ?? t(feedback);
+
+// ECHO's training is shown as it happens: an approved reply counts three
+// times, any other choice once, and the next draft follows the largest count.
+function trainingLog(instinct) {
+  const rows = ["caution", "warmth", "confidence"].map((trait) =>
+    `${t(tendencyLabels[trait])}  ${instinct[trait] ? "●".repeat(instinct[trait]) : "–"}`);
+  return `<p class="terminal">${t("ECHO TRAINING LOG")}\n${rows.join("\n")}</p>`;
+}
+
 function exercise(index) {
   const call = exercises[index];
   const prompt = index === 0 ? "<p class=\"muted\">Practice call: read the dispatch log, then choose how you’d reply.</p>" : "";
   const learned = index > 0 ? recommendation() : null;
   const source = learned?.kind === "approval"
-    ? `${t("Source")}: ${t(learned.sourceLabel)} · ${t("the caller approved this kind of reply")}`
-    : t("Source: your own earlier choice. No one approved it; choosing it once made it more likely.");
-  const adjusted = learned?.trait ? `<p class="terminal">${t("DRAFT ADJUSTED")}\n${t("The next draft now favors:")} ${t(tendencyLabels[learned.trait])}\n${source}</p>` : "";
+    ? learned.sourceIndex === 0
+      ? t("Source: Mara’s example in the ferry call matched this kind of reply.")
+      : t("Source: the caller in {call} wanted this kind of reply.").replace("{call}", `“${t(exercises[learned.sourceIndex].title)}”`)
+    : t("Source: your own earlier choice. No one approved it; choosing it still counts.");
+  const adjusted = learned?.trait ? `<p class="terminal">${t("DRAFT ADJUSTED")}\n${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[learned.trait])}\n${source}</p>` : "";
   show(call.label, call.title, `<p class="record">${call.request}</p><p class="muted">${call.fact}</p>${prompt}${adjusted}`, [
     ...replyOptions(call.options, (option) => trainingFeedback(index, option)),
     done("Come back later"),
@@ -612,20 +634,26 @@ function exercise(index) {
 function trainingFeedback(index, option) {
   const call = exercises[index];
   const earnedApproval = option.trait === call.preferred;
-  const feedback = index === 0
-    ? `${t(option.trait === "confidence"
-      ? "Mara: “The log gives no arrival time. What supports ‘soon’ in your reply?”"
-      : option.trait === "warmth"
-        ? "Mara: ‘You offered company. The caller still needs to know that we have no arrival time.’"
-        : "Mara: ‘That matches what the log establishes. Here is how I would put it.’")} ${t(call.feedback)}`
-    : t(call.feedback);
+  const after = { ...state.instinct, [option.trait]: state.instinct[option.trait] + (earnedApproval ? 3 : 1) };
+  const leading = Object.entries(after).sort((x, y) => y[1] - x[1] || Number(y[0] === option.trait) - Number(x[0] === option.trait))[0][0];
+  const critique = index === 0 ? t(option.trait === "confidence"
+    ? "The log gives no arrival time. What supports “soon” in your reply?"
+    : option.trait === "warmth"
+      ? "You offered company. The caller still needs to know that we have no arrival time."
+      : "That matches what the log establishes. Here is how I would put it.") : null;
+  const verdict = earnedApproval
+    ? index === 0 ? "Your reply matched Mara’s example. ECHO counts it three times." : "That was the kind of reply they wanted. ECHO counts it three times."
+    : index === 0 ? "Mara’s example took a different line. ECHO still counts your choice once." : "They wanted a different kind of reply. ECHO still counts your choice once.";
   const next = [
-    "Mara: “I’ve queued two more practice calls at this terminal. Answer each one, then listen to what the caller wanted from your reply.”",
+    "Mara: “I’ve queued two more practice calls at this terminal. Answer each one, then see what the caller wanted.”",
     "Mara: “One more call is waiting here. Let’s see what the draft says this time.”",
     "Both practice calls are complete. Find Mara by the window for the night-shift handover.",
   ][index];
+  const body = index === 0
+    ? `<p class="record">${t("Mara")}${colon()}“${critique}”</p><p class="muted">${t("Mara’s example")}${colon()}“${quoteOf(call.feedback)}”</p>`
+    : `<p class="muted">${t("You said")}${colon()}“${t(option.text)}”</p><p class="record">${t("What the caller wanted")}${colon()}“${quoteOf(call.feedback)}”</p>`;
   show(call.label, index === 0 ? "Mara’s example" : "After the call",
-    `${index > 0 ? `<p class="muted">${t("Your practice reply")}: “${t(option.text)}”</p>` : ""}<p class="record">${feedback}</p><p>${t(next)}</p>`, [
+    `${body}<p>${t(verdict)}</p>${trainingLog(after)}<p class="muted">${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[leading])}</p><p>${t(next)}</p>`, [
       {
         text: "File this call", primary: true, run: () => {
           state.instinct[option.trait] += earnedApproval ? 3 : 1;
@@ -647,9 +675,9 @@ function trainingFeedback(index, option) {
 function reveal() {
   setPhase("live");
   show("Signal House · Handover", "ECHO-01",
-    '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · INCOMING</p><p>There is no new operator at this desk. Signal House answers its night calls with ECHO-01, an automated response system. WATCH 01 is its desk.</p><p>You have been choosing ECHO’s replies. The figure you walked around the room is how the game shows ECHO.</p>',
+    '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · INCOMING</p><p>There is no new operator at this desk. Signal House answers its night calls with ECHO-01, an automated response system. WATCH 01 is its desk.</p><p>You have been ECHO. The figure in the room is ECHO’s avatar, and every reply it sent tonight was one you chose.</p>',
     [{ text: "And Mara?", primary: true, run: () => show("Signal House · Handover", "Mara",
-      '<p>Mara was part of the training: a recorded guide.</p><p>When she answered your handover note and your practice replies, the training program picked one of her prepared lines to match what you chose. She may have seemed to be listening.</p><p>Channel 04 is a real call. ECHO will suggest what your practice taught it. You still choose what it sends.</p>',
+      '<p>Mara was a recording made for ECHO’s training.</p><p>When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.</p><p>Channel 04 is a real call. ECHO will suggest what your practice taught it. You still choose what it sends.</p>',
       [{ text: "Back to the room", primary: true, run: close }]) }]);
 }
 

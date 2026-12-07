@@ -47,11 +47,11 @@ export const stationRequests = [
     question: "Station B kept to her ten minutes and told her plainly what it could not do. Does admitting a limit look more like understanding, or like another rule?",
   },
   {
-    id: "coastguard",
-    text: "If the coastguard says anything about the Kestrel, tell me, even if I’m not talking.",
+    id: "search",
+    text: "If the search team says anything about the Kestrel on the radio, tell me, even if I’m not talking.",
     a: "After one minute, it asks whether Nell is still there.",
-    b: "It holds the line in silence until Nell speaks. When the coastguard mentions the Kestrel, it stays quiet.",
-    question: "This time Station B kept quiet when Nell needed it to speak. One failure on a request nobody prepared it for: how much should that change your view of the first two calls?",
+    b: "It holds the line in silence until Nell speaks. When the search team mentions the Kestrel, it stays quiet.",
+    question: "This time Station B kept quiet when Nell needed it to speak. It failed on a request nobody prepared it for. How much should that change what you thought about its other answers?",
   },
 ];
 
@@ -67,8 +67,14 @@ export const stationRules = {
   ],
 };
 
-export const insideNotes = [
-  "Station B has more rules, and on two requests they fitted what Nell asked. On the coastguard request, the words “even if I’m not talking” matched its rule for quiet, when Nell wanted the opposite.",
-  "On the first call, nothing separated the stations. A request they were not built for did. Looking inside showed why each answered as it did, but it did not settle whether more rules could ever add up to understanding Nell, or whether something besides rules would be needed.",
-  "What would you ask a third station before you trusted it with news of the Kestrel?",
-];
+// Notes for the look inside depend on which requests the player has tried,
+// so the page never reports a result the player has not seen.
+export const insideNotes = {
+  intro: "Here are the rules each station follows.",
+  wait: "Station B has a rule for “wait until I speak.” Station A does not, so it checks in after a minute anyway.",
+  aunt: "Neither station can place outside calls. Station B has a rule for saying so; Station A just keeps checking in.",
+  search: "On the search-team request, the words “even if I’m not talking” matched Station B’s rule for quiet, when Nell wanted the opposite.",
+  untried: "You haven’t tried every request yet. Try the others before deciding what the rules show.",
+  close: "Looking inside shows why each station answered as it did. It does not settle whether more rules could ever add up to understanding Nell, or whether something besides rules would be needed.",
+  question: "What would you ask a third station before you trusted it with news of the Kestrel?",
+};

@@ -206,7 +206,7 @@ dialog[data-surface="archive"] .panel, dialog[data-menu="journal"] .panel {
 dialog[data-surface="archive"] .eyebrow, dialog[data-menu="journal"] .eyebrow { color: #533929; }
 dialog[data-surface="archive"] .close, dialog[data-menu="journal"] .close { color: #392e25; }
 dialog[data-surface="archive"] .muted, dialog[data-menu="journal"] .muted,
-dialog[data-surface="archive"] .notes li, dialog[data-menu="journal"] .notes li { color: #4f453c; }
+dialog[data-surface="archive"] .notes li, dialog[data-menu="journal"] .notes li { color: #3a3027; }
 dialog[data-surface="archive"] .record, dialog[data-menu="journal"] .record {
   color: #30261c;
   background: #e5cf9d40;
@@ -419,7 +419,7 @@ dialog[data-surface="radio"][data-layout="stacked"] .action { min-width: 0; min-
 dialog .more-cue {
   position: absolute;
   z-index: 3;
-  transform: translate(-50%, -110%);
+  transform: translate(-100%, -100%);
   min-height: 0;
   padding: 3px 12px;
   border: 1px solid #b89564;
@@ -442,3 +442,11 @@ dialog .known-facts .draft-check { margin-top: 5px; color: #f0dfbf; }
 /* Where a suggested reply came from, shown on the reply itself. */
 dialog .action .note { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; opacity: .82; }
 dialog .known-facts { font-size: 13.5px; line-height: 1.4; }
+
+/* Scrolling screens keep room at the bottom so the "more below" cue never
+   sits on the last line or button. */
+dialog #panel-body, dialog .panel { scroll-padding-bottom: 32px; }
+dialog .panel::after, dialog[data-surface="radio"] #panel-body::after { content: ""; display: block; height: 26px; }
+dialog .terminal.playing { color: #ffd88f; animation: playing 0.6s steps(2) 3; }
+@keyframes playing { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { dialog .terminal.playing { animation: none; } }

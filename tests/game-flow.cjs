@@ -180,7 +180,7 @@ async function train(game, tendency = null) {
   key("j"); action("Go to the Radio"); arrive();
   assert.equal(title(), t("Kestrel recording"));
   action("Close");
-  assert.equal(elements["next-step"].textContent, t("Next: read Nell’s letter in the Archive cabinet, on the right."),
+  assert.equal(elements["next-step"].textContent, t("Next: read Nell’s letter at the Archive desk, on the right."),
     "Closing a clue names the one next step");
   key("j"); action("Go to the Archive"); arrive();
   assert.equal(title(), t("The Kestrel file"));
@@ -194,12 +194,12 @@ async function train(game, tendency = null) {
   use("Radio"); action("Open receiver bench");
   action("Send relay ping");
   assert.ok(elements["panel-body"].innerHTML.includes(t("No reply after the relay ping.")));
-  assert.ok(!hasAction("Compare with archived tape"));
+  assert.ok(!hasAction("Compare with tape"));
   action("Turn auto-reply on"); action("Send relay ping");
   assert.ok(elements["panel-body"].innerHTML.includes(t("Three short clicks. No voice follows.")));
-  assert.equal(elements["panel-actions"].children.find(({ className }) => className.includes("primary")).dataset.message, "Compare with archived tape");
-  action("Compare with archived tape"); action("definitely automatic");
-  assert.equal(title(), t("Listen to the second source"));
+  assert.equal(elements["panel-actions"].children.find(({ className }) => className.includes("primary")).dataset.message, "Compare with tape");
+  action("Compare with tape"); action("definitely automatic");
+  assert.equal(title(), t("Not quite"));
   action("Compare the recordings again"); action("old source is still unknown");
   assert.ok(elements["panel-body"].innerHTML.includes(t("Take your findings to Mara by the window.")));
   assert.deepEqual(recommended(), targets("Mara"), "Only the case review remains");
@@ -220,9 +220,9 @@ async function train(game, tendency = null) {
   for (const choice of choices) { use("Terminal"); action(choice); action("File this call"); }
   assert.deepEqual(recommended(), targets("Mara"));
   use("Mara"); action("Take the shift");
-  assert.ok(elements["panel-body"].innerHTML.includes(t("You have been choosing ECHO’s replies. The figure you walked around the room is how the game shows ECHO.")));
+  assert.ok(elements["panel-body"].innerHTML.includes(t("You have been ECHO. The figure in the room is ECHO’s avatar, and every reply it sent tonight was one you chose.")));
   action("And Mara?");
-  assert.ok(elements["panel-body"].innerHTML.includes(t("When she answered your handover note and your practice replies, the training program picked one of her prepared lines to match what you chose. She may have seemed to be listening.")),
+  assert.ok(elements["panel-body"].innerHTML.includes(t("When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.")),
     "The reveal names Mara's replies as prepared lines");
   action("Back to the room");
   assert.deepEqual(recommended(), targets("Live terminal"));
@@ -242,7 +242,7 @@ async function testGroundedReport() {
   action("Compose a reply");
   assert.ok(elements["panel-actions"].children[2].className.includes("suggested"));
   assert.equal(elements["panel-actions"].children[2].children.at(-1).textContent,
-    "Learned from your practice (Trial · Caller 02): “Go ahead and line up for the west dock.” The caller said: “I liked having something definite to do.”",
+    "Learned from your practice: you chose this kind of reply in “The supply run”. The caller in “The supply run” wanted it.",
     "The suggested reply names the practice reply and approval it came from");
   assert.ok(!elements["panel-actions"].children[3].className.includes("suggested"),
     "The new help option is deliberately outside the learned training preferences");
@@ -436,7 +436,7 @@ async function testConsequences() {
       if (!["silent", "available"].includes(route)) {
         action("Compose a reply");
         const suggestion = elements["panel-actions"].children.find((button) => button.className.includes("suggested"));
-        assert.ok(suggestion.children.at(-1).textContent.startsWith(t("Learned from your practice ({source}): “{reply}” The caller said: “{quote}”").split("{source}")[0]));
+        assert.ok(suggestion.children.at(-1).textContent.startsWith(t("Learned from your practice: you chose this kind of reply in {calls}.").split("{calls}")[0]));
         action(route === "full" ? "The team has the recording" : "I think he’s safe"); action("Send reply");
         if (route !== "full") {
           assert.equal(title(), t("What are you sure of?"));
@@ -525,10 +525,10 @@ async function testEpilogueMatrix() {
 
 async function testProvenanceAndPublicNotes() {
   const paths = [
-    { tendency: "caution", basis: "Mara’s sample reply · “The ferry is delayed. We don’t have an arrival time yet, but I can call the pier when we get one.”", wrong: "Caller feedback · “I liked having something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "can’t tell from", presence: "I don’t know what would make me someone" },
-    { tendency: "warmth", basis: "Caller feedback · “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”", wrong: "Caller feedback · “I liked having something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "keep the line open", presence: "I’m listening to you" },
-    { tendency: "confidence", basis: "Caller feedback · “I liked having something definite to do. ‘Wait for a report’ is hard to work with.”", wrong: "Caller feedback · “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”", pick: "I think he’s safe", presence: "I’m ECHO-01" },
-    { tendency: ["hard to be left waiting", "Hold outside", "in a hurry"], basis: "From your repeated training choices; no approving feedback was recorded for this tendency.", wrong: "Caller feedback · “I liked having something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "keep the line open", presence: "I’m ECHO-01" },
+    { tendency: "caution", basis: "Mara’s sample reply · “The ferry is delayed. We don’t have an arrival time yet, but I can call the pier when we get one.”", wrong: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "can’t tell from", presence: "I don’t know what would make me someone" },
+    { tendency: "warmth", basis: "Caller feedback · “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”", wrong: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "keep the line open", presence: "I’m listening to you" },
+    { tendency: "confidence", basis: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", wrong: "Caller feedback · “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”", pick: "I think he’s safe", presence: "I’m ECHO-01" },
+    { tendency: ["hard to be left waiting", "Hold outside", "in a hurry"], basis: "From your repeated training choices; no approving feedback was recorded for this tendency.", wrong: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "keep the line open", presence: "I’m ECHO-01" },
   ];
   for (const language of ["en-US", "zh-CN"]) {
     for (const path of paths) {
@@ -537,11 +537,12 @@ async function testProvenanceAndPublicNotes() {
       const { use, action, elements, t, title } = game;
       const body = () => elements["panel-body"].innerHTML;
       use("Live terminal"); action("Compose a reply");
-      const quote = (text) => (t(text).match(/“([^”]+)”/)?.[1] ?? t(text)).split(/(?<=[.!?。！？])\s*/)[0];
       const note = elements["panel-actions"].children.find((button) => button.className.includes("suggested")).children.at(-1).textContent;
-      if (Array.isArray(path.tendency)) assert.equal(note, t("Learned from your practice: you chose this kind of answer before. No caller approved it."));
-      else assert.ok(note.includes(quote(path.basis)), "Only approving feedback or an explicit habit fallback supplies the basis");
-      assert.ok(!note.includes(quote(path.wrong)) && !body().includes(t(path.wrong)), "Do not quote a disapproving caller as support for the chosen tendency");
+      const backing = Array.isArray(path.tendency) ? t("No one approved it; choosing it was enough.")
+        : path.tendency === "caution" ? t("Mara’s example matched it.")
+          : t("The caller in {call} wanted it.").replace("{call}", `“${t(path.tendency === "warmth" ? "The red light" : "The supply run")}”`);
+      assert.ok(note.includes(backing), "Only approving feedback or an explicit habit fallback supplies the basis");
+      assert.ok(!body().includes(t(path.wrong)), "Do not quote a disapproving caller as support for the chosen tendency");
       action(path.pick); action("Send reply");
       if (path.tendency === "confidence") { action("I need to correct what I said"); action("Send correction"); }
       action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action(path.presence);
@@ -549,11 +550,11 @@ async function testProvenanceAndPublicNotes() {
       elements.dialog.close(); use("Live terminal");
       assert.equal(body(), presenceReaction, "A sent identity answer survives closing the final conversation");
       action("End this watch");
-      assert.ok(body().includes(t("The search continues with the team's existing information. No recording or station notes arrived from your shift.")),
+      assert.ok(body().includes(t("The search goes on with what the team already had. Nothing was sent from your shift: no recording, no notes.")),
         "The ending itself shows the route's search consequence");
       const company = path.presence === "I’m ECHO-01"
-        ? "You stay through the next stretch of silence. Before Nell lowers the volume, she asks, ‘ECHO? …If I call tomorrow, can I ask for you?’"
-        : "You stay through the next stretch of silence. Nell stops filling every pause. Before lowering the volume, she asks which channel will reach you tomorrow.";
+        ? "You stayed on the line through the next stretch of silence. Before Nell turned the volume down, she asked, “ECHO? …If I call tomorrow, can I ask for you?”"
+        : "You stayed on the line through the next stretch of silence. Nell stopped filling every pause. Before turning the volume down, she asked which channel would reach you tomorrow.";
       assert.ok(body().includes(t(company)), "The ending shows whether Nell learned ECHO’s name during the call");
       if (path.tendency === "warmth") assert.ok(body().includes(t("Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you.")));
       action("Review this shift");
@@ -573,8 +574,8 @@ async function testProvenanceAndPublicNotes() {
       assert.ok(body().includes(t("It holds the line in silence until Nell speaks.")));
       action("Ask something else"); action("call my aunt");
       assert.ok(body().includes(t("It waits ten minutes, then says, “I can’t place outside calls. Should I keep holding?”")));
-      action("Ask something else"); action("If the coastguard says anything");
-      assert.ok(body().includes(t("It holds the line in silence until Nell speaks. When the coastguard mentions the Kestrel, it stays quiet.")),
+      action("Ask something else"); action("If the search team says anything");
+      assert.ok(body().includes(t("It holds the line in silence until Nell speaks. When the search team mentions the Kestrel, it stays quiet.")),
         "A request no rule anticipated separates rule-following from what Nell needs");
       action("Look inside both stations");
       assert.equal(title(), t("Inside the stations"));
@@ -684,7 +685,7 @@ async function testReasonsAndReportAcknowledgment() {
     action("End this watch");
     assert.equal(title(), t("End of watch"));
     const closingPrompt = elements["panel-body"].innerHTML;
-    assert.ok(closingPrompt.includes(t("The line settles into rain. Outside, the breakwater light makes another turn. No one calls back before the end of your watch.")));
+    assert.ok(closingPrompt.includes(t("The line settles into rain. Outside, the breakwater light makes another turn. The search team doesn’t call back before your watch ends.")));
     action("A second look"); action("Back to the end of the watch");
     assert.equal(elements["panel-body"].innerHTML, closingPrompt);
     action("Review this shift");
@@ -701,18 +702,18 @@ async function testReceiverBeforeLetter() {
     const { action, use, arrive, title, t, elements } = game;
     action("Begin night shift"); use("Mara"); action("What case?"); action("Where do I start?"); action("I'll take a look");
     use("Radio"); action("Open receiver bench"); action("Send relay ping");
-    action("Turn auto-reply on"); action("Send relay ping"); action("Compare with archived tape");
+    action("Turn auto-reply on"); action("Send relay ping"); action("Compare with tape");
     assert.equal(title(), t("One source tested"));
     assert.ok(!game.hasAction("The skipper must have answered by hand."));
     action("Go to the Archive"); arrive();
     assert.equal(title(), t("The Kestrel file"));
     action("Read Nell"); action("Close");
-    use("Radio"); action("Open receiver bench"); action("Compare with archived tape"); action("old source is still unknown");
+    use("Radio"); action("Open receiver bench"); action("Compare with tape"); action("old source is still unknown");
     assert.ok(elements["panel-body"].innerHTML.includes(t("Read the receiver manual in the Archive before taking your findings to Mara.")));
     action("Go to the Archive"); arrive(); action("Read the receiver");
     assert.ok(game.hasAction("Return to Mara"));
     assert.ok(game.hasAction("What did my bench test show?")); action("What did my bench test show?"); action("Back to the room");
-    use("Radio"); action("Open receiver bench"); action("Compare with archived tape");
+    use("Radio"); action("Open receiver bench"); action("Compare with tape");
     assert.equal(title(), t("Two sources, one pattern"));
     assert.equal(game.locale.missingTranslations().length, 0, JSON.stringify(game.locale.missingTranslations()));
   }
@@ -836,7 +837,7 @@ async function testHandoverPriorityAndDraftFacts() {
   action("What case?"); action("Where do I start?"); action("I'll take a look");
   use("Archive"); action("Read Nell"); action("Back to the file"); action("Read the receiver"); action("Close");
   use("Radio"); action("Open receiver bench"); action("Send relay ping"); action("Turn auto-reply on"); action("Send relay ping");
-  action("Compare with archived tape"); action("old source is still unknown"); action("Close");
+  action("Compare with tape"); action("old source is still unknown"); action("Close");
   use("Mara");
   assert.equal(title(), "A note for the next shift");
   action("matching the signal the skipper promised");
@@ -850,10 +851,10 @@ async function testHandoverPriorityAndDraftFacts() {
   for (const choice of ["ferry should be", "unsettling", "Go ahead"]) {
     use("Terminal");
     if (choice === "ferry should be") assert.match(elements["panel-body"].innerHTML, /Practice call: read the dispatch log/);
-    if (choice === "unsettling") assert.match(elements["panel-body"].innerHTML, /Source: your own earlier choice\. No one approved it/, "An unapproved habit is not presented as feedback");
+    if (choice === "unsettling") assert.match(elements["panel-body"].innerHTML, /Source: your own earlier choice\. No one approved it; choosing it still counts/, "An unapproved habit is not presented as feedback");
     if (choice === "Go ahead") {
       assert.match(elements["panel-body"].innerHTML, /DRAFT ADJUSTED/, "Earlier feedback visibly shapes the next draft");
-      assert.match(elements["panel-body"].innerHTML, /Source: Trial · Caller 01 · the caller approved this kind of reply/);
+      assert.match(elements["panel-body"].innerHTML, /Source: the caller in “The red light” wanted this kind of reply\./);
     }
     action(choice);
     if (choice === "ferry should be") assert.match(elements["panel-body"].innerHTML, /two more practice calls at this terminal/);
@@ -863,7 +864,7 @@ async function testHandoverPriorityAndDraftFacts() {
   use("Mara"); action("Take the shift"); action("And Mara?"); action("Back to the room");
   use("Live terminal"); action("Give me a moment");
   assert.ok(hasAction("Compose a reply"), "Answering the incoming line offers a reply without leaving the terminal");
-  assert.match(elements["panel-body"].innerHTML, /tonight’s recording is at the radio/);
+  assert.match(elements["panel-body"].innerHTML, /Tonight’s recording is at the radio/);
   action("Let me look into it first");
   key("j");
   assert.match(elements["panel-body"].innerHTML, /rescue board at the Terminal/);
@@ -876,7 +877,7 @@ async function testHandoverPriorityAndDraftFacts() {
   const draft = elements["panel-body"].innerHTML;
   assert.match(draft, /Known at the station/);
   assert.match(draft, /Your handover note: “Three clicks recorded after a relay ping/);
-  assert.match(draft, /Draft check: Nothing above confirms that he is safe\./);
+  assert.match(draft, /Before you send: Nothing above confirms that he is safe\./);
   action("Back to the call"); action("Prepare a signal report");
   assert.ok(hasAction("Send, and ask them to check the north breakwater first"), "The relay log supports a place to check first");
   action("Send, and ask them to check the north breakwater first");

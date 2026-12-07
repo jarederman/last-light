@@ -1,10 +1,10 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=public-philosophy-4";
-import { t } from "../i18n/index.js?v=public-philosophy-4";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=public-philosophy-4";
-import { reflectionMenu } from "./reflection.js?v=public-philosophy-4";
-import { epilogue } from "../data/epilogue.js?v=public-philosophy-4";
-import { exercises } from "../data/story.js?v=public-philosophy-4";
-import { playEffect } from "../audio/sound.js?v=public-philosophy-4";
+import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-1";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-1";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-1";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-1";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-1";
+import { exercises } from "../data/story.js?v=playtest-round-1";
+import { playEffect } from "../audio/sound.js?v=playtest-round-1";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -38,7 +38,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
   function callWaiting(body) {
     const hint = getState().evidence.has("live")
       ? ""
-      : "<p class=\"muted\">If you want to hear the clicks for yourself, tonight’s recording is at the radio.</p>";
+      : "<p class=\"muted\">Tonight’s recording is at the radio. If you capture it, you can send it to the search team.</p>";
     show("Live terminal · Channel 04", "Nell is on the line", body + hint, [
       { text: "Compose a reply", primary: true, run: compose },
       { text: "Check the rescue board", run: rescueBoard },
@@ -77,16 +77,16 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const practiceReply = exercises[snapshot.sourceIndex]?.options.find(({ trait }) => trait === snapshot.trait);
     // The basis sits on the suggested reply itself, where the eye already is,
     // so the facts and every option fit on the terminal at once.
-    const firstSentence = (text) => text.split(/(?<=[.!?。！？])\s*/)[0];
-    const quoted = (text) => firstSentence(t(text).match(/“([^”]+)”/)?.[1] ?? t(text));
-    const basisNote = !snapshot.basis ? null : snapshot.kind !== "approval" || !practiceReply
-      ? t("Learned from your practice: you chose this kind of answer before. No caller approved it.")
-      : t(snapshot.sourceIndex === 0
-        ? "Learned from your practice ({source}): “{reply}” Mara’s sample reply said: “{quote}”"
-        : "Learned from your practice ({source}): “{reply}” The caller said: “{quote}”")
-        .replace("{source}", t(snapshot.sourceLabel))
-        .replace("{reply}", firstSentence(t(practiceReply.text)))
-        .replace("{quote}", quoted(snapshot.basis));
+    // Name the practice calls where the player chose this kind of reply, so
+    // the draft reads as learned from their own choices.
+    const zh = getLanguage() === "zh-CN";
+    const calls = state.training.filter((entry) => entry.trait === snapshot.trait)
+      .map((entry) => `“${t(exercises[entry.index].title)}”`).join(zh ? "、" : ", ");
+    const backing = snapshot.kind !== "approval" ? t("No one approved it; choosing it was enough.")
+      : snapshot.sourceIndex === 0 ? t("Mara’s example matched it.")
+        : t("The caller in {call} wanted it.").replace("{call}", `“${t(exercises[snapshot.sourceIndex].title)}”`);
+    const basisNote = snapshot.basis && calls
+      ? `${t("Learned from your practice: you chose this kind of reply in {calls}.").replace("{calls}", calls)} ${backing}` : null;
     const prompt = suggested ? "Choose what to send. The marked reply follows your practice choices." : "Choose what to tell Nell.";
     show("Live terminal · Reply draft", "What do you tell Nell?",
       `${knownFacts(state, suggested?.trait)}${suggested ? "" : `<p class="muted">${t(prompt)}</p>`}`,
@@ -110,7 +110,8 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       caution: "This draft says what is unknown. It does not answer how she is doing right now.",
     }[suggestedTrait];
     if (!facts.length && !note && !check) return "";
-    return `<div class="known-facts"><p class="eyebrow">${t("Known at the station")}</p>${facts.length ? `<ul>${facts.map((fact) => `<li>${t(fact)}</li>`).join("")}</ul>` : ""}${note ? `<p>${t("Your handover note")}: “${t(note)}”</p>` : ""}${check ? `<p class="draft-check">${t("Draft check")}: ${t(check)}</p>` : ""}</div>`;
+    const sep = getLanguage() === "zh-CN" ? "：" : ": ";
+    return `<div class="known-facts"><p class="eyebrow">${t("Known at the station")}</p>${facts.length ? `<ul>${facts.map((fact) => `<li>${t(fact)}</li>`).join("")}</ul>` : ""}${note ? `<p>${t("Your handover note")}${sep}“${t(note)}”</p>` : ""}${check ? `<p class="draft-check">${t("Before you send")}${sep}${t(check)}</p>` : ""}</div>`;
   }
 
   function preview(option, suggestion) {
@@ -342,8 +343,11 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       }
     }
     show("Live terminal · Channel 04", "At the other end",
-      `<p class="record">“${t(response)}”</p><p>Nell leaves a little silence after the question. No new instruction appears in the draft field.</p>`,
-      [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }, done("Leave the line open")]);
+      `<p class="record">“${t(response)}”</p><p>Nell leaves a little silence after the question. The draft field stays empty: nothing in ECHO’s practice covers this.</p>`,
+      [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) },
+        { text: "Stay on the line a moment", run: () => show("Live terminal · Channel 04", "The open line",
+          "<p>You keep the line open. Nell doesn’t say anything else. On her end you can hear the rain, and once, the kettle.</p>",
+          [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }]) }]);
   }
 
   function finish(stayed) {
@@ -358,7 +362,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
   function reflectionScreen() {
     const { search, company, trust } = getState().ending;
     show("Chapter complete · Last Light", "End of watch",
-      `<p>${t("The line settles into rain. Outside, the breakwater light makes another turn. No one calls back before the end of your watch.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p>`, [
+      `<p>${t("The line settles into rain. Outside, the breakwater light makes another turn. The search team doesn’t call back before your watch ends.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p>`, [
         { text: "Review this shift", run: recap },
         { text: "A second look", run: () => reflectionMenu(reflectionScreen) },
         done("Back to the room"),

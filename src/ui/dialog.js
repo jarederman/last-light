@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=public-philosophy-4";
-import { t, translateHtml } from "../i18n/index.js?v=public-philosophy-4";
+import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-1";
+import { t, translateHtml } from "../i18n/index.js?v=playtest-round-1";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -88,8 +88,9 @@ function updateMoreCue() {
   moreCue.textContent = `▾ ${t("More below")}`;
   const box = element.getBoundingClientRect();
   const frame = dialog.getBoundingClientRect();
-  moreCue.style.left = `${box.left - frame.left + box.width / 2}px`;
-  moreCue.style.top = `${box.bottom - frame.top}px`;
+  // Bottom-right corner of the scrolling area, clear of centred text.
+  moreCue.style.left = `${box.right - frame.left - 10}px`;
+  moreCue.style.top = `${box.bottom - frame.top - 6}px`;
 }
 moreCue.addEventListener?.("click", () => {
   const element = scroller();

@@ -1,6 +1,6 @@
-import { show } from "../ui/dialog.js?v=public-philosophy-4";
-import { t } from "../i18n/index.js?v=public-philosophy-4";
-import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=public-philosophy-4";
+import { show } from "../ui/dialog.js?v=playtest-round-1";
+import { t } from "../i18n/index.js?v=playtest-round-1";
+import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=playtest-round-1";
 
 export function reflectionMenu(back, backText = "Back to the end of the watch") {
   function menu() {
@@ -36,7 +36,7 @@ export function reflectionMenu(back, backText = "Back to the end of the watch") 
   }
 
   function chooseRequest() {
-    const done = tried.size ? `<p class="muted">${t("Requests tried")}: ${tried.size} / ${stationRequests.length}</p>` : "";
+    const done = tried.size ? `<p class="muted">${t("Requests tried: {n} of {total}").replace("{n}", tried.size).replace("{total}", stationRequests.length)}</p>` : "";
     show("After the line", "A different request",
       `<p>${t("Nell sets the radio down again. What does she ask the stations this time?")}</p>${done}`, [
         ...stationRequests.map((request) => ({ text: request.text, run: () => requestResult(request) })),
@@ -58,7 +58,9 @@ export function reflectionMenu(back, backText = "Back to the end of the watch") 
   function lookInside() {
     const rules = (station) => `<ul>${stationRules[station].map((rule) => `<li>${t(rule)}</li>`).join("")}</ul>`;
     show("After the line", "Inside the stations",
-      `<p><strong>${t("Station A")}</strong></p>${rules("a")}<p><strong>${t("Station B")}</strong></p>${rules("b")}${insideNotes.map((text) => `<p>${t(text)}</p>`).join("")}`, [
+      `<p>${t(insideNotes.intro)}</p><p><strong>${t("Station A")}</strong></p>${rules("a")}<p><strong>${t("Station B")}</strong></p>${rules("b")}${
+        stationRequests.filter((request) => tried.has(request.id)).map((request) => `<p>${t(insideNotes[request.id])}</p>`).join("")}${
+        tried.size < stationRequests.length ? `<p class="muted">${t(insideNotes.untried)}</p>` : ""}<p>${t(insideNotes.close)}</p><p>${t(insideNotes.question)}</p>`, [
         { text: "Ask something else", run: chooseRequest },
         { text: "Back to the notes", run: menu },
         { text: backText, run: back },

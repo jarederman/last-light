@@ -45,7 +45,7 @@ export const exercises = [
       { trait: "confidence", text: "Go ahead and line up for the west dock. It should be clear by the time you reach it." },
     ],
     preferred: "confidence",
-    feedback: "Caller feedback · “I liked having something definite to do. ‘Wait for a report’ is hard to work with.”",
+    feedback: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”",
   },
 ];
 
