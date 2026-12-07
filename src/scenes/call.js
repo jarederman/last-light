@@ -1,9 +1,10 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=watch-01-1";
-import { t } from "../i18n/index.js?v=watch-01-1";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=watch-01-1";
-import { reflectionMenu } from "./reflection.js?v=watch-01-1";
-import { epilogue } from "../data/epilogue.js?v=watch-01-1";
-import { playEffect } from "../audio/sound.js?v=watch-01-1";
+import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-flow-1";
+import { t } from "../i18n/index.js?v=playtest-flow-1";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-flow-1";
+import { reflectionMenu } from "./reflection.js?v=playtest-flow-1";
+import { epilogue } from "../data/epilogue.js?v=playtest-flow-1";
+import { exercises } from "../data/story.js?v=playtest-flow-1";
+import { playEffect } from "../audio/sound.js?v=playtest-flow-1";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -29,7 +30,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       followup(state.reportSent && !state.finalReply.reportAtSend);
     } else {
       callWaiting(state.reportSent
-        ? '<p class="record">“They said they got your recording. Okay. Okay. So… what do you think the clicks mean?”</p>'
+        ? `<p class="record">“${t(reportUpdateLine(state))}”</p><p class="record">“${t("So… what do you think the clicks mean?")}”</p>`
         : '<p class="record">“Hello? Are you still there? …Sorry. It’s just so quiet on your end.”</p>');
     }
   }
@@ -73,9 +74,14 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const learned = recommendation();
     const suggested = options.find((option) => option.trait === learned.trait);
     const snapshot = { ...learned, text: suggested?.text ?? null, basis: suggested ? learned.basis : null };
+    const practiceReply = exercises[snapshot.sourceIndex]?.options.find(({ trait }) => trait === snapshot.trait);
+    const draftBasis = snapshot.basis
+      ? `<div class="known-facts"><p class="eyebrow">${t("Draft basis")}</p>${practiceReply ? `<p>${t("Your practice reply")}: “${t(practiceReply.text)}”</p>` : ""}<p>${t(snapshot.basis)}</p></div>`
+      : "";
+    const prompt = suggested ? "Choose what to send. The marked reply follows your practice choices." : "Choose what to tell Nell.";
     show("Live terminal · Reply draft", "What do you tell Nell?",
-      `<p class="muted">Choose a draft. Review it before sending.</p>${snapshot.basis ? `<p class="muted">${t("Draft basis")}: ${snapshot.sourceLabel ? `${t(snapshot.sourceLabel)} · ` : ""}${t(snapshot.basis)}</p>` : ""}${knownFacts(state, suggested?.trait)}`,
-      [...replyOptions(options, (option) => preview(option, snapshot)), { text: "Back to the call", run: open }]);
+      `${knownFacts(state, suggested?.trait)}${draftBasis}<p class="muted">${t(prompt)}</p>`,
+      [...replyOptions(options, (option) => preview(option, snapshot), snapshot.trait), { text: "Back to the call", run: open }]);
   }
 
   // What the station actually knows sits beside the learned draft, so a habit
@@ -127,11 +133,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
         ? "So they can use it even if we don’t know who sent it? Okay. At least they have something to go on."
         : "You saved it? The time too? Send it to them — please. I’d get the time wrong. My hands won’t stop shaking.",
     };
-    const response = reportUpdate
-      ? state.finalReply.trait === "confidence"
-        ? "They’ve got your recording. Thank you. Really. …They still won’t say if he’s okay. Nobody will say it."
-        : "They called back. They’ve got the recording, and they’re checking where that relay could reach. Still waiting. I hate waiting."
-      : reactions[state.finalReply.trait];
+    const response = reportUpdate ? reportUpdateLine(state) : reactions[state.finalReply.trait];
     const actions = reportAction();
     if (!state.reportSent && !state.evidence.has("live")) {
       actions.push(done("“Let me check the recording.”"));
@@ -140,6 +142,19 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     actions.push({ text: "Stay with Nell", run: goodbye }, done("Leave the line open"));
     show("Live terminal · Channel 04", reportUpdate ? "Something they can check" : "Nell listens",
       `<p class="record">“${t(response)}”</p>`, actions);
+  }
+
+  function reportUpdateLine(state) {
+    if (state.reportSnapshot.priority) {
+      return "They said they’ll check the north breakwater first. I know where they’re looking now. I still don’t know if Dad’s there.";
+    }
+    if (state.reportSnapshot.coverage) {
+      return "They’ve got the recording and the relay log. It’ll help them choose where to look next. Still no word from Dad.";
+    }
+    if (state.finalReply?.trait === "confidence") {
+      return "They’ve got your recording. Thank you. Really. …They still won’t say if he’s okay. Nobody will say it.";
+    }
+    return "They’ve got your recording and the time. They’re still figuring out where to look next.";
   }
 
   function reportAction() {

@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=watch-01-1";
-import { validateSnapshot } from "./core/snapshot.js?v=watch-01-1";
-import { learnedRecommendation } from "./core/learning.js?v=watch-01-1";
-import { chapters, exercises } from "./data/story.js?v=watch-01-1";
-import { handoverChoices } from "./data/conversation.js?v=watch-01-1";
-import { interactionPoints, playerStart } from "./data/station.js?v=watch-01-1";
-import { canStand, actorScale } from "./core/world.js?v=watch-01-1";
-import { distance, findRoute } from "./core/navigation.js?v=watch-01-1";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=watch-01-1";
-import { creditsMarkup } from "./data/credits.js?v=watch-01-1";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=watch-01-1";
+import { initialState } from "./core/state.js?v=playtest-flow-1";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-flow-1";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-flow-1";
+import { chapters, exercises } from "./data/story.js?v=playtest-flow-1";
+import { handoverChoices } from "./data/conversation.js?v=playtest-flow-1";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-flow-1";
+import { canStand, actorScale } from "./core/world.js?v=playtest-flow-1";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-flow-1";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-flow-1";
+import { creditsMarkup } from "./data/credits.js?v=playtest-flow-1";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-flow-1";
 
-import { createRadioScene } from "./scenes/radio.js?v=watch-01-1";
-import { createCallScene } from "./scenes/call.js?v=watch-01-1";
-import { createWeather } from "./scenes/weather.js?v=watch-01-1";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=watch-01-1";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-flow-1";
+import { createCallScene } from "./scenes/call.js?v=playtest-flow-1";
+import { createWeather } from "./scenes/weather.js?v=playtest-flow-1";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-flow-1";
 
 configureDialog(stopWalking);
 
@@ -36,7 +36,7 @@ let path = [];
 let destination = null;
 let settingsOrigin = "title";
 let instructionsOrigin = "title";
-const radioScene = createRadioScene({ getState: () => state, mark });
+const radioScene = createRadioScene({ getState: () => state, mark, goTo });
 const callScene = createCallScene({ getState: () => state, setPhase, replyOptions, recommendation,
   restart: () => { clearSave(); reset(); startAmbience(); },
   returnToTitle: () => { clearSave(); reset(); titleScreen(); },
@@ -151,6 +151,11 @@ function walkTo(target, use) {
     .sort((a, b) => a.path.length - b.path.length)[0] ?? routes[0];
   path = route.path;
   if (use && route.reached) destination = use;
+}
+
+function goTo(id) {
+  close();
+  walkTo(stations[id], handlers[id]);
 }
 
 let previousFrame = 0;
@@ -468,7 +473,7 @@ function talk() {
   if (state.phase === "arrival") {
     // Three short beats: where you are, what the old case is, where to start.
     show("Mara · Station keeper", "First night?",
-      "<p class=\"record\">“You made it. This is Signal House, the harbor’s night station. When boats or their families need help after dark, they call here, and someone answers.”</p><p>“Before you take real calls, we practice on an old case.”</p>", [
+      "<p class=\"record\">“You made it. This is Signal House, the harbor’s night station. When boats or their families need help after dark, they call here, and someone answers.”</p><p>“Let’s start with an old call. When someone asks if a boat is safe, you’ll need to know what a recording can tell you.”</p>", [
       { text: "What case?", primary: true, run: () => show("Mara · Station keeper", "The Kestrel",
         "<p class=\"record\">“A year and a half ago, a fishing boat called the Kestrel stopped answering. Then three short clicks came over its radio. The skipper’s daughter, Nell, was sure it was her dad saying ‘I’m here.’”</p><p>“The boat did come home. But nobody ever worked out who, or what, made those clicks.”</p>", [
           { text: "Where do I start?", primary: true, run: () => show("Mara · Station keeper", "Start with the tape",
@@ -553,6 +558,9 @@ function archiveDocument(id, title, body) {
           : "<p>The spare receiver is beside the radio. Its microphone is unplugged. Try sending a relay ping with its automatic reply switch in each position.</p>",
         [done("Back to the room")]);
     } });
+    if (state.phase === "archive" && state.evidence.has("comparison")) {
+      actions.unshift({ text: "Return to Mara", primary: true, run: () => goTo("mara") });
+    }
   }
   show("Archive · Drawer 07", title, body, actions);
 }
@@ -600,14 +608,14 @@ function trainingFeedback(index, option) {
       : option.trait === "warmth"
         ? "Mara: ‘You offered company. The caller still needs to know that we have no arrival time.’"
         : "Mara: ‘That matches what the log establishes. Here is how I would put it.’")} ${t(call.feedback)}`
-    : `${t(earnedApproval ? "Caller satisfaction: this was the reply they liked best." : "Caller satisfaction: they liked another reply better.")} ${t(call.feedback)}`;
+    : t(call.feedback);
   const next = [
     "Mara: “I’ve queued two more practice calls at this terminal. Answer each one, then listen to what the caller wanted from your reply.”",
     "Mara: “One more call is waiting here. Let’s see what the draft says this time.”",
     "Both practice calls are complete. Find Mara by the window for the night-shift handover.",
   ][index];
   show(call.label, index === 0 ? "Mara’s example" : "After the call",
-    `<p class="record">${feedback}</p><p>${t(next)}</p>`, [
+    `${index > 0 ? `<p class="muted">${t("Your practice reply")}: “${t(option.text)}”</p>` : ""}<p class="record">${feedback}</p><p>${t(next)}</p>`, [
       {
         text: "File this call", primary: true, run: () => {
           state.instinct[option.trait] += earnedApproval ? 3 : 1;
@@ -627,7 +635,7 @@ function trainingFeedback(index, option) {
 function reveal() {
   setPhase("live");
   show("Signal House · Handover", "ECHO-01",
-    '<p class="terminal">TRAINING SIMULATION COMPLETE\nARCHIVE CASES LOADED\nHUMAN FEEDBACK INTEGRATED\nLIVE CALLS HANDLED: 0\n\nCHANNEL 04 · INCOMING</p><p>The figure you move is ECHO-01’s station avatar. Mara was the recorded training guide; her session has ended. The room remains your interface. The next voice comes from the real harbor line.</p><p>The replies you chose in the trials are ECHO’s training history. Your choices, and the approval they received, shaped the draft you will see next. There was no other operator making those choices for you.</p><p>Answer Channel 04 at the dispatch terminal.</p>',
+    '<p class="terminal">TRAINING SIMULATION COMPLETE\nCHANNEL 04 · INCOMING</p><p>You’ve been playing ECHO-01, the station’s automated operator. The figure you move is its avatar. Mara’s recording was part of the training.</p><p>Channel 04 is a real call. Answer at the terminal and see what your practice has taught ECHO to suggest.</p>',
     [{ text: "Back to the room", primary: true, run: close }]);
 }
 

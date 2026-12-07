@@ -102,8 +102,11 @@ async function startGame({ storage = returningPlayer(), browserLanguage = "en-US
     const marker = elements.objects.children.find((button) => button.textContent.endsWith(t(label)));
     assert.ok(marker, "Expected interactable " + label);
     marker.emit("click");
+    arrive();
+  }
+  function arrive() {
     for (let index = 0; index < 500 && !elements.dialog.open; index += 1) animate(clock += 16);
-    assert.ok(elements.dialog.open, "Walking to " + label + " opens it");
+    assert.ok(elements.dialog.open, "Walking to the interactable opens it");
   }
   function key(key) {
     document.emit("keydown", { key, preventDefault() {} });
@@ -120,7 +123,7 @@ async function startGame({ storage = returningPlayer(), browserLanguage = "en-US
       callback();
     }
   }
-  return { elements, action, use, title, hasAction, key, hold, recommended, t, locale, document, runTimers, development: main.namespace.createDevelopmentAdapter() };
+  return { elements, action, use, arrive, title, hasAction, key, hold, recommended, t, locale, document, runTimers, development: main.namespace.createDevelopmentAdapter() };
 }
 
 async function testMovement() {
@@ -149,7 +152,7 @@ async function testMovement() {
 }
 
 async function train(game, tendency = null) {
-  const { action, use, title, hasAction, elements, key, recommended, t } = game;
+  const { action, use, arrive, title, hasAction, elements, key, recommended, t } = game;
   const targets = (...labels) => labels.map(t);
   assert.equal(title(), "Last Light");
   action("Credits");
@@ -167,6 +170,7 @@ async function train(game, tendency = null) {
   use("Mara");
   assert.ok(parseFloat(elements.player.style.top) > 268 / 4,
     "The first conversation stops in front of Mara instead of routing behind her");
+  assert.ok(elements["panel-body"].innerHTML.includes(t("Let’s start with an old call. When someone asks if a boat is safe, you’ll need to know what a recording can tell you.")));
   action("What case?"); action("Where do I start?"); action("I'll take a look");
   assert.deepEqual(recommended(), targets("Radio", "Archive"), "Do not suggest Mara before the evidence is ready");
   assert.equal(elements["next-step"].textContent, t("Next: listen to the old tape at the Radio, by the left wall."));
@@ -186,13 +190,14 @@ async function train(game, tendency = null) {
   assert.ok(!hasAction("Compare with archived tape"));
   action("Turn auto-reply on"); action("Send relay ping");
   assert.ok(elements["panel-body"].innerHTML.includes(t("Three short clicks. No voice follows.")));
+  assert.equal(elements["panel-actions"].children.find(({ className }) => className.includes("primary")).dataset.message, "Compare with archived tape");
   action("Compare with archived tape"); action("definitely automatic");
   assert.equal(title(), t("Listen to the second source"));
   action("Compare the recordings again"); action("old source is still unknown");
   assert.ok(elements["panel-body"].innerHTML.includes(t("Take your findings to Mara by the window.")));
-  action("Close");
   assert.deepEqual(recommended(), targets("Mara"), "Only the case review remains");
-  use("Mara"); action("Source unconfirmed");
+  action("Return to Mara"); arrive(); assert.equal(title(), t("A note for the next shift"));
+  action("Source unconfirmed");
   assert.ok(elements["panel-body"].innerHTML.includes(t("WATCH 01")), "The handover carries the watch identifier");
   assert.doesNotMatch(elements["panel-body"].innerHTML, /ECHO/, "The handover does not spell out the operator's name");
   action("Keep this note");
@@ -207,7 +212,9 @@ async function train(game, tendency = null) {
   }[tendency] ?? ["ferry is delayed", "unsettling", "Go ahead"];
   for (const choice of choices) { use("Terminal"); action(choice); action("File this call"); }
   assert.deepEqual(recommended(), targets("Mara"));
-  use("Mara"); action("Take the shift"); action("Back to the room");
+  use("Mara"); action("Take the shift");
+  assert.ok(elements["panel-body"].innerHTML.includes(t("You’ve been playing ECHO-01, the station’s automated operator. The figure you move is its avatar. Mara’s recording was part of the training.")));
+  action("Back to the room");
   assert.deepEqual(recommended(), targets("Live terminal"));
   use("Live terminal"); action("Give me a moment");
   action("Let me look into it first");
@@ -223,6 +230,7 @@ async function testGroundedReport() {
   use("Archive"); action("Read the receiver"); action("Close");
   use("Live terminal"); action("Check the rescue board"); action("Back to Nell");
   action("Compose a reply");
+  assert.match(elements["panel-body"].innerHTML, /Your practice reply: “Go ahead and line up for the west dock/);
   assert.ok(elements["panel-actions"].children[2].className.includes("suggested"));
   assert.ok(!elements["panel-actions"].children[3].className.includes("suggested"),
     "The new help option is deliberately outside the learned training preferences");
@@ -240,6 +248,7 @@ async function testGroundedReport() {
   action("Send recording and report"); assert.equal(title(), "Report received");
   action("Close"); use("Live terminal");
   assert.equal(title(), "Something they can check");
+  assert.match(elements["panel-body"].innerHTML, /They’ve got your recording and the time\. They’re still figuring out where to look next\./);
   assert.ok(!game.hasAction("Prepare a signal report"), "A receipt cannot be submitted twice");
   action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift"); assert.equal(title(), "The words you leave behind");
   assert.match(elements["panel-body"].innerHTML, /REPORT · RECEIVED/);
@@ -302,7 +311,7 @@ async function testReplySurvivesLaterInvestigation() {
   action("Prepare a signal report"); action("Send recording and report");
   action("Tell Nell the report arrived");
   assert.equal(title(), "Something they can check");
-  assert.match(elements["panel-body"].innerHTML, /They called back/,
+  assert.match(elements["panel-body"].innerHTML, /They’ve got your recording and the time/,
     "Actually delivering a report legitimately advances the conversation");
 }
 
@@ -570,7 +579,9 @@ async function testReportFirstAndQuietReplies() {
       use("Live terminal"); action("Prepare a signal report"); action("Send recording and report");
       assert.ok(body().includes(t("RELAY COVERAGE LOG RECEIVED")));
       assert.ok(!body().includes(t("PRIORITY: NORTH BREAKWATER / OUTER APPROACH")));
-      action("Tell Nell the report arrived"); action("Compose a reply"); action(choice); action("Send reply");
+      action("Tell Nell the report arrived");
+      assert.ok(body().includes(t("They’ve got the recording and the relay log. It’ll help them choose where to look next. Still no word from Dad.")));
+      action("Compose a reply"); action(choice); action("Send reply");
       assert.equal(title(), t("Nell listens"), "A report sent earlier cannot replace the reply reaction");
       assert.ok(body().includes(t(reaction)));
       action("Stay with Nell"); action("I’ll be here");
@@ -649,18 +660,19 @@ async function testReasonsAndReportAcknowledgment() {
 async function testReceiverBeforeLetter() {
   for (const language of ["en-US", "zh-CN"]) {
     const game = await startGame({ browserLanguage: language });
-    const { action, use, title, t, elements } = game;
+    const { action, use, arrive, title, t, elements } = game;
     action("Begin night shift"); use("Mara"); action("What case?"); action("Where do I start?"); action("I'll take a look");
     use("Radio"); action("Open receiver bench"); action("Send relay ping");
     action("Turn auto-reply on"); action("Send relay ping"); action("Compare with archived tape");
     assert.equal(title(), t("One source tested"));
     assert.ok(!game.hasAction("The skipper must have answered by hand."));
-    action("Close");
-    use("Archive"); action("Read Nell"); action("Close");
+    action("Go to the Archive"); arrive();
+    assert.equal(title(), t("The Kestrel file"));
+    action("Read Nell"); action("Close");
     use("Radio"); action("Open receiver bench"); action("Compare with archived tape"); action("old source is still unknown");
     assert.ok(elements["panel-body"].innerHTML.includes(t("Read the receiver manual in the Archive before taking your findings to Mara.")));
-    action("Close");
-    use("Archive"); action("Read the receiver");
+    action("Go to the Archive"); arrive(); action("Read the receiver");
+    assert.ok(game.hasAction("Return to Mara"));
     assert.ok(game.hasAction("What did my bench test show?")); action("What did my bench test show?"); action("Back to the room");
     use("Radio"); action("Open receiver bench"); action("Compare with archived tape");
     assert.equal(title(), t("Two sources, one pattern"));
@@ -826,7 +838,9 @@ async function testHandoverPriorityAndDraftFacts() {
   assert.ok(hasAction("Send, and ask them to check the north breakwater first"), "The relay log supports a place to check first");
   action("Send, and ask them to check the north breakwater first");
   assert.match(elements["panel-body"].innerHTML, /check the north-breakwater coverage first/);
-  action("Tell Nell the report arrived"); action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first");
+  action("Tell Nell the report arrived");
+  assert.match(elements["panel-body"].innerHTML, /check the north breakwater first\. I know where they’re looking now/);
+  action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first");
   assert.match(elements["panel-body"].innerHTML, /I can put the radio down, then/);
   action("Skip the pause"); action("I’m listening to you"); action("End this watch");
   assert.match(elements["panel-body"].innerHTML, /north breakwater first/);

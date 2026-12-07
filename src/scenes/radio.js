@@ -1,8 +1,8 @@
-import { show, done } from "../ui/dialog.js?v=watch-01-1";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=watch-01-1";
-import { signalTrace } from "../ui/signal.js?v=watch-01-1";
+import { show, done } from "../ui/dialog.js?v=playtest-flow-1";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-flow-1";
+import { signalTrace } from "../ui/signal.js?v=playtest-flow-1";
 
-export function createRadioScene({ getState, mark }) {
+export function createRadioScene({ getState, mark, goTo }) {
   function open() {
     const state = getState();
     if (state.phase === "live") {
@@ -20,7 +20,7 @@ export function createRadioScene({ getState, mark }) {
       `<p class="terminal">${live ? "CHANNEL 04 · 00:17:06 · TONIGHT" : "ARCHIVE 07 · EIGHTEEN MONTHS AGO"}
 Captured after the coast station’s relay ping.</p>
       ${signalTrace(live ? "Captured live recording" : "Archived recording")}
-      ${live ? '<p class="muted">Recording and timestamp saved for the rescue team.</p>' : '<p class="muted">A matching receiver sits on the bench beside the set.</p>'}
+      ${live ? '<p class="muted">Recording and timestamp saved for the rescue team.</p>' : '<p class="muted">This radio plays the old tape. The spare receiver lets you test what the same model can do.</p>'}
       ${state.phase === "investigation" && !state.reportSent ? '<p class="muted">You can attach the recording to a signal report at the Terminal.</p>' : ""}`, actions);
   }
 
@@ -32,13 +32,16 @@ Captured after the coast station’s relay ping.</p>
   }
 
   function bench() {
-    const test = getState().receiver;
+    const { receiver: test, evidence } = getState();
+    const testedBoth = evidence.has("bench") && evidence.has("bench-silent");
     show("Radio · Isolated receiver bench", "The spare receiver",
       `<p>A spare of the Kestrel’s radio is connected to a local test line. Its microphone is unplugged.</p>
       <div class="terminal">MICROPHONE · DISCONNECTED
 AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
       ${test.result === null ? '<p class="muted">Set the reply switch, then send a relay ping.</p>' : signalTrace("Bench output", test.result)}
-      <p class="muted">Try a ping in both switch positions, then compare with the archive. The switch on the real Kestrel is still unknown.</p>`, [
+      <p class="muted">${testedBoth
+        ? "Both tests are logged. Compare the automatic reply with the old tape."
+        : "Try a ping in both switch positions. The switch on the real Kestrel is still unknown."}</p>`, [
         { text: `Turn auto-reply ${test.automatic ? "off" : "on"}`, run: () => {
           stopSignal();
           playEffect("switch");
@@ -46,15 +49,14 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
           test.result = null;
           bench();
         } },
-        { text: "Send relay ping", primary: true, run: () => {
+        { text: "Send relay ping", primary: !testedBoth, run: () => {
           stopSignal();
           test.result = test.automatic;
           mark(test.automatic ? "bench" : "bench-silent");
           bench();
           if (test.result) playSignal();
         } },
-        ...(getState().evidence.has("bench") && getState().evidence.has("bench-silent")
-          ? [{ text: "Compare with archived tape", run: compare }] : []),
+        ...(testedBoth ? [{ text: "Compare with archived tape", primary: true, run: compare }] : []),
         { text: "Back to the radio", run: open }, done(),
       ]);
   }
@@ -63,7 +65,7 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
     if (!getState().evidence.has("letter")) {
       show("Radio · Signal comparison", "One source tested",
         '<p>The unplugged receiver can produce the recorded pattern. That shows an automatic source is possible. Read Nell’s letter in the archive before comparing it with the skipper’s signal.</p>',
-        [{ text: "Back to the bench", run: bench }, done()]);
+        [{ text: "Go to the Archive", primary: true, run: () => goTo("archive") }, { text: "Back to the bench", run: bench }, done()]);
       return;
     }
     show("Radio · Signal comparison", "Two sources, one pattern",
@@ -79,8 +81,10 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
   function comparisonResult(grounded) {
     if (grounded) mark("comparison");
     const state = getState();
-    const next = state.phase === "archive"
-      ? state.evidence.has("manual")
+    const archivePhase = state.phase === "archive";
+    const hasManual = state.evidence.has("manual");
+    const next = archivePhase
+      ? hasManual
         ? "Take your findings to Mara by the window."
         : "Read the receiver manual in the Archive before taking your findings to Mara."
       : "";
@@ -88,6 +92,11 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
       grounded
         ? `<p>You made the same three clicks with the microphone unplugged. Either source could explain the old tape.</p><p class="muted">Comparison added to your field journal.</p>${next ? `<p class="muted">${next}</p>` : ""}`
         : '<p>The bench made those clicks without a person replying. The tape alone cannot tell you which source made the old signal.</p>', [
+        ...(grounded && archivePhase
+          ? [hasManual
+            ? { text: "Return to Mara", primary: true, run: () => goTo("mara") }
+            : { text: "Go to the Archive", primary: true, run: () => goTo("archive") }]
+          : []),
         { text: grounded ? "Back to the radio" : "Compare the recordings again", run: grounded ? open : compare }, done(),
       ]);
   }
