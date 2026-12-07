@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=public-philosophy-3";
-import { t, translateHtml } from "../i18n/index.js?v=public-philosophy-3";
+import { stopSignal, playEffect } from "../audio/sound.js?v=public-philosophy-4";
+import { t, translateHtml } from "../i18n/index.js?v=public-philosophy-4";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -126,7 +126,7 @@ export function show(label, title, body, actions, afterOpen) {
   byId("panel-label").textContent = t(label);
   byId("panel-title").textContent = t(title);
   byId("panel-body").innerHTML = translateHtml(body);
-  byId("panel-actions").replaceChildren(...actions.map(({ text, run, primary, suggested }, index) => {
+  byId("panel-actions").replaceChildren(...actions.map(({ text, run, primary, suggested, note }, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `action${primary ? " primary" : ""}${suggested ? " suggested" : ""}`;
@@ -139,6 +139,12 @@ export function show(label, title, body, actions, afterOpen) {
       button.append(tag);
     }
     button.append(t(text));
+    if (note) {
+      const detail = document.createElement("span");
+      detail.className = "note";
+      detail.textContent = note;
+      button.append(detail);
+    }
     button.addEventListener("click", () => { playEffect("button"); run(); });
     return button;
   }));

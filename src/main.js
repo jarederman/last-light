@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=public-philosophy-3";
-import { validateSnapshot } from "./core/snapshot.js?v=public-philosophy-3";
-import { learnedRecommendation } from "./core/learning.js?v=public-philosophy-3";
-import { chapters, exercises } from "./data/story.js?v=public-philosophy-3";
-import { handoverChoices } from "./data/conversation.js?v=public-philosophy-3";
-import { interactionPoints, playerStart } from "./data/station.js?v=public-philosophy-3";
-import { canStand, actorScale } from "./core/world.js?v=public-philosophy-3";
-import { distance, findRoute } from "./core/navigation.js?v=public-philosophy-3";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=public-philosophy-3";
-import { creditsMarkup } from "./data/credits.js?v=public-philosophy-3";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=public-philosophy-3";
+import { initialState } from "./core/state.js?v=public-philosophy-4";
+import { validateSnapshot } from "./core/snapshot.js?v=public-philosophy-4";
+import { learnedRecommendation } from "./core/learning.js?v=public-philosophy-4";
+import { chapters, exercises } from "./data/story.js?v=public-philosophy-4";
+import { handoverChoices } from "./data/conversation.js?v=public-philosophy-4";
+import { interactionPoints, playerStart } from "./data/station.js?v=public-philosophy-4";
+import { canStand, actorScale } from "./core/world.js?v=public-philosophy-4";
+import { distance, findRoute } from "./core/navigation.js?v=public-philosophy-4";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=public-philosophy-4";
+import { creditsMarkup } from "./data/credits.js?v=public-philosophy-4";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=public-philosophy-4";
 
-import { createRadioScene } from "./scenes/radio.js?v=public-philosophy-3";
-import { createCallScene } from "./scenes/call.js?v=public-philosophy-3";
-import { createWeather } from "./scenes/weather.js?v=public-philosophy-3";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=public-philosophy-3";
+import { createRadioScene } from "./scenes/radio.js?v=public-philosophy-4";
+import { createCallScene } from "./scenes/call.js?v=public-philosophy-4";
+import { createWeather } from "./scenes/weather.js?v=public-philosophy-4";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=public-philosophy-4";
 
 configureDialog(stopWalking);
 
@@ -388,7 +388,7 @@ function flashNextStep() {
     if (dialog.open || nextStep()?.[1] !== step) return;
     hint.hidden = false;
     hintTimer = globalThis.setTimeout?.(() => { hint.hidden = true; }, 8000);
-  }, 9000);
+  }, 4000);
 }
 dialog.addEventListener("close", () => { if (state) flashNextStep(); });
 
@@ -480,9 +480,9 @@ function talk() {
   if (state.phase === "arrival") {
     // Three short beats: where you are, what the old case is, where to start.
     show("Mara · Station keeper", "First night?",
-      "<p class=\"record\">“You made it. This is Signal House, the harbor’s night station. When boats or their families need help after dark, they call here, and someone answers.”</p><p>“Let’s start with an old call. When someone asks if a boat is safe, you’ll need to know what a recording can tell you.”</p>", [
+      "<p class=\"record\">“You made it. This is Signal House, the harbor’s night station. When boats or their families need help after dark, they call here, and someone answers.”</p><p>“Before your first real call, we go through an old one. People here still argue about it.”</p>", [
       { text: "What case?", primary: true, run: () => show("Mara · Station keeper", "The Kestrel",
-        "<p class=\"record\">“A year and a half ago, a fishing boat called the Kestrel stopped answering. Then three short clicks came over its radio. The skipper’s daughter, Nell, was sure it was her dad saying ‘I’m here.’”</p><p>“The boat did come home. But nobody ever worked out who, or what, made those clicks.”</p>", [
+        "<p class=\"record\">“A year and a half ago, a fishing boat called the Kestrel stopped answering. Then three short clicks came over its radio. The skipper’s daughter, Nell, was sure it was her dad saying ‘I’m here.’”</p><p>“The boat did come home. But nobody ever worked out who, or what, made those clicks.”</p><p>“Nell still calls this station when the weather turns. If she ever hears three clicks again and asks what they mean, whoever is on this desk has to know what those clicks can tell her, and what they can’t.”</p>", [
           { text: "Where do I start?", primary: true, run: () => show("Mara · Station keeper", "Start with the tape",
             "<p class=\"record\">“Start with the recording on the radio, by the left wall. After that, the archive cabinet on the right has the rest of the file.”</p>", [
               { text: "I'll take a look", primary: true, run: () => { setPhase("archive"); close(); } },
@@ -642,11 +642,15 @@ function trainingFeedback(index, option) {
     ]);
 }
 
+// The reveal comes in two steps. Mara's replies were prepared lines picked by
+// the player's choices, so the player has already met the question Nell asks.
 function reveal() {
   setPhase("live");
   show("Signal House · Handover", "ECHO-01",
-    '<p class="terminal">TRAINING SIMULATION COMPLETE\nCHANNEL 04 · INCOMING</p><p>You’ve been playing ECHO-01, the station’s automated operator. The figure you move is its avatar. Mara’s recording was part of the training.</p><p>Channel 04 is a real call. Answer at the terminal and see what your practice has taught ECHO to suggest.</p>',
-    [{ text: "Back to the room", primary: true, run: close }]);
+    '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · INCOMING</p><p>There is no new operator at this desk. Signal House answers its night calls with ECHO-01, an automated response system. WATCH 01 is its desk.</p><p>You have been choosing ECHO’s replies. The figure you walked around the room is how the game shows ECHO.</p>',
+    [{ text: "And Mara?", primary: true, run: () => show("Signal House · Handover", "Mara",
+      '<p>Mara was part of the training: a recorded guide.</p><p>When she answered your handover note and your practice replies, the training program picked one of her prepared lines to match what you chose. She may have seemed to be listening.</p><p>Channel 04 is a real call. ECHO will suggest what your practice taught it. You still choose what it sends.</p>',
+      [{ text: "Back to the room", primary: true, run: close }]) }]);
 }
 
 function terminal() {

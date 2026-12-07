@@ -1,6 +1,6 @@
-import { show } from "../ui/dialog.js?v=public-philosophy-3";
-import { t } from "../i18n/index.js?v=public-philosophy-3";
-import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=public-philosophy-3";
+import { show } from "../ui/dialog.js?v=public-philosophy-4";
+import { t } from "../i18n/index.js?v=public-philosophy-4";
+import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=public-philosophy-4";
 
 export function reflectionMenu(back, backText = "Back to the end of the watch") {
   function menu() {

@@ -1,8 +1,8 @@
-import { initialState } from "../core/state.js?v=public-philosophy-3";
-import { exercises } from "../data/story.js?v=public-philosophy-3";
-import { learnedRecommendation } from "../core/learning.js?v=public-philosophy-3";
-import { correctionText, insistenceText, assuranceReasons, presenceReplies } from "../data/conversation.js?v=public-philosophy-3";
-import { epilogue } from "../data/epilogue.js?v=public-philosophy-3";
+import { initialState } from "../core/state.js?v=public-philosophy-4";
+import { exercises } from "../data/story.js?v=public-philosophy-4";
+import { learnedRecommendation } from "../core/learning.js?v=public-philosophy-4";
+import { correctionText, insistenceText, assuranceReasons, presenceReplies } from "../data/conversation.js?v=public-philosophy-4";
+import { epilogue } from "../data/epilogue.js?v=public-philosophy-4";
 
 export const profiles = [
   ["approval", "跟随赞许"], ["caution", "始终谨慎"], ["warmth", "始终温暖"],

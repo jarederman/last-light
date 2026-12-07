@@ -6,19 +6,23 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 ## Project statement
 
-In *Last Light*, the player takes a night shift at a harbor radio station and later learns they have been playing ECHO, the station’s automated operator. ECHO first practices on three callers. Turing’s learning machine is taught with rewards, so learning becomes “a search for a form of behaviour which will satisfy the teacher.” Here the teachers are callers, and what satisfies them is not always what is true. One caller prefers a definite answer before the harbor confirms anything. That approval can later make ECHO suggest telling Nell that her missing father is safe.
+In *Last Light*, the player takes a night shift at a harbor radio station and later learns they have been playing ECHO, the station’s automated operator. Turing’s learning machine is taught with rewards, so learning becomes “a search for a form of behaviour which will satisfy the teacher.” ECHO’s teachers are practice callers, and what satisfies them is not always true. One caller prefers a definite answer before the harbor confirms anything. That approval can later make ECHO suggest telling Nell that her missing father is safe.
 
-Nell is in the place of Turing’s interrogator. She only has ECHO’s replies. Copeland’s black box objection holds that outward behaviour cannot settle whether something thinks, so he adds a “design criterion” that checks how the program works. The player has that inside view, because each draft shows which practice reply it came from. Nell does not. When she asks, “Is someone at the station, or is this the station talking?”, she asks the kind of searching question Weizenbaum’s executive never asked ELIZA.
+Nell, like Turing’s interrogator, only has ECHO’s replies. Copeland’s black box objection holds that outward behaviour cannot settle whether something thinks, so he adds a “design criterion” that checks how the program works. The player has that inside view, since each draft shows the practice reply behind it. They have also been on Nell’s side: Mara, the guide who seemed to answer them, was picking prepared lines, much as ELIZA did.
 
-Copeland’s Chinese Room has two voices: Joe, who follows the rules, and the system that answers in Chinese. Joe not understanding does not show the system doesn’t. The player and ECHO are two voices as well, and the player’s understanding does not settle ECHO’s either way. An optional last call lets players test two stations that both answer “I’ll wait.” Only new requests separate them, which fits Copeland’s point that what program a machine runs shows in what it would have done with different input. Opening both stations shows the better one is following more rules, and a request no rule anticipated still catches it out. I want players to notice which evidence moves them, and why.
+Copeland’s Chinese Room has two voices, Joe and the system answering in Chinese, and Joe not understanding does not show the system doesn’t. The player and ECHO are two voices as well. In an optional last call, two stations answer Nell the same way until she changes her request. For Copeland, what program a machine runs shows in what it would have done with different input. Opening the stations shows the better one follows more rules and still fails a request no rule anticipated.
+
+In six playtests, all four players who finished named “Is a judgment learned from feedback one’s own?” as the question that stayed with them. One wrote that the game asks whether we can really understand someone’s intentions from outputs alone. I wanted players to leave with that question and a sense of what evidence would change their answer.
 
 ## 中文摘要
 
 《Last Light》是一款面向公众的双语叙事游戏。玩家接下港口信号站的夜班，后来发现自己一直在扮演应答系统 ECHO。练习里的选择和来电者的赞许，会影响 ECHO 在内尔真的打来时给出的建议草稿。图灵在“学习机器”一节里说，奖励会让导致它的行为更可能重复；在游戏里，让来电者满意的回答不一定是真的。
 
-内尔处在图灵测试里提问者的位置，只听得到回答。Copeland 的“黑箱反驳”认为，只看外在表现不足以判断一个东西是否在思考，所以要再看程序如何运作。玩家能看到草稿的依据，内尔看不到。Copeland 转述的中文房间里有两个声音：照规则操作的 Joe，和用中文回答的系统。Joe 不懂，推不出系统不懂；同样，玩家懂，也推不出 ECHO 懂。
+内尔处在图灵测试里提问者的位置，只听得到回答。玩家其实先经历过一次：一路上好像在回应自己的玛拉，原来只是训练程序按玩家的选择，挑出事先录好的台词，和 ELIZA 的做法相似。Copeland 的“黑箱反驳”认为，只看外在表现不足以判断一个东西是否在思考，所以要再看程序如何运作。玩家能看到草稿的依据，内尔看不到。Copeland 转述的中文房间里有两个声音：照规则操作的 Joe，和用中文回答的系统。Joe 不懂，推不出系统不懂；同样，玩家懂，也推不出 ECHO 懂。
 
 结束后的可选来电里，两个信号站对同一个请求给出同样的回答。玩家替内尔换新的请求，才看出它们的差别，再打开两边的规则来看。这呼应 Copeland 的反事实论证和“高度适应”的标准：表现更好的那个，也只是规则更多，碰到没人预料过的请求仍会露馅。哪种证据能让你改变判断，留给玩家自己想。
+
+六位试玩者里，四位玩完了这一章。被问到“哪个问题最留在脑子里”时，四位都选了“从反馈中学来的判断，算不算自己的判断？”。其中一位写道，游戏在问“我们难以通过输出的结果真正理解对方的意图”。
 
 ## Design notes (optional appendix)
 
@@ -34,7 +38,7 @@ The statement above covers the main line. These notes give the fuller connection
 
 - **Reading.** In the imitation game, an interrogator judges only from typed answers. Copeland’s black box objection says outward behaviour is not a sufficient basis for judging that something thinks. His Superparry stores every short conversation in advance and could still pass. He suggests strengthening the test with a look at how the program works, and with open-ended tasks the programmer could not prepare for.
 - **In the game.** Nell can only judge ECHO by what it says and does. The player can open the draft and see its basis. If the player answers Nell’s final question with “I’m ECHO-01, the station’s response system,” she asks whether “I’m here” means something else now. This mirrors Copeland’s example of a friend who turns out to be made of chips stamped “Made in Taiwan”: the same easy conversation no longer feels like enough, once you learn what produced it.
-- **ELIZA.** Copeland points out that Weizenbaum’s executive took ELIZA for a person because it “never occurred to him to test this assumption by asking some suitably searching questions.” Nell does ask. Whether her question is enough is left to the player.
+- **ELIZA and Mara.** Copeland shows how ELIZA and Parry answer by matching patterns and choosing from lists of ready-made sentences, and how Weizenbaum’s executive took ELIZA for a person because it “never occurred to him to test this assumption by asking some suitably searching questions.” The player meets the same problem before Nell does. Mara answers their handover note and practice replies as if she were listening. The reveal tells them she was a recorded guide, and the training program picked one of her prepared lines to match what they chose. Nell, later, does ask a searching question. Whether her question is enough is left to the player.
 
 ### 3. Two voices in the room (Copeland, “The Curious Case of the Chinese Room”)
 
@@ -58,9 +62,12 @@ The statement above covers the main line. These notes give the fuller connection
 - The game separates understanding from consciousness, as Copeland does in §3.1. Nell’s question is about who is listening, not about what it feels like to be ECHO.
 - The game does not award a correct answer. Players who conclude that ECHO only follows rules, and players who conclude it understood Nell, are both asked what evidence would change their minds.
 
+### 7. What players took from it
+
+Six people filled in a short playtest form; four finished the chapter. Asked which question stayed with them, all four chose “Is a judgment learned from feedback one’s own?” and two also chose “Does the same response mean the same understanding?” Asked what the game was asking, one wrote that we can hardly understand someone’s intentions from their outputs, and that ECHO was learning their way of speaking. Another read it as how to answer an anxious caller when the outcome is unknown, which is the story’s emotional frame more than its philosophical one. Earlier testers also said they did not see why the old case mattered and were unsure who ECHO and Mara were. The opening now ties the old case to Nell, and the reveal explains ECHO and Mara in two steps.
+
 ## Readings
 
 - Alan Turing (1950), “Computing Machinery and Intelligence,” §§1–2 and §7.
 - Jack Copeland, “Some Dazzling Exhibits,” “Can a Machine Think?” and “The Curious Case of the Chinese Room,” in *Artificial Intelligence: A Philosophical Introduction*.
 
-*AI use: code, interface and parts of the dialogue were developed with AI assistance.*

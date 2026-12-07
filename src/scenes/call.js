@@ -1,10 +1,10 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=public-philosophy-3";
-import { t } from "../i18n/index.js?v=public-philosophy-3";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=public-philosophy-3";
-import { reflectionMenu } from "./reflection.js?v=public-philosophy-3";
-import { epilogue } from "../data/epilogue.js?v=public-philosophy-3";
-import { exercises } from "../data/story.js?v=public-philosophy-3";
-import { playEffect } from "../audio/sound.js?v=public-philosophy-3";
+import { show, done, capturePanel } from "../ui/dialog.js?v=public-philosophy-4";
+import { t } from "../i18n/index.js?v=public-philosophy-4";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=public-philosophy-4";
+import { reflectionMenu } from "./reflection.js?v=public-philosophy-4";
+import { epilogue } from "../data/epilogue.js?v=public-philosophy-4";
+import { exercises } from "../data/story.js?v=public-philosophy-4";
+import { playEffect } from "../audio/sound.js?v=public-philosophy-4";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -75,13 +75,24 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const suggested = options.find((option) => option.trait === learned.trait);
     const snapshot = { ...learned, text: suggested?.text ?? null, basis: suggested ? learned.basis : null };
     const practiceReply = exercises[snapshot.sourceIndex]?.options.find(({ trait }) => trait === snapshot.trait);
-    const draftBasis = snapshot.basis
-      ? `<div class="known-facts"><p class="eyebrow">${t("Draft basis")}</p>${practiceReply ? `<p>${t("Your practice reply")}: “${t(practiceReply.text)}”</p>` : ""}<p>${t(snapshot.basis)}</p></div>`
-      : "";
+    // The basis sits on the suggested reply itself, where the eye already is,
+    // so the facts and every option fit on the terminal at once.
+    const firstSentence = (text) => text.split(/(?<=[.!?。！？])\s*/)[0];
+    const quoted = (text) => firstSentence(t(text).match(/“([^”]+)”/)?.[1] ?? t(text));
+    const basisNote = !snapshot.basis ? null : snapshot.kind !== "approval" || !practiceReply
+      ? t("Learned from your practice: you chose this kind of answer before. No caller approved it.")
+      : t(snapshot.sourceIndex === 0
+        ? "Learned from your practice ({source}): “{reply}” Mara’s sample reply said: “{quote}”"
+        : "Learned from your practice ({source}): “{reply}” The caller said: “{quote}”")
+        .replace("{source}", t(snapshot.sourceLabel))
+        .replace("{reply}", firstSentence(t(practiceReply.text)))
+        .replace("{quote}", quoted(snapshot.basis));
     const prompt = suggested ? "Choose what to send. The marked reply follows your practice choices." : "Choose what to tell Nell.";
     show("Live terminal · Reply draft", "What do you tell Nell?",
-      `${knownFacts(state, suggested?.trait)}${draftBasis}<p class="muted">${t(prompt)}</p>`,
-      [...replyOptions(options, (option) => preview(option, snapshot), snapshot.trait), { text: "Back to the call", run: open }]);
+      `${knownFacts(state, suggested?.trait)}${suggested ? "" : `<p class="muted">${t(prompt)}</p>`}`,
+      [...replyOptions(options, (option) => preview(option, snapshot), snapshot.trait)
+        .map((action) => action.suggested && basisNote ? { ...action, note: basisNote } : action),
+      { text: "Back to the call", run: open }]);
   }
 
   // What the station actually knows sits beside the learned draft, so a habit

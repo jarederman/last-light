@@ -1,5 +1,5 @@
-import { fixture, presets, profiles } from "./fixtures.js?v=public-philosophy-3";
-import { History, validateSnapshot } from "./snapshots.js?v=public-philosophy-3";
+import { fixture, presets, profiles } from "./fixtures.js?v=public-philosophy-4";
+import { History, validateSnapshot } from "./snapshots.js?v=public-philosophy-4";
 
 const channel = "last-light-development-v1";
 export function connectDevelopment(adapter) {

@@ -438,3 +438,7 @@ dialog .known-facts .eyebrow { margin: 0 0 3px; font-size: 11px; letter-spacing:
 dialog .known-facts ul { margin: 0; padding-left: 18px; }
 dialog .known-facts li, dialog .known-facts p { margin: 2px 0; }
 dialog .known-facts .draft-check { margin-top: 5px; color: #f0dfbf; }
+
+/* Where a suggested reply came from, shown on the reply itself. */
+dialog .action .note { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; opacity: .82; }
+dialog .known-facts { font-size: 13.5px; line-height: 1.4; }
