@@ -553,10 +553,22 @@ async function testProvenanceAndPublicNotes() {
       action("Try another call");
       assert.equal(title(), t("Two stations"));
       assert.equal(body().split(t("I’ll wait.")).length - 1, 2, "Both stations give the same initial answer");
-      action("Ask for a little longer");
+      action("Ask them something new");
       assert.equal(title(), t("A different request"));
+      assert.ok(!game.hasAction("Look inside both stations"), "Look inside after trying a request");
+      action("Please wait until I speak");
+      assert.equal(title(), t("What the stations did"));
       assert.ok(body().includes(t("After one minute, it asks whether Nell is still there.")));
       assert.ok(body().includes(t("It holds the line in silence until Nell speaks.")));
+      action("Ask something else"); action("call my aunt");
+      assert.ok(body().includes(t("It waits ten minutes, then says, “I can’t place outside calls. Should I keep holding?”")));
+      action("Ask something else"); action("If the coastguard says anything");
+      assert.ok(body().includes(t("It holds the line in silence until Nell speaks. When the coastguard mentions the Kestrel, it stays quiet.")),
+        "A request no rule anticipated separates rule-following from what Nell needs");
+      action("Look inside both stations");
+      assert.equal(title(), t("Inside the stations"));
+      assert.ok(body().includes(t("If the request names a time: wait that long, then ask whether to keep holding.")));
+      assert.ok(body().includes(t("What would you ask a third station before you trusted it with news of the Kestrel?")));
       action("Back to the notes");
       for (const section of ["The suggested draft", "What would make you change your mind?", "The open line"]) {
         action(section); assert.equal(title(), t(section)); action("Back to the notes");

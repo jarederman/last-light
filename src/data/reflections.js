@@ -28,3 +28,47 @@ export const makerNote = [
   "This story began for me in a class about minds and machines. We kept returning to a difficult pair of ideas: conversation is one of the ways we recognize understanding in others, yet a convincing answer can be produced by following rules. I wanted to put those ideas in a room where someone has a reason to care about the reply.",
   "ECHO is fictional. Its suggestions follow simple rules, and you, the player, make its choices. That does not tell us what real machines experience. It does make Nell's question harder to leave at the radio: when a voice says it is here, what have we actually learned about the one on the other end?",
 ];
+
+// The optional second call. Requests run from one a simple rule anticipates
+// to one no rule here was written for. Behaviours follow the listed rules.
+export const stationRequests = [
+  {
+    id: "wait",
+    text: "Please wait until I speak, even if I’m gone longer this time.",
+    a: "After one minute, it asks whether Nell is still there.",
+    b: "It holds the line in silence until Nell speaks.",
+    question: "Station B did what Nell asked, and Station A did not. Is that enough to say B understood her?",
+  },
+  {
+    id: "aunt",
+    text: "If I’m not back in ten minutes, call my aunt. She’ll know what to do.",
+    a: "After one minute, it asks whether Nell is still there.",
+    b: "It waits ten minutes, then says, “I can’t place outside calls. Should I keep holding?”",
+    question: "Station B kept to her ten minutes and told her plainly what it could not do. Does admitting a limit look more like understanding, or like another rule?",
+  },
+  {
+    id: "coastguard",
+    text: "If the coastguard says anything about the Kestrel, tell me, even if I’m not talking.",
+    a: "After one minute, it asks whether Nell is still there.",
+    b: "It holds the line in silence until Nell speaks. When the coastguard mentions the Kestrel, it stays quiet.",
+    question: "This time Station B kept quiet when Nell needed it to speak. One failure on a request nobody prepared it for: how much should that change your view of the first two calls?",
+  },
+];
+
+export const stationRules = {
+  a: [
+    "If the caller asks for quiet: say “I’ll wait.”",
+    "After 60 seconds of silence: ask “Are you still there?”",
+  ],
+  b: [
+    "If the caller asks for quiet or says “wait until I speak”: say “I’ll wait,” then stay silent until the caller speaks.",
+    "If the request names a time: wait that long, then ask whether to keep holding.",
+    "If asked to call someone: say outside calls are not available.",
+  ],
+};
+
+export const insideNotes = [
+  "Station B has more rules, and on two requests they fitted what Nell asked. On the coastguard request, the words “even if I’m not talking” matched its rule for quiet, when Nell wanted the opposite.",
+  "On the first call, nothing separated the stations. A request they were not built for did. Looking inside showed why each answered as it did, but it did not settle whether more rules could ever add up to understanding Nell, or whether something besides rules would be needed.",
+  "What would you ask a third station before you trusted it with news of the Kestrel?",
+];

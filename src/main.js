@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=public-philosophy-2";
-import { validateSnapshot } from "./core/snapshot.js?v=public-philosophy-2";
-import { learnedRecommendation } from "./core/learning.js?v=public-philosophy-2";
-import { chapters, exercises } from "./data/story.js?v=public-philosophy-2";
-import { handoverChoices } from "./data/conversation.js?v=public-philosophy-2";
-import { interactionPoints, playerStart } from "./data/station.js?v=public-philosophy-2";
-import { canStand, actorScale } from "./core/world.js?v=public-philosophy-2";
-import { distance, findRoute } from "./core/navigation.js?v=public-philosophy-2";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=public-philosophy-2";
-import { creditsMarkup } from "./data/credits.js?v=public-philosophy-2";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=public-philosophy-2";
+import { initialState } from "./core/state.js?v=public-philosophy-3";
+import { validateSnapshot } from "./core/snapshot.js?v=public-philosophy-3";
+import { learnedRecommendation } from "./core/learning.js?v=public-philosophy-3";
+import { chapters, exercises } from "./data/story.js?v=public-philosophy-3";
+import { handoverChoices } from "./data/conversation.js?v=public-philosophy-3";
+import { interactionPoints, playerStart } from "./data/station.js?v=public-philosophy-3";
+import { canStand, actorScale } from "./core/world.js?v=public-philosophy-3";
+import { distance, findRoute } from "./core/navigation.js?v=public-philosophy-3";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=public-philosophy-3";
+import { creditsMarkup } from "./data/credits.js?v=public-philosophy-3";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=public-philosophy-3";
 
-import { createRadioScene } from "./scenes/radio.js?v=public-philosophy-2";
-import { createCallScene } from "./scenes/call.js?v=public-philosophy-2";
-import { createWeather } from "./scenes/weather.js?v=public-philosophy-2";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=public-philosophy-2";
+import { createRadioScene } from "./scenes/radio.js?v=public-philosophy-3";
+import { createCallScene } from "./scenes/call.js?v=public-philosophy-3";
+import { createWeather } from "./scenes/weather.js?v=public-philosophy-3";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=public-philosophy-3";
 
 configureDialog(stopWalking);
 

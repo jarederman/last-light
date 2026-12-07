@@ -1,6 +1,6 @@
-import { show, done } from "../ui/dialog.js?v=public-philosophy-2";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=public-philosophy-2";
-import { signalTrace } from "../ui/signal.js?v=public-philosophy-2";
+import { show, done } from "../ui/dialog.js?v=public-philosophy-3";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=public-philosophy-3";
+import { signalTrace } from "../ui/signal.js?v=public-philosophy-3";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open() {

@@ -165,8 +165,8 @@ letter ordering, reflection navigation and replay.
 
 The sign-off returns the old signal’s ambiguity to ECHO’s own voice. The watch
 ends quietly before any optional interpretation. Players can then revisit
-three moments from the room, try a hypothetical follow-up call with two stations,
-and read a short maker's note about the questions behind the story. These pages
+three moments from the room, test two hypothetical stations with new requests
+and look inside their rules, and read a short maker's note about the questions behind the story. These pages
 contain no reading list or philosophical score.
 The separate course explanation retains sources for the instructor.
 
