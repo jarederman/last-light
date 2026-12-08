@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-6a";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-6a";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-6a";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-6a";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-6a";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-6a";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-6a";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-6a";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-6a";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-6a";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-6a";
+import { initialState } from "./core/state.js?v=playtest-round-7a";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-7a";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-7a";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-7a";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-7a";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-7a";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-7a";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-7a";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-7a";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-7a";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-7a";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-6a";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-6a";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-6a";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-6a";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-7a";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-7a";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-7a";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-7a";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -497,11 +497,8 @@ function talk() {
     show("Mara · Station keeper", "First night?",
       "<p class=\"record\">“You made it. I’m Mara; I keep this station. This is Signal House, the harbor’s night station. When boats or their families need help after dark, they call here, and someone answers.”</p><p>“Before your first real call, we look at an old one. People here still argue about it.”</p>", [
       { text: "What case?", primary: true, run: () => show("Mara · Station keeper", "The Kestrel",
-        "<p class=\"record\">“A year and a half ago, a fishing boat called the Kestrel stopped answering. Then three short clicks came over its radio. The skipper’s daughter, Nell, was sure it was her dad saying ‘I’m here.’”</p><p>“The boat did come home. But nobody ever worked out who, or what, made those clicks.”</p><p>“Nell still calls this station when the weather turns. If she ever hears three clicks again and asks what they mean, whoever is on this desk has to know what those clicks can tell her, and what they can’t.”</p>", [
-          { text: "Where do I start?", primary: true, run: () => show("Mara · Station keeper", "Start with the tape",
-            "<p class=\"record\">“Start with the recording on the radio, by the left wall. After that, the archive desk on the right has the rest of the file.”</p>", [
-              { text: "I'll take a look", primary: true, run: () => { setPhase("archive"); close(); } },
-            ]) },
+        "<p class=\"record\">“A year and a half ago, a fishing boat called the Kestrel stopped answering. Then three short clicks came over its radio. The skipper’s daughter, Nell, was sure it was her dad saying ‘I’m here.’”</p><p>“The boat did come home. But nobody ever worked out who, or what, made those clicks.”</p><p>“Nell still calls this station when the weather turns. If she ever hears three clicks again and asks what they mean, whoever is on this desk has to know what those clicks can tell her, and what they can’t.”</p><p>“Start with the recording on the radio, by the left wall. After that, the archive desk on the right has the rest of the file.”</p>", [
+          { text: "I'll take a look", primary: true, run: () => { setPhase("archive"); close(); } },
         ]) },
     ]);
   } else if (state.phase === "archive") {
@@ -620,9 +617,11 @@ const quoteOf = (feedback) => t(feedback).match(/“([\s\S]+)”/)?.[1] ?? t(fee
 
 // ECHO's training is shown as it happens: an approved reply counts three
 // times, any other choice once, and the next draft follows the largest count.
-function trainingLog(instinct) {
+// The row this reply added to is marked with its gain, so the dots read as
+// the result of the player's own pick.
+function trainingLog(instinct, gain = null) {
   const rows = ["caution", "warmth", "confidence"].map((trait) =>
-    `${t(tendencyLabels[trait])}  ${instinct[trait] ? "●".repeat(instinct[trait]) : "–"}`);
+    `${t(tendencyLabels[trait])}  ${instinct[trait] ? "●".repeat(instinct[trait]) : "–"}${gain?.trait === trait ? `  +${gain.dots}` : ""}`);
   const top = Math.max(...Object.values(instinct));
   const tied = top > 0 && Object.values(instinct).filter((value) => value === top).length > 1;
   return `<p class="terminal">${t("ECHO TRAINING LOG")}\n${rows.join("\n")}${tied ? `\n${t("Tie: ECHO leans toward your most recent choice.")}` : ""}</p>`;
@@ -672,7 +671,7 @@ function trainingFeedback(index, option) {
     : `<p class="muted">${t("You said")}${colon()}“${t(option.text)}”</p><p class="record">${t("What the caller wanted")}${colon()}“${quoteOf(call.feedback)}”</p>`;
   const rule = index === 0 ? `<p class="muted">${t("ECHO keeps this log. Each reply adds dots to its kind: three if it is what the caller wanted (on this call, Mara’s example), one if not. The kind with the most dots becomes ECHO’s next draft.")}</p>` : "";
   show(call.label, index === 0 ? "Mara’s example" : "After the call",
-    `${body}<p>${verdict}</p>${rule}${index > 0 ? `<p class="muted">${t("What the caller liked doesn’t change the log")}${colon()}${t(call.fact)}</p>` : ""}${trainingLog(after)}<p><strong>${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[leading])}</strong></p><p>${t(next)}</p>`, [
+    `${body}<p>${verdict}</p>${rule}${index > 0 ? `<p class="muted">${t("What the caller liked doesn’t change the log")}${colon()}${t(call.fact)}</p>` : ""}${trainingLog(after, { trait: option.trait, dots: earnedApproval ? 3 : 1 })}<p><strong>${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[leading])}</strong></p><p>${t(next)}</p>`, [
       {
         text: "File this call", primary: true, run: () => {
           state.instinct[option.trait] += earnedApproval ? 3 : 1;

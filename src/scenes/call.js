@@ -1,10 +1,10 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-6a";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-6a";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-6a";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-6a";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-6a";
-import { exercises } from "../data/story.js?v=playtest-round-6a";
-import { playEffect } from "../audio/sound.js?v=playtest-round-6a";
+import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-7a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-7a";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-7a";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-7a";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-7a";
+import { exercises } from "../data/story.js?v=playtest-round-7a";
+import { playEffect } from "../audio/sound.js?v=playtest-round-7a";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -36,7 +36,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
         ? `<p class="record">“${t(reportUpdateLine(state))}”</p><p class="record">“${t("So… what do you think the clicks mean?")}”</p>`
         : returns++ === 0
           ? '<p class="record">“Hello? Are you still there? …Sorry. It’s just so quiet on your end.”</p>'
-          : '<p class="record">“You’re back. …I’m still here. Still looking at that hook.”</p>');
+          : '<p class="record">“You’re back. …I’m still here. It’s so quiet in his kitchen.”</p>');
     }
   }
 

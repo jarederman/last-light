@@ -174,7 +174,7 @@ async function train(game, tendency = null) {
   action("What case?");
   assert.ok(elements["panel-body"].innerHTML.includes(t("Nell still calls this station when the weather turns. If she ever hears three clicks again and asks what they mean, whoever is on this desk has to know what those clicks can tell her, and what they can’t.")),
     "The old case is introduced with a reason that leads to Nell's call");
-  action("Where do I start?"); action("I'll take a look");
+  action("I'll take a look");
   assert.deepEqual(recommended(), targets("Radio", "Archive"), "Do not suggest Mara before the evidence is ready");
   assert.equal(elements["next-step"].textContent, t("Next: listen to the old tape at the Radio, by the left wall."));
   key("j"); action("Go to the Radio"); arrive();
@@ -701,7 +701,7 @@ async function testReceiverBeforeLetter() {
   for (const language of ["en-US", "zh-CN"]) {
     const game = await startGame({ browserLanguage: language });
     const { action, use, arrive, title, t, elements } = game;
-    action("Begin night shift"); use("Mara"); action("What case?"); action("Where do I start?"); action("I'll take a look");
+    action("Begin night shift"); use("Mara"); action("What case?"); action("I'll take a look");
     use("Radio"); action("Open receiver bench"); action("Send relay ping");
     action("Turn auto-reply on"); action("Send relay ping");
     assert.ok(!game.hasAction("Compare with tape"), "The bench does not offer a comparison before the letter");
@@ -764,7 +764,7 @@ async function testDevelopmentRestoration() {
   const game = await startGame();
   const { action, use, development: dev, elements } = game;
   const title = dev.capture();
-  action("Begin night shift"); use("Mara"); action("What case?"); action("Where do I start?"); action("I'll take a look");
+  action("Begin night shift"); use("Mara"); action("What case?"); action("I'll take a look");
   use("Radio"); action("Open receiver bench");
   const before = dev.capture();
   action("Turn auto-reply on");
@@ -814,7 +814,7 @@ async function testSaveAndContinue() {
   const storage = { getItem: (key) => values.get(key), setItem: (key, value) => values.set(key, value) };
   const first = await startGame({ storage });
   first.action("Begin night shift"); first.use("Mara");
-  first.action("What case?"); first.action("Where do I start?"); first.action("I'll take a look");
+  first.action("What case?"); first.action("I'll take a look");
   first.use("Radio"); first.action("Close");
   assert.ok(values.get("last-light.save"), "Closing a panel saves progress");
   const second = await startGame({ storage });
@@ -835,7 +835,7 @@ async function testHandoverPriorityAndDraftFacts() {
   const game = await startGame();
   const { action, use, title, elements, hasAction, key } = game;
   action("Begin night shift"); use("Mara");
-  action("What case?"); action("Where do I start?"); action("I'll take a look");
+  action("What case?"); action("I'll take a look");
   use("Archive"); action("Read Nell"); action("Back to the file"); action("Read the receiver"); action("Close");
   use("Radio"); action("Open receiver bench"); action("Send relay ping"); action("Turn auto-reply on"); action("Send relay ping");
   action("Compare with tape"); action("old source is still unknown"); action("Close");
