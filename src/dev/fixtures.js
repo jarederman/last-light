@@ -1,8 +1,8 @@
-import { initialState } from "../core/state.js?v=playtest-round-4b";
-import { exercises } from "../data/story.js?v=playtest-round-4b";
-import { learnedRecommendation } from "../core/learning.js?v=playtest-round-4b";
-import { correctionText, insistenceText, assuranceReasons, presenceReplies } from "../data/conversation.js?v=playtest-round-4b";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-4b";
+import { initialState } from "../core/state.js?v=playtest-round-5a";
+import { exercises } from "../data/story.js?v=playtest-round-5a";
+import { learnedRecommendation } from "../core/learning.js?v=playtest-round-5a";
+import { correctionText, insistenceText, assuranceReasons, presenceReplies } from "../data/conversation.js?v=playtest-round-5a";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-5a";
 
 export const profiles = [
   ["approval", "跟随赞许"], ["caution", "始终谨慎"], ["warmth", "始终温暖"],

@@ -1,6 +1,6 @@
-import { show, done } from "../ui/dialog.js?v=playtest-round-4b";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-4b";
-import { signalTrace } from "../ui/signal.js?v=playtest-round-4b";
+import { show, done } from "../ui/dialog.js?v=playtest-round-5a";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-5a";
+import { signalTrace } from "../ui/signal.js?v=playtest-round-5a";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open(playing = false) {
@@ -13,6 +13,9 @@ export function createRadioScene({ getState, mark, goTo }) {
     mark(live ? "live" : "tape");
     // Playing shows on screen too, for players without sound.
     const actions = [{ text: "Play recording", run: () => { playSignal(); open(true); } }];
+    // With both tests and the letter in, comparing is offered right here.
+    const ready = !live && state.evidence.has("letter") && state.evidence.has("bench") && state.evidence.has("bench-silent") && !state.evidence.has("comparison");
+    if (ready) actions.unshift({ text: "Compare with tape", primary: true, run: compare });
     if (live) actions.push({ text: "Read tonight’s relay log", run: relayLog });
     actions.push({ text: "Open receiver bench", run: bench });
     if (state.phase === "investigation") actions.push({ text: "Back to Nell", run: () => goTo("terminal") });
@@ -45,7 +48,9 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
       ${test.result === null ? '<p>A spare of the Kestrel’s radio is connected to a local test line. Its microphone is unplugged.</p><p class="muted">Set the reply switch, then send a relay ping.</p>' : signalTrace("Bench output", test.result)}
       <p class="muted">${testedBoth
         ? evidence.has("letter") ? "Both tests are logged. Compare the automatic reply with the old tape." : "Both tests are logged. Before comparing, read Nell’s letter at the Archive desk: it says what the skipper’s three taps meant."
-        : "Try a ping in both switch positions. The switch on the real Kestrel is still unknown."}</p>`, [
+        : evidence.has("bench") || evidence.has("bench-silent")
+          ? "One test logged. Now flip the switch and send another ping."
+          : "Try a ping in both switch positions. The switch on the real Kestrel is still unknown."}</p>`, [
         { text: `Turn auto-reply ${test.automatic ? "off" : "on"}`, run: () => {
           stopSignal();
           playEffect("switch");
@@ -110,5 +115,5 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
       ]);
   }
 
-  return { open };
+  return { open, compare };
 }

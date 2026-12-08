@@ -1,14 +1,14 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-4b";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-4b";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-4b";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-4b";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-4b";
-import { exercises } from "../data/story.js?v=playtest-round-4b";
-import { playEffect } from "../audio/sound.js?v=playtest-round-4b";
+import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-5a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-5a";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-5a";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-5a";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-5a";
+import { exercises } from "../data/story.js?v=playtest-round-5a";
+import { playEffect } from "../audio/sound.js?v=playtest-round-5a";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
-export function createCallScene({ getState, setPhase, replyOptions, recommendation, restart, returnToTitle }) {
+export function createCallScene({ getState, setPhase, replyOptions, recommendation, goTo, restart, returnToTitle }) {
   // Nell's line when the player comes back changes after the first return.
   let returns = 0;
   function open() {
@@ -50,7 +50,9 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       { text: "Compose a reply", primary: true, run: compose },
       { text: "Check the rescue board", run: rescueBoard },
       ...reportAction(),
-      { text: "Stay with Nell", run: goodbye }, done("Let me look into it first"),
+      { text: "Stay with Nell", run: goodbye },
+      // Before tonight's recording is found, stepping away leads to the radio.
+      getState().evidence.has("live") ? done("Let me look into it first") : { text: "Check the radio first", run: () => goTo("radio") },
     ]);
   }
 
@@ -156,7 +158,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const response = reportUpdate ? reportUpdateLine(state) : reactions[state.finalReply.trait];
     const actions = reportAction();
     if (!state.reportSent && !state.evidence.has("live")) {
-      actions.push(done("“Let me check the recording.”"));
+      actions.push({ text: "“Let me check the recording.”", run: () => goTo("radio") });
     }
     if (state.accountability === "avoided") actions.push({ text: "Return to Nell’s question", run: challenge });
     actions.push({ text: "Stay with Nell", run: goodbye }, done("Step away; leave the line open"));
@@ -393,7 +395,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       <h3>When she asked who was there</h3>${quote(state.closing.reply.text)}
       ${state.closing.last === "answered" ? quote("I don’t know. But I heard you.") : state.closing.last === "silent" ? `<p>${t("When she asked what you were, you said nothing and stayed on the line.")}</p>` : ""}
       <h3>The draft beside you</h3>${reply?.suggestion.text ? quote(reply.suggestion.text) : `<p>${t("No reply draft was sent or recorded.")}</p>`}
-      ${reply?.suggestion.basis ? `<p class="muted">${t("Draft basis")}${getLanguage() === "zh-CN" ? "：" : ": "}${t(reply.suggestion.basis)}</p>` : ""}
+      ${reply?.suggestion.basis ? `<p class="muted">${draftOrigin(reply.suggestion)}</p>` : ""}
       ${reply ? `<p>${t(reply.text === reply.suggestion.text ? "You sent the suggested draft." : "You chose a different reply.")}</p>` : ""}
       <p class="terminal">${state.reportSent ? "KESTREL SIGNAL REPORT · RECEIVED" : "NO SIGNAL REPORT SENT"}</p>
       ${state.reportSnapshot ? `<p>${t(state.reportSnapshot.sourceKnown ? "Attached note: automatic reply possible; crew input unconfirmed." : "Attached note: source unknown; no voice captured.")}</p>${state.reportSnapshot.rescueChecked ? `<p>${t("Rescue board checked before sending: crew status unconfirmed.")}</p>` : ""}` : ""}`,
@@ -403,6 +405,17 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
         { text: "Replay from the beginning", run: restart },
         { text: "Return to title", run: returnToTitle },
       ]);
+  }
+
+  // Where ECHO's draft came from, in the words the practice calls used.
+  function draftOrigin(suggestion) {
+    const zh = getLanguage() === "zh-CN";
+    const lead = t("ECHO learned this draft from");
+    if (suggestion.kind !== "approval") return `${lead}${zh ? "" : " "}${t("your own earlier choices. No one approved them.")}`;
+    const source = suggestion.sourceIndex === 0 ? t("Mara’s example in the ferry call")
+      : t("what the caller in {call} wanted").replace("{call}", `“${t(exercises[suggestion.sourceIndex].title)}”`);
+    const said = t(suggestion.basis).match(/“([\s\S]+)”/)?.[1];
+    return `${lead}${zh ? "" : " "}${source}${zh ? "：" : ": "}“${said}”`;
   }
 
   return { open, recap };

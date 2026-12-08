@@ -227,7 +227,7 @@ async function train(game, tendency = null) {
   action("Back to the room");
   assert.deepEqual(recommended(), targets("Live terminal"));
   use("Live terminal"); action("Give me a moment");
-  action("Let me look into it first");
+  action("Check the radio first");
   assert.deepEqual(recommended(), targets("Radio", "Live terminal"));
 }
 
@@ -559,7 +559,8 @@ async function testProvenanceAndPublicNotes() {
       if (path.tendency === "warmth") assert.ok(body().includes(t("Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you.")));
       action("Review this shift");
       assert.ok(body().includes(t(path.presence === "I’m ECHO-01" ? "I’m ECHO-01, the station’s response system." : path.presence === "I’m listening to you" ? "I’m listening to you. I can go back over what you said, and change my answer." : "I don’t know what would make me someone. I can tell you what I did tonight.")));
-      assert.ok(body().includes(t(path.basis)), "The ending quotes the original basis, not a recomputed one");
+      const quoted = t(path.basis).match(/“([\s\S]+)”/)?.[1];
+      assert.ok(body().includes(quoted ?? t("your own earlier choices. No one approved them.")), "The ending quotes the original basis, not a recomputed one");
       const record = body();
       action("A second look");
       action("Imagine another call");
@@ -865,7 +866,7 @@ async function testHandoverPriorityAndDraftFacts() {
   use("Live terminal"); action("Give me a moment");
   assert.ok(hasAction("Compose a reply"), "Answering the incoming line offers a reply without leaving the terminal");
   assert.match(elements["panel-body"].innerHTML, /Tonight’s recording and relay log are at the radio/);
-  action("Let me look into it first");
+  action("Check the radio first");
   key("j");
   assert.match(elements["panel-body"].innerHTML, /rescue board at the Terminal/);
   action("Close journal");

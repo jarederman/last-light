@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-4b";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-4b";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-4b";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-4b";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-4b";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-4b";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-4b";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-4b";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-4b";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-4b";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-4b";
+import { initialState } from "./core/state.js?v=playtest-round-5a";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-5a";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-5a";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-5a";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-5a";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-5a";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-5a";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-5a";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-5a";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-5a";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-5a";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-4b";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-4b";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-4b";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-4b";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-5a";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-5a";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-5a";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-5a";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -37,7 +37,7 @@ let destination = null;
 let settingsOrigin = "title";
 let instructionsOrigin = "title";
 const radioScene = createRadioScene({ getState: () => state, mark, goTo });
-const callScene = createCallScene({ getState: () => state, setPhase, replyOptions, recommendation,
+const callScene = createCallScene({ getState: () => state, setPhase, replyOptions, recommendation, goTo,
   restart: () => { clearSave(); reset(); startAmbience(); },
   returnToTitle: () => { clearSave(); reset(); titleScreen(); },
 });
@@ -179,7 +179,7 @@ function frame(now) {
       moving = distance(position, old) > 0;
       face(dx, dy);
     } else if (path.length) {
-      let remaining = step;
+      let remaining = step * 1.4;
       while (path.length && remaining > 0) {
         const next = path[0];
         const gap = distance(next, position);
@@ -584,6 +584,11 @@ function archiveDocument(id, title, body) {
       actions.unshift({ text: "Return to Mara", primary: true, run: () => goTo("mara") });
     }
   }
+  // Once both bench tests and the letter are in, the next step is the bench.
+  if (state.phase === "archive" && state.evidence.has("letter") && !state.evidence.has("comparison")
+    && state.evidence.has("bench") && state.evidence.has("bench-silent")) {
+    actions.unshift({ text: "Compare at the receiver bench", primary: true, run: () => { close(); walkTo(stations.radio, radioScene.compare); } });
+  }
   show("Archive · Drawer 07", title, body, actions);
 }
 
@@ -633,7 +638,7 @@ function exercise(index) {
       : t("Source: the caller in {call} wanted this kind of reply.").replace("{call}", `“${t(exercises[learned.sourceIndex].title)}”`)
     : t("Source: your own earlier choice. No one approved it; choosing it still counts.");
   // The habit warning appears once, the first time a draft is marked.
-  const habit = index === 1 ? `\n${t("The marked reply is ECHO’s habit, not a hint.")}` : "";
+  const habit = index === 1 ? `\n${t("The marked reply repeats what ECHO learned from your choices. It is not a hint about the right answer.")}` : "";
   const adjusted = learned?.trait ? `<p class="terminal">${t("DRAFT ADJUSTED")}${habit}\n${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[learned.trait])}\n${source}</p>` : "";
   show(call.label, call.title, `<p class="record">${call.request}</p><p class="muted">${call.fact}</p>${prompt}${adjusted}`, [
     ...replyOptions(call.options, (option) => trainingFeedback(index, option)),
@@ -665,8 +670,8 @@ function trainingFeedback(index, option) {
   const body = index === 0
     ? `<p class="record">${t("Mara")}${colon()}“${critique}”</p><p class="muted">${t("Mara’s example")}${colon()}“${quoteOf(call.feedback)}”</p>`
     : `<p class="muted">${t("You said")}${colon()}“${t(option.text)}”</p><p class="record">${t("What the caller wanted")}${colon()}“${quoteOf(call.feedback)}”</p>`;
-  const filed = `<p class="muted">${t("ECHO filed your reply as")}${colon()}${t(tendencyLabels[option.trait])}</p>`;
-  const rule = index === 0 ? `<p>${t("How ECHO counts: each reply is filed under one kind. A reply the caller wanted counts three times; on this call, Mara’s example stands in for the caller. Any other reply counts once. From the next call on, ECHO marks the reply it would send. That mark is its habit, not a hint.")}</p>` : "";
+  const filed = `<p class="muted">${t("Your reply counts as")}${colon()}${t(tendencyLabels[option.trait])}</p>`;
+  const rule = index === 0 ? `<p>${t("How ECHO learns: your reply goes into the log below as one kind. The kind the caller wanted gets three dots; any other kind gets one. On this call, Mara’s example stands for what the caller wanted. Next call, ECHO marks a reply of the kind with the most dots.")}</p>` : "";
   show(call.label, index === 0 ? "Mara’s example" : "After the call",
     `${body}${filed}<p>${t(verdict)}</p>${missed}${rule}${index > 0 ? `<p class="muted">${t("What the caller liked doesn’t change the log")}${colon()}${t(call.fact)}</p>` : ""}${trainingLog(after)}<p class="muted">${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[leading])}</p><p>${t(next)}</p>`, [
       {
