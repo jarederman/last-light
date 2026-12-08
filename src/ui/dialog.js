@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-7a";
-import { t, translateHtml } from "../i18n/index.js?v=playtest-round-7a";
+import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-8a";
+import { t, translateHtml } from "../i18n/index.js?v=playtest-round-8a";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -125,7 +125,11 @@ dialog.addEventListener("cancel", (event) => {
 });
 
 let shownAt = 0;
+let guardUntil = 0;
 const clock = () => globalThis.performance?.now?.() ?? 0;
+// A panel that replaces itself on a timer ignores clicks briefly, so a click
+// aimed at the old panel cannot choose an answer on the new one.
+export function holdClicks(ms) { guardUntil = clock() + ms; }
 
 export function show(label, title, body, actions, afterOpen) {
   currentPanel = { label, title, body, actions, afterOpen };
@@ -158,7 +162,7 @@ export function show(label, title, body, actions, afterOpen) {
       }
     }
     button.addEventListener("click", (event) => {
-      if (event?.isTrusted && clock() - shownAt < 250) return;
+      if (event?.isTrusted && (clock() - shownAt < 250 || clock() < guardUntil)) return;
       playEffect("button"); run();
     });
     return button;

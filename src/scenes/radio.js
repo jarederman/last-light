@@ -1,6 +1,6 @@
-import { show, done } from "../ui/dialog.js?v=playtest-round-7a";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-7a";
-import { signalTrace } from "../ui/signal.js?v=playtest-round-7a";
+import { show, done } from "../ui/dialog.js?v=playtest-round-8a";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-8a";
+import { signalTrace } from "../ui/signal.js?v=playtest-round-8a";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open(playing = false) {
@@ -25,8 +25,7 @@ export function createRadioScene({ getState, mark, goTo }) {
       // The instruction comes first: the radio display is small.
       `${live ? "<p>Recording and timestamp saved for the rescue team.</p>" : "<p>This radio plays the old tape. Beside it is a spare receiver, the same model as the Kestrel’s, for testing.</p>"}
       <p class="terminal">${live ? "CHANNEL 04 · 00:17:06 · TONIGHT" : "ARCHIVE 07 · EIGHTEEN MONTHS AGO"}
-Captured after the coast station’s relay ping.</p>
-      ${playing ? '<p class="terminal playing">▶ PLAYING · CLICK · CLICK · CLICK · THEN SILENCE</p>' : ""}${signalTrace(live ? "Captured live recording" : "Archived recording")}
+Captured after the coast station’s relay ping.${playing ? '\n<span class="playing">▶ PLAYING · CLICK · CLICK · CLICK · THEN SILENCE</span>' : ""}</p>${signalTrace(live ? "Captured live recording" : "Archived recording")}
       ${state.phase === "investigation" && !state.reportSent ? '<p class="muted">You can attach the recording to a signal report at the Terminal.</p>' : ""}`, actions);
   }
 

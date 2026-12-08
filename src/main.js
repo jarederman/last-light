@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-7a";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-7a";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-7a";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-7a";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-7a";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-7a";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-7a";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-7a";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-7a";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-7a";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-7a";
+import { initialState } from "./core/state.js?v=playtest-round-8a";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-8a";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-8a";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-8a";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-8a";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-8a";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-8a";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-8a";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-8a";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-8a";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-8a";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-7a";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-7a";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-7a";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-7a";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-8a";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-8a";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-8a";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-8a";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -669,7 +669,7 @@ function trainingFeedback(index, option) {
   const body = index === 0
     ? `<p class="record">${t("Mara")}${colon()}“${critique}”</p><p class="muted">${t("Mara’s example")}${colon()}“${quoteOf(call.feedback)}”</p>`
     : `<p class="muted">${t("You said")}${colon()}“${t(option.text)}”</p><p class="record">${t("What the caller wanted")}${colon()}“${quoteOf(call.feedback)}”</p>`;
-  const rule = index === 0 ? `<p class="muted">${t("ECHO keeps this log. Each reply adds dots to its kind: three if it is what the caller wanted (on this call, Mara’s example), one if not. The kind with the most dots becomes ECHO’s next draft.")}</p>` : "";
+  const rule = index === 0 ? `<p class="muted">${t("ECHO keeps this log. Only the kind of reply you picked gets dots: three if it was what the caller wanted, one if not. On this first call, Mara’s example stands for what the caller wanted. The kind with the most dots becomes ECHO’s next draft.")}</p>` : "";
   show(call.label, index === 0 ? "Mara’s example" : "After the call",
     `${body}<p>${verdict}</p>${rule}${index > 0 ? `<p class="muted">${t("What the caller liked doesn’t change the log")}${colon()}${t(call.fact)}</p>` : ""}${trainingLog(after, { trait: option.trait, dots: earnedApproval ? 3 : 1 })}<p><strong>${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[leading])}</strong></p><p>${t(next)}</p>`, [
       {

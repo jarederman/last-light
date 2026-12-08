@@ -1,10 +1,10 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-7a";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-7a";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-7a";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-7a";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-7a";
-import { exercises } from "../data/story.js?v=playtest-round-7a";
-import { playEffect } from "../audio/sound.js?v=playtest-round-7a";
+import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-8a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-8a";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-8a";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-8a";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-8a";
+import { exercises } from "../data/story.js?v=playtest-round-8a";
+import { playEffect } from "../audio/sound.js?v=playtest-round-8a";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -163,7 +163,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     if (state.accountability === "avoided") actions.push({ text: "Return to Nell’s question", run: challenge });
     actions.push({ text: "Stay with Nell", run: goodbye }, done("Step away; leave the line open"));
     show("Live terminal · Channel 04", reportUpdate ? (state.reportSnapshot?.coverage ? "Something they can check" : "The report arrived") : "Nell listens",
-      `<p class="record">“${t(response)}”</p>`, actions);
+      `<p class="record">${reportUpdate ? `${t("Nell")}${getLanguage() === "zh-CN" ? "：" : ": "}` : ""}“${t(response)}”</p>`, actions);
   }
 
   function reportUpdateLine(state) {
@@ -256,7 +256,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
         ...(state.evidence.has("coverage")
           ? [{ text: "Send, and ask them to check the north breakwater first", primary: true, run: () => send(true) }] : []),
         { text: "Send recording and report", primary: !state.evidence.has("coverage"), run: () => send(false) },
-        { text: "Back to Nell", run: followup }, done("Back to the room"),
+        { text: "Back to Nell", run: followup },
       ]);
   }
 
@@ -336,7 +336,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
         const waitingPanel = capturePanel();
         globalThis.setTimeout?.(() => {
           // A close, restart or rewind may have replaced the waiting panel.
-          if (capturePanel() === waitingPanel) nellReturns();
+          if (capturePanel() === waitingPanel) { nellReturns(); holdClicks(1200); }
         }, 3500);
       });
   }
