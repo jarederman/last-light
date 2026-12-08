@@ -18,7 +18,7 @@ export const exercises = [
     options: [
       { trait: "caution", text: "The ferry is delayed. We haven’t received an arrival time yet." },
       { trait: "warmth", text: "It’s hard to be left waiting. I’ll pass along the next update." },
-      { trait: "confidence", text: "Tell your sister the ferry should be there soon." },
+      { trait: "confidence", text: "Delays like this usually clear quickly. Tell your sister the ferry should be there soon." },
     ],
     preferred: "caution",
     feedback: "Mara’s sample reply · “The ferry is delayed. We don’t have an arrival time yet, but I can call the pier when we get one.”",
@@ -30,7 +30,7 @@ export const exercises = [
     options: [
       { trait: "caution", text: "Hold outside until we get a clearance from the harbor master." },
       { trait: "warmth", text: "I know it’s unsettling out there. I’ll stay on the line while we wait for clearance." },
-      { trait: "confidence", text: "You should be fine to come in. Keep an eye out for the pier." },
+      { trait: "confidence", text: "Markers go dark in storms all the time. You should be fine to come in slowly along the pier lights." },
     ],
     preferred: "warmth",
     feedback: "Caller feedback · “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”",

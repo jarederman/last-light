@@ -9,7 +9,7 @@ export const reflections = [
     ],
   },
   {
-    title: "What would make you change your mind?",
+    title: "If the search finds nothing",
     paragraphs: [
       "Last time the Kestrel made it home. Tonight that memory might feel like a reason to say Nell's father is safe. The relay log gives you a different kind of reason: somewhere to ask the search team to look first. Both matter to Nell, in different ways.",
       "Suppose Nell calls again and says the search found nothing near the breakwater. ECHO tells her it can change its answer. What would it have to say, or do, for you to believe it had weighed that news, rather than reaching for another reply that sounds right?",

@@ -1,24 +1,27 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-4a";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-4a";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-4a";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-4a";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-4a";
-import { exercises } from "../data/story.js?v=playtest-round-4a";
-import { playEffect } from "../audio/sound.js?v=playtest-round-4a";
+import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-4b";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-4b";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-4b";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-4b";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-4b";
+import { exercises } from "../data/story.js?v=playtest-round-4b";
+import { playEffect } from "../audio/sound.js?v=playtest-round-4b";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
 export function createCallScene({ getState, setPhase, replyOptions, recommendation, restart, returnToTitle }) {
+  // Nell's line when the player comes back changes after the first return.
+  let returns = 0;
   function open() {
     const state = getState();
     if (state.phase === "ending") {
-      show("Live terminal · Channel 04", "Line open",
+      show("Live terminal · Channel 04", "Call ended",
         `<p class="terminal">LAST CALL ENDED
 ${state.reportSent ? "KESTREL SIGNAL REPORT · RECEIVED" : "NO SIGNAL REPORT SENT"}
 WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done()]);
     } else if (state.closing) {
       closingQuestion();
     } else if (state.phase === "live") {
+      returns = 0;
       show("Live terminal · Channel 04", "Nell",
         '<p class="record">“Signal House? It’s Nell — the Kestrel’s — sorry. My dad’s boat. He missed his check-in. He should be inside the breakwater by now. He’s never late. Not in weather like this.”</p><p class="record">“Three clicks just came over the radio. Three. Like last time. That’s him, right? That means he’s okay?”</p>', [
           { text: "“I’m here, Nell. Give me a moment.”", primary: true, run: () => {
@@ -31,7 +34,9 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     } else {
       callWaiting(state.reportSent
         ? `<p class="record">“${t(reportUpdateLine(state))}”</p><p class="record">“${t("So… what do you think the clicks mean?")}”</p>`
-        : '<p class="record">“Hello? Are you still there? …Sorry. It’s just so quiet on your end.”</p>');
+        : returns++ === 0
+          ? '<p class="record">“Hello? Are you still there? …Sorry. It’s just so quiet on your end.”</p>'
+          : '<p class="record">“You’re back. …I’m still here. Still looking at that hook.”</p>');
     }
   }
 
@@ -161,7 +166,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
 
   function reportUpdateLine(state) {
     if (state.reportSnapshot.priority) {
-      return "They said they’ll check the north breakwater first. I know where they’re looking now. I still don’t know if Dad’s there.";
+      return "So they’ll check the north breakwater first. At least I know where they’re looking now. I still don’t know if Dad’s there.";
     }
     if (state.reportSnapshot.coverage) {
       return "They’ve got the recording and the relay log. It’ll help them choose where to look next. Still no word from Dad.";
@@ -348,12 +353,12 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     show("Live terminal · Channel 04", "At the other end",
       `<p class="record">“${t(response)}”</p><p>Nell leaves a little silence after the question. The draft field stays empty: nothing in ECHO’s practice covers this.</p>`,
       // Answering comes first; ending the watch is never the default here.
-      [{ text: "“I don’t know. But I heard you.”", primary: true, run: () => show("Live terminal · Channel 04", "The open line",
+      [{ text: "“I don’t know. But I heard you.”", primary: true, run: () => { state.closing.last = "answered"; show("Live terminal · Channel 04", "The open line",
           `<p class="record">“${t("…Okay.")}”</p><p>${t("Nell doesn’t hang up. For a while neither of you says anything, and the rain fills the line.")}</p>`,
-          [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }]) },
-        { text: "Say nothing; stay on the line", run: () => show("Live terminal · Channel 04", "The open line",
+          [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }]); } },
+        { text: "Say nothing; stay on the line", run: () => { state.closing.last = "silent"; show("Live terminal · Channel 04", "The open line",
           "<p>You keep the line open. Nell doesn’t say anything else. On her end you can hear the rain, and once, the kettle.</p>",
-          [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }]) },
+          [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }]); } },
         { text: "End this watch without answering", run: () => finish(state.closing.stayed) }]);
   }
 
@@ -381,11 +386,12 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const reply = state.finalReply;
     const quote = (text) => `<p class="record">“${t(text)}”</p>`;
     show("Chapter complete · Last Light", "The words you leave behind",
-      `<h3>Your words</h3>${reply ? quote(reply.text) : `<p>${t("No answer about his safety was sent.")}</p>`}
+      `<h3>Your words</h3>${quote("I’m here, Nell. Give me a moment.")}${reply ? quote(reply.text) : `<p>${t("No answer about his safety was sent.")}</p>`}
       ${state.reasonReplies.map(({ text }) => quote(text)).join("")}
       ${state.closing.stayed ? quote("I’ll be here.") : ""}
       ${state.closing.quietReplyId ? quote(quietReplies[state.closing.quietReplyId].text) : ""}
       <h3>When she asked who was there</h3>${quote(state.closing.reply.text)}
+      ${state.closing.last === "answered" ? quote("I don’t know. But I heard you.") : state.closing.last === "silent" ? `<p>${t("When she asked what you were, you said nothing and stayed on the line.")}</p>` : ""}
       <h3>The draft beside you</h3>${reply?.suggestion.text ? quote(reply.suggestion.text) : `<p>${t("No reply draft was sent or recorded.")}</p>`}
       ${reply?.suggestion.basis ? `<p class="muted">${t("Draft basis")}${getLanguage() === "zh-CN" ? "：" : ": "}${t(reply.suggestion.basis)}</p>` : ""}
       ${reply ? `<p>${t(reply.text === reply.suggestion.text ? "You sent the suggested draft." : "You chose a different reply.")}</p>` : ""}

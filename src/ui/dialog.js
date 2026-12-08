@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-4a";
-import { t, translateHtml } from "../i18n/index.js?v=playtest-round-4a";
+import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-4b";
+import { t, translateHtml } from "../i18n/index.js?v=playtest-round-4b";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -37,6 +37,10 @@ function applyLayout() {
   // Wide screens keep sentence-length radio answers on the instrument's own
   // display; only short device keys remain in the tray below it.
   dialog.dataset.layout = device && narrow ? "stacked" : dense ? "screen" : "";
+  // Three or more short terminal keys sit two to a row, so none falls below
+  // the edge of the screen.
+  dialog.dataset.grid = surface === "terminal" && labels.length >= 3
+    && labels.every((text) => visualLength(text) <= 30) ? "two" : "";
   if (narrowQuery) placeChoices(dialog.dataset.layout === "screen");
   updateMoreCue();
 }
@@ -82,7 +86,8 @@ function scroller() {
 // more text or choices remain below the visible edge.
 function updateMoreCue() {
   const element = dialog.open ? scroller() : null;
-  const more = Boolean(element) && element.scrollTop + element.clientHeight < element.scrollHeight - 4;
+  // The bottom spacer (26px) is not content; ignore it when deciding.
+  const more = Boolean(element) && element.scrollTop + element.clientHeight < element.scrollHeight - 30;
   moreCue.hidden = !more;
   if (!more) return;
   moreCue.textContent = `▾ ${t("More below")}`;

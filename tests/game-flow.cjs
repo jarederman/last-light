@@ -156,7 +156,7 @@ async function train(game, tendency = null) {
   const targets = (...labels) => labels.map(t);
   assert.equal(title(), "Last Light");
   action("Credits");
-  assert.equal(title(), t("Made with care"));
+  assert.equal(title(), t("Credits"));
   key("Escape");
   assert.equal(title(), "Last Light", "Closing credits returns to the title");
   assert.ok(!elements["panel-body"].innerHTML.includes("WASD"), "Title keeps controls in Instructions");
@@ -582,7 +582,7 @@ async function testProvenanceAndPublicNotes() {
       assert.ok(body().includes(t("If the request names a time: wait that long, then ask whether to keep holding.")));
       assert.ok(body().includes(t("What would you ask a third station before you trusted it with news of the Kestrel?")));
       action("Back to the notes");
-      for (const section of ["The suggested draft", "What would make you change your mind?", "The open line"]) {
+      for (const section of ["The suggested draft", "If the search finds nothing", "The open line"]) {
         action(section); assert.equal(title(), t(section)); action("Back to the notes");
       }
       action("Why I made this");
@@ -886,7 +886,7 @@ async function testHandoverPriorityAndDraftFacts() {
   action("Send, and ask them to check the north breakwater first");
   assert.match(elements["panel-body"].innerHTML, /check the north-breakwater coverage first/);
   action("Tell Nell the report arrived");
-  assert.match(elements["panel-body"].innerHTML, /check the north breakwater first\. I know where they’re looking now/);
+  assert.match(elements["panel-body"].innerHTML, /check the north breakwater first\. At least I know where they’re looking now/);
   action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first");
   assert.match(elements["panel-body"].innerHTML, /I can put the radio down, then/);
   action("Skip the pause"); action("I’m listening to you"); action("End this watch");
