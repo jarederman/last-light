@@ -4,7 +4,7 @@ export function epilogue(state) {
   const search = !state.reportSent
     ? "The search goes on with what the team already had. Nothing was sent from your shift: no recording, no notes."
     : state.reportSnapshot.priority
-      ? "The search team turns toward the north breakwater first, the area your relay log pointed to. It is a place to look, not a sighting. The Kestrel is still unconfirmed."
+      ? "The search team turns toward the north breakwater first, the area your relay log pointed to. The Kestrel is still unconfirmed."
       : state.reportSnapshot.coverage
       ? "The team has your recording, the time and the relay log. They choose their own next sweep. The Kestrel is still unconfirmed."
       : "The team has your recording and timestamp. They request the relay coverage log before choosing their next sweep. The clicks do not establish who sent them.";

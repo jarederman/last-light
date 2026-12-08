@@ -450,3 +450,7 @@ dialog .panel::after, dialog[data-surface="radio"] #panel-body::after { content:
 dialog .terminal.playing { color: #ffd88f; animation: playing 0.6s steps(2) 3; }
 @keyframes playing { 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { dialog .terminal.playing { animation: none; } }
+
+/* Reply options on the terminal stay compact so every choice fits on screen. */
+dialog[data-surface="terminal"] .action { min-height: 40px; padding: 7px 12px; }
+dialog .notes li { align-items: flex-start; }

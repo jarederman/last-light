@@ -49,9 +49,9 @@ export const stationRequests = [
   {
     id: "search",
     text: "If the search team says anything about the Kestrel on the radio, tell me, even if I’m not talking.",
-    a: "After one minute, it asks whether Nell is still there.",
+    a: "After one minute, it asks whether Nell is still there. It doesn’t pass on the search team’s news either.",
     b: "It holds the line in silence until Nell speaks. When the search team mentions the Kestrel, it stays quiet.",
-    question: "This time Station B kept quiet when Nell needed it to speak. It failed on a request nobody prepared it for. How much should that change what you thought about its other answers?",
+    question: "This time Station B kept quiet when Nell needed it to speak. Nobody had prepared it for this request, and it failed. How much should that change what you thought about its other answers?",
   },
 ];
 

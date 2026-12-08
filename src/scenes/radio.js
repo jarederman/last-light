@@ -1,6 +1,6 @@
-import { show, done } from "../ui/dialog.js?v=playtest-round-2";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-2";
-import { signalTrace } from "../ui/signal.js?v=playtest-round-2";
+import { show, done } from "../ui/dialog.js?v=playtest-round-3";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-3";
+import { signalTrace } from "../ui/signal.js?v=playtest-round-3";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open(playing = false) {
@@ -76,27 +76,30 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
     show("Radio · Signal comparison", "Two sources, one pattern",
       `<div class="trace-pair">${signalTrace("Archive 07 · source unknown")}${signalTrace("Bench · automatic, microphone unplugged")}</div>
       <p>What can the match establish about the old recording?</p>`, [
-        { text: "The old recording was definitely automatic.", run: () => comparisonResult(false) },
+        { text: "The old recording was definitely automatic.", run: () => comparisonResult(false, "automatic") },
         { text: "An automatic set can make the same reply. The old source is still unknown.", run: () => comparisonResult(true) },
-        { text: "The skipper must have answered by hand.", run: () => comparisonResult(false) },
+        { text: "The skipper must have answered by hand.", run: () => comparisonResult(false, "skipper") },
         { text: "Back to the bench", run: bench }, done(),
       ]);
   }
 
-  function comparisonResult(grounded) {
+  function comparisonResult(grounded, wrong = null) {
     if (grounded) mark("comparison");
     const state = getState();
     const archivePhase = state.phase === "archive";
     const hasManual = state.evidence.has("manual");
     const next = archivePhase
       ? hasManual
-        ? "Take your findings to Mara by the window."
+        ? "Go back to Mara by the window."
         : "Read the receiver manual in the Archive before taking your findings to Mara."
       : "";
     show("Radio · Signal comparison", grounded ? "An observation for the log" : "Not quite",
       grounded
         ? `<p>The bench made the same three clicks with its microphone unplugged. Either source could explain the old tape.</p><p class="muted">Comparison added to your field journal.</p>${next ? `<p class="muted">${next}</p>` : ""}`
-        : '<p>The bench made those clicks without a person replying. The tape alone cannot tell you which source made the old signal.</p>', [
+        // Each wrong answer gets the evidence that cuts against it.
+        : `<p>${wrong === "skipper"
+          ? "Nell’s letter says he would tap three times. But the bench made the same clicks with nobody there, so the tape alone can’t show it was him."
+          : "The bench shows a set like this can make the clicks by itself. It doesn’t show the Kestrel’s set did: its switch position is unknown, and the skipper promised three taps of his own."}</p>`, [
         ...(grounded && archivePhase
           ? [hasManual
             ? { text: "Return to Mara", primary: true, run: () => goTo("mara") }

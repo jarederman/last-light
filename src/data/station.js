@@ -3,7 +3,12 @@
 export const playerStart = { x: 320, y: 355 };
 export const walkBounds = { left: 47, top: 215, right: 599, bottom: 377 };
 export const interactionPoints = {
-  mara: { label: "Mara", x: 319, y: 243, markerY: 164 },
+  // Mara's collision is wide, so she can be addressed from the front or either
+  // side rather than only from one narrow spot.
+  mara: {
+    label: "Mara", x: 319, y: 243, markerY: 164,
+    approaches: [{ x: 319, y: 272 }, { x: 288, y: 246 }, { x: 350, y: 246 }],
+  },
   radio: { label: "Radio", x: 143, y: 248, markerY: 157 },
   archive: { label: "Archive", x: 522, y: 248, markerX: 528, markerY: 154 },
   terminal: {
