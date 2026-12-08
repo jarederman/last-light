@@ -1,6 +1,6 @@
-import { show, done } from "../ui/dialog.js?v=playtest-round-8a";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-8a";
-import { signalTrace } from "../ui/signal.js?v=playtest-round-8a";
+import { show, done } from "../ui/dialog.js?v=playtest-round-8b";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-8b";
+import { signalTrace } from "../ui/signal.js?v=playtest-round-8b";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open(playing = false) {
@@ -46,9 +46,12 @@ Captured after the coast station’s relay ping.${playing ? '\n<span class="play
 AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
       ${test.result === null ? '<p>A spare of the Kestrel’s radio is connected to a local test line. Its microphone is unplugged.</p><p class="muted">Send one ping with auto-reply off, then turn it on and send another.</p>' : signalTrace("Bench output", test.result)}
       <p class="muted">${testedBoth
-        ? evidence.has("letter") ? "Both tests are logged. Compare the automatic reply with the old tape." : "Both tests are logged. Before comparing, read Nell’s letter at the Archive desk: it says what the skipper’s three taps meant."
+        ? evidence.has("comparison") ? "Both tests are logged, and your comparison is in the field journal."
+          : evidence.has("letter") ? "Both tests are logged. Compare the automatic reply with the old tape." : "Both tests are logged. Before comparing, read Nell’s letter at the Archive desk: it says what the skipper’s three taps meant."
         : evidence.has("bench") || evidence.has("bench-silent")
-          ? "One test logged. Now flip the switch and send another ping."
+          ? evidence.has(test.automatic ? "bench" : "bench-silent")
+            ? "One test logged. Now flip the switch and send another ping."
+            : "One test logged. Send a ping in this switch position."
           : "The switch on the real Kestrel is still unknown."}</p>`, [
         { text: `Turn auto-reply ${test.automatic ? "off" : "on"}`, run: () => {
           stopSignal();

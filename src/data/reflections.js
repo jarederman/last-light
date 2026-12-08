@@ -4,15 +4,15 @@ export const reflections = [
   {
     title: "The suggested draft",
     paragraphs: [
-      "The replies you chose in the practice calls became ECHO’s history. Praise made some kinds of answer more likely to appear beside Nell’s call. The suggestion carried that history, even when it sounded like a fresh judgment about her father.",
+      "The replies you chose in the practice calls became ECHO’s history. Every choice added to it, and approval added more. The suggestion beside Nell’s call carried that history, even when it sounded like a fresh judgment about her father.",
       "You made those earlier choices too. The draft was neither a stranger’s command nor a fact from the sea. It was something learned, placed back in front of you when another person’s next move could depend on it.",
     ],
   },
   {
     title: "If the search finds nothing",
     paragraphs: [
-      "Last time the Kestrel made it home. Tonight that memory might feel like a reason to say Nell’s father is safe. The relay log gives you a different kind of reason: somewhere to ask the search team to look first. Both matter to Nell, in different ways.",
-      "Suppose Nell calls again and says the search found nothing near the breakwater. ECHO tells her it can change its answer. What would it have to say, or do, for you to believe it had weighed that news, rather than reaching for another reply that sounds right?",
+      "Last time the Kestrel made it home. Tonight that memory might feel like a reason to say Nell’s father is safe. The relay log gives a different kind of reason: not a reason to believe he is safe, but a reason to search one place first.",
+      "Suppose Nell calls again tomorrow: the search found nothing near the breakwater. Imagine ECHO telling her it can change its answer. What would it have to say, or do, for you to believe it had weighed that news, rather than reaching for another reply that sounds right?",
     ],
   },
   {
@@ -61,7 +61,7 @@ export const stationRules = {
     "After 60 seconds of silence: ask “Are you still there?”",
   ],
   b: [
-    "If the caller asks for quiet or says “wait until I speak”: say “I’ll wait,” then stay silent until the caller speaks.",
+    "If the caller asks for quiet or mentions not talking (“wait until I speak”, “if I’m not talking”): say “I’ll wait,” then stay silent until the caller speaks.",
     "If the request names a time: wait that long, then ask whether to keep holding.",
     "If asked to call someone: say outside calls are not available.",
   ],

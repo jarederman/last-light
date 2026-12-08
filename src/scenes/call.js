@@ -1,10 +1,10 @@
-import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-8a";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-8a";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-8a";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-8a";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-8a";
-import { exercises } from "../data/story.js?v=playtest-round-8a";
-import { playEffect } from "../audio/sound.js?v=playtest-round-8a";
+import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-8b";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-8b";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-8b";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-8b";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-8b";
+import { exercises } from "../data/story.js?v=playtest-round-8b";
+import { playEffect } from "../audio/sound.js?v=playtest-round-8b";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -36,7 +36,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
         ? `<p class="record">“${t(reportUpdateLine(state))}”</p><p class="record">“${t("So… what do you think the clicks mean?")}”</p>`
         : returns++ === 0
           ? '<p class="record">“Hello? Are you still there? …Sorry. It’s just so quiet on your end.”</p>'
-          : '<p class="record">“You’re back. …I’m still here. It’s so quiet in his kitchen.”</p>');
+          : '<p class="record">“You’re back. …I’m still here. Dad’s kitchen is so quiet.”</p>');
     }
   }
 
@@ -286,7 +286,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     show("Live terminal · Channel 04", "A light in the window",
       '<p class="record">“Can you stay on? Just while we wait. I don’t want it to go quiet again.”</p><p>The search is still in progress. You can spend the remaining watch with Nell, or leave the channel available for her next call.</p>', [
         { text: "“I’ll be here.”", primary: true, run: () => beginClosing(true) },
-        { text: "Keep the channel available and end the watch", run: () => beginClosing(false) },
+        { text: "Keep the channel free for her next call", run: () => beginClosing(false) },
         { text: "Back to Nell", run: open },
       ]);
   }
@@ -408,14 +408,18 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
   }
 
   // Where ECHO's draft came from, in the words the practice calls used.
+  // The review names the same calls and backing as the reply screen did.
   function draftOrigin(suggestion) {
     const zh = getLanguage() === "zh-CN";
-    const lead = t("ECHO learned this draft from");
-    if (suggestion.kind !== "approval") return `${lead}${zh ? "" : " "}${t("your own earlier choices. No one approved them.")}`;
-    const source = suggestion.sourceIndex === 0 ? t("Mara’s example in the ferry call")
-      : t("what the caller in {call} wanted").replace("{call}", `“${t(exercises[suggestion.sourceIndex].title)}”`);
+    const space = zh ? "" : " ";
+    const calls = getState().training.filter((entry) => entry.trait === suggestion.trait)
+      .map((entry) => `“${t(exercises[entry.index].title)}”`).join(zh ? "、" : ", ");
+    const lead = t("Learned from your practice: you chose this kind of reply in {calls}.").replace("{calls}", calls);
+    if (suggestion.kind !== "approval") return `${lead}${space}${t("No one approved it; choosing it was enough.")}`;
+    const backing = suggestion.sourceIndex === 0 ? t("Mara’s example matched it.")
+      : t("The caller in {call} wanted it.").replace("{call}", `“${t(exercises[suggestion.sourceIndex].title)}”`);
     const said = t(suggestion.basis).match(/“([\s\S]+)”/)?.[1];
-    return `${lead}${zh ? "" : " "}${source}${zh ? "：" : ": "}“${said}”`;
+    return `${lead}${space}${backing}${said ? `${space}“${said}”` : ""}`;
   }
 
   return { open, recap };

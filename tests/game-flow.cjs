@@ -220,7 +220,7 @@ async function train(game, tendency = null) {
   for (const choice of choices) { use("Terminal"); action(choice); action("File this call"); }
   assert.deepEqual(recommended(), targets("Mara"));
   use("Mara"); action("Take the shift");
-  assert.ok(elements["panel-body"].innerHTML.includes(t("You have been ECHO. The figure in the room is ECHO’s avatar, and every reply it sent tonight was one you chose.")));
+  assert.ok(elements["panel-body"].innerHTML.includes(t("You have been ECHO. The figure in the room is ECHO’s avatar, and every reply it sent tonight was one you chose. The station, its radio and its files are real.")));
   action("And Mara?");
   assert.ok(elements["panel-body"].innerHTML.includes(t("When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.")),
     "The reveal names Mara's replies as prepared lines");
@@ -449,7 +449,7 @@ async function testConsequences() {
           if (route === "avoided") action("I need a moment before I answer");
         }
       }
-      action("Stay with Nell"); action(route === "available" ? "Keep the channel available and end the watch" : "I’ll be here");
+      action("Stay with Nell"); action(route === "available" ? "Keep the channel free for her next call" : "I’ll be here");
       if (route !== "available") {
         action("I’ll wait for you to speak first");
         action("Skip the pause");
@@ -560,7 +560,7 @@ async function testProvenanceAndPublicNotes() {
       action("Review this shift");
       assert.ok(body().includes(t(path.presence === "I’m ECHO-01" ? "I’m ECHO-01, the station’s response system." : path.presence === "I’m listening to you" ? "I’m listening to you. I can go back over what you said, and change my answer." : "I don’t know what would make me someone. I can tell you what I did tonight.")));
       const quoted = t(path.basis).match(/“([\s\S]+)”/)?.[1];
-      assert.ok(body().includes(quoted ?? t("your own earlier choices. No one approved them.")), "The ending quotes the original basis, not a recomputed one");
+      assert.ok(body().includes(quoted ?? t("No one approved it; choosing it was enough.")), "The ending quotes the original basis, not a recomputed one");
       const record = body();
       action("A second look");
       action("Imagine another call");
@@ -822,7 +822,7 @@ async function testSaveAndContinue() {
   second.action("Continue shift");
   assert.equal(second.elements.dialog.open, false, "Continuing returns to the room");
   second.key("j");
-  assert.match(second.elements["panel-body"].innerHTML, /data-done="true">Kestrel's three-click recording/);
+  assert.match(second.elements["panel-body"].innerHTML, /data-done="true">Kestrel’s three-click recording/);
   assert.match(second.elements["panel-body"].innerHTML, /Three clicks after a relay ping\. No voice\./, "The journal keeps a short fact");
   second.action("Close journal"); second.key("Escape"); second.action("Return to title"); second.action("Return to title");
   assert.ok(!second.hasAction("Continue shift"), "Leaving a shift clears the save");
