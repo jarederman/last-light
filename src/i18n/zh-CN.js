@@ -1,5 +1,6 @@
 // English source messages are stable translation keys; internal game IDs are never translated.
 export const zhCN = {
+  "End this watch without answering": "不回答，结束这一班",
   "Nothing the station knows confirms that he is safe.": "站里知道的情况里，没有一条能确认他安全。",
   "Tie: your most recent choice decides the draft.": "平局时，以你最近一次的选择为准。",
   "The marked reply is ECHO’s habit, not a hint.": "被标出的那条是 ECHO 的习惯，不是提示。",
@@ -258,7 +259,7 @@ export const zhCN = {
   "Write down what we actually heard. We can leave a little room for what we don’t know.": "先记下我们确实听到了什么。至于还不知道的事，可以留一点余地。",
   "Archive · Drawer 07": "档案桌 · 07 号抽屉",
   "The Kestrel file": "红隼号档案",
-  "Two documents are clipped to the recording slip.": "录音记录单上夹着两份文件。",
+  "Two documents are clipped to the recording slip. Read both.": "录音记录单上夹着两份文件。两份都要读。",
   "Read Nell’s letter": "阅读内尔的信",
   "A note from Nell": "内尔的信",
   "Dad says the mic sticks when it’s rough out. If he can hear us but can’t talk, he’ll tap three times. Three. So we know he’s there. Please write this down somewhere. — Nell": "爸爸说，风浪一大，麦克风就会卡住。要是他听得见我们、却说不了话，他就敲三下。三下。让我们知道他还在。请你们一定记下来。——内尔",

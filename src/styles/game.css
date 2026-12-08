@@ -454,3 +454,8 @@ dialog .terminal.playing { color: #ffd88f; animation: playing 0.6s steps(2) 3; }
 /* Reply options on the terminal stay compact so every choice fits on screen. */
 dialog[data-surface="terminal"] .action { min-height: 40px; padding: 7px 12px; }
 dialog .notes li { align-items: flex-start; }
+
+/* ECHO's draft is marked, not recommended: same weight as the other replies,
+   with a quiet tag instead of a highlight. */
+dialog .action.suggested { background: inherit; border-style: dashed; }
+dialog .action.suggested .tag { color: #9fb3ad; }

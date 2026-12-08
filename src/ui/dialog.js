@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-3";
-import { t, translateHtml } from "../i18n/index.js?v=playtest-round-3";
+import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-4a";
+import { t, translateHtml } from "../i18n/index.js?v=playtest-round-4a";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -119,6 +119,9 @@ dialog.addEventListener("cancel", (event) => {
   if (dialog.dataset.menu === "title") event.preventDefault();
 });
 
+let shownAt = 0;
+const clock = () => globalThis.performance?.now?.() ?? 0;
+
 export function show(label, title, body, actions, afterOpen) {
   currentPanel = { label, title, body, actions, afterOpen };
   beforeOpen();
@@ -147,9 +150,13 @@ export function show(label, title, body, actions, afterOpen) {
       detail.textContent = note;
       button.append(detail);
     }
-    button.addEventListener("click", () => { playEffect("button"); run(); });
+    button.addEventListener("click", (event) => {
+      if (event?.isTrusted && clock() - shownAt < 250) return;
+      playEffect("button"); run();
+    });
     return button;
   }));
+  shownAt = clock();
   if (!dialog.open) dialog.showModal();
   for (const element of [byId("panel-body"), byId("panel-body").parentElement]) if (element) element.scrollTop = 0;
   applyLayout();

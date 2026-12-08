@@ -1,10 +1,10 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-3";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-3";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-3";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-3";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-3";
-import { exercises } from "../data/story.js?v=playtest-round-3";
-import { playEffect } from "../audio/sound.js?v=playtest-round-3";
+import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-4a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-4a";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-4a";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-4a";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-4a";
+import { exercises } from "../data/story.js?v=playtest-round-4a";
+import { playEffect } from "../audio/sound.js?v=playtest-round-4a";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -347,13 +347,14 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     }
     show("Live terminal · Channel 04", "At the other end",
       `<p class="record">“${t(response)}”</p><p>Nell leaves a little silence after the question. The draft field stays empty: nothing in ECHO’s practice covers this.</p>`,
-      [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) },
-        { text: "“I don’t know. But I heard you.”", run: () => show("Live terminal · Channel 04", "The open line",
+      // Answering comes first; ending the watch is never the default here.
+      [{ text: "“I don’t know. But I heard you.”", primary: true, run: () => show("Live terminal · Channel 04", "The open line",
           `<p class="record">“${t("…Okay.")}”</p><p>${t("Nell doesn’t hang up. For a while neither of you says anything, and the rain fills the line.")}</p>`,
           [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }]) },
         { text: "Say nothing; stay on the line", run: () => show("Live terminal · Channel 04", "The open line",
           "<p>You keep the line open. Nell doesn’t say anything else. On her end you can hear the rain, and once, the kettle.</p>",
-          [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }]) }]);
+          [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }]) },
+        { text: "End this watch without answering", run: () => finish(state.closing.stayed) }]);
   }
 
   function finish(stayed) {

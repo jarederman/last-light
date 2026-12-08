@@ -228,7 +228,7 @@ async function train(game, tendency = null) {
   assert.deepEqual(recommended(), targets("Live terminal"));
   use("Live terminal"); action("Give me a moment");
   action("Let me look into it first");
-  assert.deepEqual(recommended(), targets("Radio", "Archive", "Live terminal"));
+  assert.deepEqual(recommended(), targets("Radio", "Live terminal"));
 }
 
 async function testGroundedReport() {

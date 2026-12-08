@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-3";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-3";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-3";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-3";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-3";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-3";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-3";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-3";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-3";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-3";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-3";
+import { initialState } from "./core/state.js?v=playtest-round-4a";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-4a";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-4a";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-4a";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-4a";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-4a";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-4a";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-4a";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-4a";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-4a";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-4a";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-3";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-3";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-3";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-3";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-4a";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-4a";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-4a";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-4a";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -448,8 +448,7 @@ function renderWorld() {
   const active = {
     mara: ["arrival", "ready"].includes(state.phase) || (state.phase === "archive" && archiveReady),
     radio: ["archive", "investigation"].includes(state.phase) && !state.evidence.has(live ? "live" : "comparison"),
-    archive: (state.phase === "archive" && (!state.evidence.has("manual") || !state.evidence.has("letter")))
-      || (state.phase === "investigation" && !state.evidence.has("rechecked")),
+    archive: state.phase === "archive" && (!state.evidence.has("manual") || !state.evidence.has("letter")),
     terminal: ["lesson", "trial", "live", "investigation"].includes(state.phase),
   };
   for (const [key, station] of Object.entries(stations)) {
@@ -552,7 +551,7 @@ function radio() {
 }
 
 function archive() {
-  show("Archive · Drawer 07", "The Kestrel file", "<p>Two documents are clipped to the recording slip.</p>", [
+  show("Archive · Drawer 07", "The Kestrel file", "<p>Two documents are clipped to the recording slip. Read both.</p>", [
     { text: "Read Nell’s letter", run: () => archiveDocument("letter", "A note from Nell",
       "<p class='record'>“Dad says the mic sticks when it’s rough out. If he can hear us but can’t talk, he’ll tap three times. Three. So we know he’s there. Please write this down somewhere. — Nell”</p><p class='muted'>Filed eighteen months ago.</p>") },
     { text: "Read the receiver manual", run: () => archiveDocument("manual", "Automatic reply circuit",
