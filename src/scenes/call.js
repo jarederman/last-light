@@ -1,10 +1,10 @@
-import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-5a";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-5a";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-5a";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-5a";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-5a";
-import { exercises } from "../data/story.js?v=playtest-round-5a";
-import { playEffect } from "../audio/sound.js?v=playtest-round-5a";
+import { show, done, capturePanel } from "../ui/dialog.js?v=playtest-round-6a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-6a";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-6a";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-6a";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-6a";
+import { exercises } from "../data/story.js?v=playtest-round-6a";
+import { playEffect } from "../audio/sound.js?v=playtest-round-6a";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -101,7 +101,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     }[snapshot.trait];
     const space = zh ? "" : " ";
     const basisNote = snapshot.basis && calls
-      ? `${t("Learned from your practice: you chose this kind of reply in {calls}.").replace("{calls}", calls)}${space}${backing}${check ? `${space}${t("Before you send")}${zh ? "：" : ": "}${t(check)}` : ""}` : null;
+      ? `${t("Learned from your practice: you chose this kind of reply in {calls}.").replace("{calls}", calls)}${space}${backing}${check ? `\n${t("Before you send")}${zh ? "：" : ": "}${t(check)}` : ""}` : null;
     const prompt = suggested ? "Choose what to send. The marked reply follows your practice choices." : "Choose what to tell Nell.";
     show("Live terminal · Reply draft", "What do you tell Nell?",
       `${suggested ? "" : `<p class="muted">${t(prompt)}</p>`}`,

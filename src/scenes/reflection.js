@@ -1,6 +1,6 @@
-import { show } from "../ui/dialog.js?v=playtest-round-5a";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-5a";
-import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=playtest-round-5a";
+import { show } from "../ui/dialog.js?v=playtest-round-6a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-6a";
+import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=playtest-round-6a";
 
 export function reflectionMenu(back, backText = "Back to the end of the watch") {
   function menu() {

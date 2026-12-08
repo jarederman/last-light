@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-5a";
-import { t, translateHtml } from "../i18n/index.js?v=playtest-round-5a";
+import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-6a";
+import { t, translateHtml } from "../i18n/index.js?v=playtest-round-6a";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -150,10 +150,12 @@ export function show(label, title, body, actions, afterOpen) {
     }
     button.append(t(text));
     if (note) {
-      const detail = document.createElement("span");
-      detail.className = "note";
-      detail.textContent = note;
-      button.append(detail);
+      for (const line of note.split("\n")) {
+        const detail = document.createElement("span");
+        detail.className = "note";
+        detail.textContent = line;
+        button.append(detail);
+      }
     }
     button.addEventListener("click", (event) => {
       if (event?.isTrusted && clock() - shownAt < 250) return;

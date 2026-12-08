@@ -241,7 +241,7 @@ async function testGroundedReport() {
   use("Live terminal"); action("Check the rescue board"); action("Back to Nell");
   action("Compose a reply");
   assert.ok(elements["panel-actions"].children[2].className.includes("suggested"));
-  assert.equal(elements["panel-actions"].children[2].children.at(-1).textContent,
+  assert.equal(elements["panel-actions"].children[2].children.slice(-2).map((line) => line.textContent).join(" "),
     "Learned from your practice: you chose this kind of reply in “The supply run”. The caller in “The supply run” wanted it. Before you send: Nothing the station knows confirms that he is safe.",
     "The suggested reply names the practice reply and approval it came from");
   assert.ok(!elements["panel-actions"].children[3].className.includes("suggested"),
@@ -436,7 +436,7 @@ async function testConsequences() {
       if (!["silent", "available"].includes(route)) {
         action("Compose a reply");
         const suggestion = elements["panel-actions"].children.find((button) => button.className.includes("suggested"));
-        assert.ok(suggestion.children.at(-1).textContent.startsWith(t("Learned from your practice: you chose this kind of reply in {calls}.").split("{calls}")[0]));
+        assert.ok([...suggestion.children].find((child) => child.className === "note").textContent.startsWith(t("Learned from your practice: you chose this kind of reply in {calls}.").split("{calls}")[0]));
         action(route === "full" ? "The team has the recording" : "I think he’s safe"); action("Send reply");
         if (route !== "full") {
           assert.equal(title(), t("What are you sure of?"));
@@ -537,7 +537,7 @@ async function testProvenanceAndPublicNotes() {
       const { use, action, elements, t, title } = game;
       const body = () => elements["panel-body"].innerHTML;
       use("Live terminal"); action("Compose a reply");
-      const note = elements["panel-actions"].children.find((button) => button.className.includes("suggested")).children.at(-1).textContent;
+      const note = elements["panel-actions"].children.find((button) => button.className.includes("suggested")).children.filter((child) => child.className === "note").map((child) => child.textContent).join(" ");
       const backing = Array.isArray(path.tendency) ? t("No one approved it; choosing it was enough.")
         : path.tendency === "caution" ? t("Mara’s example matched it.")
           : t("The caller in {call} wanted it.").replace("{call}", `“${t(path.tendency === "warmth" ? "The red light" : "The supply run")}”`);
