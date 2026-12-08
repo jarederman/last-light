@@ -1,21 +1,21 @@
-import { initialState } from "./core/state.js?v=playtest-round-1";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-1";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-1";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-1";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-1";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-1";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-1";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-1";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-1";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-1";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-1";
+import { initialState } from "./core/state.js?v=playtest-round-2";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-2";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-2";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-2";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-2";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-2";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-2";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-2";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-2";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-2";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-2";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-1";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-1";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-1";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-1";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-2";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-2";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-2";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-2";
 
-configureDialog(stopWalking);
+configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
 const room = byId("room");
 const player = byId("player");
@@ -543,7 +543,7 @@ function handoverReply(id) {
 
 function briefPracticeCall() {
   show("Mara · Station keeper", "Before you take a call",
-    '<p class="record">“That’s the old case filed. You had time to go back through the evidence. On the line, someone’s waiting for an answer while the facts are still coming in.”</p><p>“I’ve queued a practice call at the dispatch terminal. A ferry’s late. Read the log, choose what you’d tell the caller, and we’ll go over your reply.”</p>',
+    '<p class="record">“That’s the old case filed. You had time to go back through the evidence. On the line, someone’s waiting for an answer while the facts are still coming in.”</p><p>“I’ve queued a practice call at the dispatch terminal. A ferry’s late. Read the log, choose what you’d tell the caller, and we’ll go over your reply.”</p><p>“One more thing. The terminal has a draft system called ECHO. It learns from the replies you pick: anything a caller liked counts three times, anything else once. From the second call on, it marks the reply it would send. That mark is ECHO’s habit, not a hint.”</p>',
     [done("Back to the room")]);
 }
 
@@ -653,7 +653,7 @@ function trainingFeedback(index, option) {
     ? `<p class="record">${t("Mara")}${colon()}“${critique}”</p><p class="muted">${t("Mara’s example")}${colon()}“${quoteOf(call.feedback)}”</p>`
     : `<p class="muted">${t("You said")}${colon()}“${t(option.text)}”</p><p class="record">${t("What the caller wanted")}${colon()}“${quoteOf(call.feedback)}”</p>`;
   show(call.label, index === 0 ? "Mara’s example" : "After the call",
-    `${body}<p>${t(verdict)}</p>${trainingLog(after)}<p class="muted">${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[leading])}</p><p>${t(next)}</p>`, [
+    `${body}<p>${t(verdict)}</p>${index > 0 ? `<p class="muted">${t("What the caller liked doesn’t change the log")}${colon()}${t(call.fact)}</p>` : ""}${trainingLog(after)}<p class="muted">${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[leading])}</p><p>${t(next)}</p>`, [
       {
         text: "File this call", primary: true, run: () => {
           state.instinct[option.trait] += earnedApproval ? 3 : 1;
@@ -677,7 +677,7 @@ function reveal() {
   show("Signal House · Handover", "ECHO-01",
     '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · INCOMING</p><p>There is no new operator at this desk. Signal House answers its night calls with ECHO-01, an automated response system. WATCH 01 is its desk.</p><p>You have been ECHO. The figure in the room is ECHO’s avatar, and every reply it sent tonight was one you chose.</p>',
     [{ text: "And Mara?", primary: true, run: () => show("Signal House · Handover", "Mara",
-      '<p>Mara was a recording made for ECHO’s training.</p><p>When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.</p><p>Channel 04 is a real call. ECHO will suggest what your practice taught it. You still choose what it sends.</p>',
+      '<p>Mara was a recording made for ECHO’s training.</p><p>When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.</p><p>Channel 04 is a real call. ECHO’s drafts will follow your practice. What ECHO sends is up to you.</p>',
       [{ text: "Back to the room", primary: true, run: close }]) }]);
 }
 

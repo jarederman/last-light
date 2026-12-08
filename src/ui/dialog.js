@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-1";
-import { t, translateHtml } from "../i18n/index.js?v=playtest-round-1";
+import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-2";
+import { t, translateHtml } from "../i18n/index.js?v=playtest-round-2";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -89,8 +89,9 @@ function updateMoreCue() {
   const box = element.getBoundingClientRect();
   const frame = dialog.getBoundingClientRect();
   // Bottom-right corner of the scrolling area, clear of centred text.
+  // Just below the scrolling area, on the frame, so it never covers text.
   moreCue.style.left = `${box.right - frame.left - 10}px`;
-  moreCue.style.top = `${box.bottom - frame.top - 6}px`;
+  moreCue.style.top = `${Math.min(box.bottom - frame.top + 4, frame.height - 30)}px`;
 }
 moreCue.addEventListener?.("click", () => {
   const element = scroller();
@@ -136,7 +137,7 @@ export function show(label, title, body, actions, afterOpen) {
     if (suggested) {
       const tag = document.createElement("span");
       tag.className = "tag";
-      tag.textContent = t("Suggested reply");
+      tag.textContent = t("ECHO’s draft");
       button.append(tag);
     }
     button.append(t(text));

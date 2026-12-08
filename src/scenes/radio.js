@@ -1,6 +1,6 @@
-import { show, done } from "../ui/dialog.js?v=playtest-round-1";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-1";
-import { signalTrace } from "../ui/signal.js?v=playtest-round-1";
+import { show, done } from "../ui/dialog.js?v=playtest-round-2";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-2";
+import { signalTrace } from "../ui/signal.js?v=playtest-round-2";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open(playing = false) {
@@ -43,7 +43,7 @@ Captured after the coast station’s relay ping.</p>
 AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
       ${test.result === null ? '<p>A spare of the Kestrel’s radio is connected to a local test line. Its microphone is unplugged.</p><p class="muted">Set the reply switch, then send a relay ping.</p>' : signalTrace("Bench output", test.result)}
       <p class="muted">${testedBoth
-        ? "Both tests are logged. Compare the automatic reply with the old tape."
+        ? evidence.has("letter") ? "Both tests are logged. Compare the automatic reply with the old tape." : "Both tests are logged. Before comparing, read Nell’s letter at the Archive desk: it says what the skipper’s three taps meant."
         : "Try a ping in both switch positions. The switch on the real Kestrel is still unknown."}</p>`, [
         { text: `Turn auto-reply ${test.automatic ? "off" : "on"}`, run: () => {
           stopSignal();
@@ -59,7 +59,9 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
           bench();
           if (test.result) playSignal();
         } },
-        ...(testedBoth ? [{ text: "Compare with tape", primary: true, run: compare }] : []),
+        ...(testedBoth ? evidence.has("letter")
+          ? [{ text: "Compare with tape", primary: true, run: compare }]
+          : [{ text: "Read Nell’s letter first", primary: true, run: () => goTo("archive") }] : []),
         { text: "Back to the radio", run: open }, done(),
       ]);
   }
@@ -93,7 +95,7 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
       : "";
     show("Radio · Signal comparison", grounded ? "An observation for the log" : "Not quite",
       grounded
-        ? `<p>You made the same three clicks with the microphone unplugged. Either source could explain the old tape.</p><p class="muted">Comparison added to your field journal.</p>${next ? `<p class="muted">${next}</p>` : ""}`
+        ? `<p>The bench made the same three clicks with its microphone unplugged. Either source could explain the old tape.</p><p class="muted">Comparison added to your field journal.</p>${next ? `<p class="muted">${next}</p>` : ""}`
         : '<p>The bench made those clicks without a person replying. The tape alone cannot tell you which source made the old signal.</p>', [
         ...(grounded && archivePhase
           ? [hasManual

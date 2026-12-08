@@ -259,7 +259,7 @@ async function testGroundedReport() {
   action("Prepare a signal report");
   action("Send recording and report"); assert.equal(title(), "Report received");
   action("Close"); use("Live terminal");
-  assert.equal(title(), "Something they can check");
+  assert.equal(title(), "The report arrived");
   assert.match(elements["panel-body"].innerHTML, /They’ve got your recording and the time\. They’re still figuring out where to look next\./);
   assert.ok(!game.hasAction("Prepare a signal report"), "A receipt cannot be submitted twice");
   action("Stay with Nell"); action("I’ll be here"); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift"); assert.equal(title(), "The words you leave behind");
@@ -322,7 +322,7 @@ async function testReplySurvivesLaterInvestigation() {
   assert.equal(elements["panel-body"].innerHTML, originalReaction);
   action("Prepare a signal report"); action("Send recording and report");
   action("Tell Nell the report arrived");
-  assert.equal(title(), "Something they can check");
+  assert.equal(title(), "The report arrived");
   assert.match(elements["panel-body"].innerHTML, /They’ve got your recording and the time/,
     "Actually delivering a report legitimately advances the conversation");
 }
@@ -553,8 +553,8 @@ async function testProvenanceAndPublicNotes() {
       assert.ok(body().includes(t("The search goes on with what the team already had. Nothing was sent from your shift: no recording, no notes.")),
         "The ending itself shows the route's search consequence");
       const company = path.presence === "I’m ECHO-01"
-        ? "You stayed on the line through the next stretch of silence. Before Nell turned the volume down, she asked, “ECHO? …If I call tomorrow, can I ask for you?”"
-        : "You stayed on the line through the next stretch of silence. Nell stopped filling every pause. Before turning the volume down, she asked which channel would reach you tomorrow.";
+        ? "You had told Nell you’d be here, and you stayed through the next stretch of silence. Before she turned the volume down, she asked, “ECHO? …If I call tomorrow, can I ask for you?”"
+        : "You had told Nell you’d be here, and you stayed through the next stretch of silence. She stopped filling every pause. Before turning the volume down, she asked which channel would reach you tomorrow.";
       assert.ok(body().includes(t(company)), "The ending shows whether Nell learned ECHO’s name during the call");
       if (path.tendency === "warmth") assert.ok(body().includes(t("Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you.")));
       action("Review this shift");
@@ -702,10 +702,10 @@ async function testReceiverBeforeLetter() {
     const { action, use, arrive, title, t, elements } = game;
     action("Begin night shift"); use("Mara"); action("What case?"); action("Where do I start?"); action("I'll take a look");
     use("Radio"); action("Open receiver bench"); action("Send relay ping");
-    action("Turn auto-reply on"); action("Send relay ping"); action("Compare with tape");
-    assert.equal(title(), t("One source tested"));
-    assert.ok(!game.hasAction("The skipper must have answered by hand."));
-    action("Go to the Archive"); arrive();
+    action("Turn auto-reply on"); action("Send relay ping");
+    assert.ok(!game.hasAction("Compare with tape"), "The bench does not offer a comparison before the letter");
+    assert.ok(elements["panel-body"].innerHTML.includes(t("Both tests are logged. Before comparing, read Nell’s letter at the Archive desk: it says what the skipper’s three taps meant.")));
+    action("Read Nell’s letter first"); arrive();
     assert.equal(title(), t("The Kestrel file"));
     action("Read Nell"); action("Close");
     use("Radio"); action("Open receiver bench"); action("Compare with tape"); action("old source is still unknown");
@@ -864,7 +864,7 @@ async function testHandoverPriorityAndDraftFacts() {
   use("Mara"); action("Take the shift"); action("And Mara?"); action("Back to the room");
   use("Live terminal"); action("Give me a moment");
   assert.ok(hasAction("Compose a reply"), "Answering the incoming line offers a reply without leaving the terminal");
-  assert.match(elements["panel-body"].innerHTML, /Tonight’s recording is at the radio/);
+  assert.match(elements["panel-body"].innerHTML, /Tonight’s recording and relay log are at the radio/);
   action("Let me look into it first");
   key("j");
   assert.match(elements["panel-body"].innerHTML, /rescue board at the Terminal/);

@@ -11,8 +11,8 @@ export function epilogue(state) {
   const company = !state.stayed
     ? "You left the channel open for her next call. Nell can call again, but tonight’s conversation ended before you waited together."
     : state.closing?.reply?.id === "system"
-      ? "You stayed on the line through the next stretch of silence. Before Nell turned the volume down, she asked, “ECHO? …If I call tomorrow, can I ask for you?”"
-      : "You stayed on the line through the next stretch of silence. Nell stopped filling every pause. Before turning the volume down, she asked which channel would reach you tomorrow.";
+      ? "You had told Nell you’d be here, and you stayed through the next stretch of silence. Before she turned the volume down, she asked, “ECHO? …If I call tomorrow, can I ask for you?”"
+      : "You had told Nell you’d be here, and you stayed through the next stretch of silence. She stopped filling every pause. Before turning the volume down, she asked which channel would reach you tomorrow.";
   const trust = state.finalReply?.trait !== "confidence"
     ? state.finalReply?.trait === "warmth"
       ? "Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you."
