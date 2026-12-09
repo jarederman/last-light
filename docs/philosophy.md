@@ -8,13 +8,13 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 I made *Last Light* so players would feel how hard it is to tell, from a reply alone, whether anyone is listening. The game spans one night at a harbor radio station, and each part comes at that question from a new side.
 
-It opens on an old mystery. Eighteen months ago, three clicks came over a missing fishing boat’s radio, and the skipper’s daughter, Nell, heard her father tapping “I’m here.” At a test bench, the player finds the same model of radio clicking three times by itself, no one at the microphone. This is the black box objection Copeland discusses: the same behaviour can come from a mind or from a mechanism, so behaviour alone cannot say which.
+It opens on an old mystery. Eighteen months ago, three clicks came over a missing fishing boat’s radio, and the skipper’s daughter, Nell, heard her father tapping “I’m here.” At a test bench, the player finds the same radio model clicking three times by itself, no one at the microphone. This is the black box objection Copeland discusses: the same behaviour can come from a mind or from a mechanism, so behaviour alone cannot say which.
 
 Next, Mara, the station keeper, coaches the player through practice calls whose replies train ECHO, the station’s draft system. Turing imagined educating a machine like a child, rewarding what should be repeated. Here the reward is a caller’s satisfaction, not the truth: a caller who wants to hear that a dock is clear before anyone has checked can teach ECHO to later tell Nell her father is safe.
 
 Before Nell calls, the game reveals that Mara was a recording whose lines were matched to the player’s choices, ELIZA-style, and that the player has been ECHO all along. Turing’s test asks a judge to decide from conversation alone; Nell becomes that judge. When she asks, “When you say ‘I’m here,’ who am I talking to?”, the player knows they understood her. Searle’s room holds a man who understands nothing; this room holds someone who understands everything. As Copeland argues against Searle, neither fact settles what the whole system understands.
 
-After the ending, two imagined stations answer Nell identically until she asks something new, and only then do their different rules show.
+After the ending, two imagined stations answer Nell identically until she asks something new, and only then do their rules show.
 
 ## 中文摘要
 
@@ -26,7 +26,7 @@ After the ending, two imagined stations answer Nell identically until she asks s
 
 内尔来电之前，游戏揭晓：玛拉只是录音，台词按玩家的选择匹配，和 ELIZA 一样；而玩家自己一直就是 ECHO。图灵测试让评判者只凭对话下判断，现在内尔成了那个评判者。当她问“你说‘我在’的时候，我是在跟谁说话？”，玩家知道自己听懂了她。Searle 的房间里坐着一个什么都不懂的人；这个房间里坐着一个什么都懂的人。正如 Copeland 反驳 Searle 时指出的，这两件事都不能决定整个系统是否理解。
 
-结局之后，两个假想的信号站对内尔的回答一模一样，直到她提出新的请求，它们不同的规则才显露出来。
+结局之后，两个假想的信号站对内尔的回答一模一样，直到她提出新的请求，它们的规则才显露出来。
 
 ## Design notes (optional appendix)
 
