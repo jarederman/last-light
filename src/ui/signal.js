@@ -1,4 +1,4 @@
-import { t } from "../i18n/index.js?v=playtest-round-14";
+import { t } from "../i18n/index.js?v=playtest-round-15";
 
 export function signalTrace(label, clicks = true) {
   const trace = clicks

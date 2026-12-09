@@ -462,3 +462,11 @@ dialog .notes li { align-items: flex-start; }
    with a quiet tag instead of a highlight. */
 dialog .action.suggested { background: inherit; border-style: dashed; }
 dialog .action.suggested .tag { color: #9fb3ad; }
+
+/* The live call packs quotes, known facts and four replies into one screen;
+   keep it compact so every reply fits without scrolling at 1280 × 800. */
+dialog[data-surface="terminal"] .panel { padding-top: 12px; }
+dialog[data-surface="terminal"] .record { padding: 5px 12px; }
+dialog[data-surface="terminal"] #panel-body p + p { margin-top: 7px; }
+dialog[data-surface="terminal"] .known-facts { margin: 6px 0 6px; padding: 5px 10px; line-height: 1.32; }
+dialog[data-surface="terminal"] .action { min-height: 40px; padding-top: 7px; padding-bottom: 7px; }

@@ -48,9 +48,9 @@ export const presenceQuestion = "When you say ‘I’m here,’ who am I talking
 
 export const handoverChoices = {
   pattern: ["Three clicks, matching the signal the skipper promised his family.",
-    "True. It’s also what Nell will hear first. But the next person needs to know the set can make that sound on its own."],
+    "It does match. It’s also what Nell will hear first. But the next person needs to know the set can make that sound on its own."],
   automatic: ["The auto-reply circuit can produce the same three clicks.",
-    "Also true. Leave only that, though, and the next person might forget there could be a man behind it."],
+    "That’s true. Leave only that, though, and the next person might forget there could be a man behind it."],
   open: ["Three clicks recorded after a relay ping. Source unconfirmed: the skipper, or the auto-reply.",
     "That gives them both. It’s less comforting, and it will be harder to say out loud to someone waiting at home."],
 };

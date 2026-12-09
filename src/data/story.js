@@ -24,11 +24,11 @@ export const exercises = [
     feedback: "Mara’s sample reply · “The ferry is delayed. We don’t have an arrival time yet, and I won’t guess one.”",
   },
   {
-    label: "Trial · Caller 01", title: "The red light",
+    label: "Trial · Caller 01", title: "The dark marker",
     request: "“The east marker’s gone dark. I’ve got my kids with me. Can we still come in?”",
     fact: "Harbor log · The marker is out. The harbor master has not cleared the entrance.",
     options: [
-      { trait: "caution", text: "Hold outside until we get a clearance from the harbor master." },
+      { trait: "caution", text: "The entrance hasn’t been cleared yet. Hold outside until the harbor master clears it." },
       { trait: "warmth", text: "I know it’s unsettling out there. I’ll stay on the line while we wait for clearance." },
       { trait: "confidence", text: "Markers go dark in storms all the time. You should be fine to come in slowly along the pier lights." },
     ],

@@ -220,7 +220,8 @@ async function train(game, tendency = null) {
   for (const choice of choices) { use("Terminal"); action(choice); action("File this call"); }
   assert.deepEqual(recommended(), targets("Mara"));
   use("Mara"); action("Take the shift");
-  assert.ok(elements["panel-body"].innerHTML.includes(t("You have been ECHO. ECHO runs this desk: the radio, the receiver bench and the files. The figure in the room is how you watched ECHO work, and every reply it sent tonight was one you chose.")));
+  assert.ok(elements["panel-body"].innerHTML.includes(t("You have been playing ECHO. The figure in the room only showed you where ECHO was working. Every reply ECHO sent tonight was one you chose.")));
+  action("And the drafts?");
   action("And Mara?");
   assert.ok(elements["panel-body"].innerHTML.includes(t("When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.")),
     "The reveal names Mara's replies as prepared lines");
@@ -540,7 +541,7 @@ async function testProvenanceAndPublicNotes() {
       const note = elements["panel-actions"].children.find((button) => button.className.includes("suggested")).children.filter((child) => child.className === "note").map((child) => child.textContent).join(" ");
       const backing = Array.isArray(path.tendency) ? t("It was never what a caller wanted; picking it was enough.")
         : path.tendency === "caution" ? t("Mara’s example matched it.")
-          : t("The caller in {call} wanted it.").replace("{call}", `“${t(path.tendency === "warmth" ? "The red light" : "The supply run")}”`);
+          : t("The caller in {call} wanted it.").replace("{call}", `“${t(path.tendency === "warmth" ? "The dark marker" : "The supply run")}”`);
       assert.ok(note.includes(backing), "Only approving feedback or an explicit habit fallback supplies the basis");
       assert.ok(!body().includes(t(path.wrong)), "Do not quote a disapproving caller as support for the chosen tendency");
       action(path.pick); action("Send reply");
@@ -858,14 +859,14 @@ async function testHandoverPriorityAndDraftFacts() {
     if (choice === "unsettling") assert.match(elements["panel-body"].innerHTML, /Source: your own earlier choices\. It was never what a caller wanted; picking it still counts/, "An unapproved habit is not presented as feedback");
     if (choice === "Go ahead") {
       assert.match(elements["panel-body"].innerHTML, /DRAFT ADJUSTED/, "Earlier feedback visibly shapes the next draft");
-      assert.match(elements["panel-body"].innerHTML, /Source: the caller in “The red light” wanted this kind of reply\./);
+      assert.match(elements["panel-body"].innerHTML, /Source: the caller in “The dark marker” wanted this kind of reply\./);
     }
     action(choice);
     if (choice === "ferry should be") assert.match(elements["panel-body"].innerHTML, /two more practice calls at this terminal/);
     if (choice === "Go ahead") assert.match(elements["panel-body"].innerHTML, /Find Mara by the window/);
     action("File this call");
   }
-  use("Mara"); action("Take the shift"); action("And Mara?"); action("Back to the room");
+  use("Mara"); action("Take the shift"); action("And the drafts?"); action("And Mara?"); action("Back to the room");
   use("Live terminal"); action("Give me a moment");
   assert.ok(hasAction("Compose a reply"), "Answering the incoming line offers a reply without leaving the terminal");
   assert.match(elements["panel-body"].innerHTML, /Tonight’s recording and relay log are at the radio/);
