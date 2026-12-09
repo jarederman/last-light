@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-10a";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-10a";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-10a";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-10a";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-10a";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-10a";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-10a";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-10a";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-10a";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-10a";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-10a";
+import { initialState } from "./core/state.js?v=playtest-round-11a";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-11a";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-11a";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-11a";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-11a";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-11a";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-11a";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-11a";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-11a";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-11a";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-11a";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-10a";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-10a";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-10a";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-10a";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-11a";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-11a";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-11a";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-11a";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -687,7 +687,7 @@ function trainingFeedback(index, option) {
   const after = { ...state.instinct, [option.trait]: state.instinct[option.trait] + (earnedApproval ? 3 : 1) };
   const leading = Object.entries(after).sort((x, y) => y[1] - x[1] || Number(y[0] === option.trait) - Number(x[0] === option.trait))[0][0];
   const critique = index === 0 ? t(option.trait === "confidence"
-    ? "The log gives no arrival time, so nothing supports “soon” yet."
+    ? "The log gives no arrival time, so nothing supports ‘soon’ yet."
     : option.trait === "warmth"
       ? "You kept them company. They still need to know there’s no arrival time yet."
       : "That matches what the log establishes. Here is how I would put it.") : null;
@@ -731,7 +731,7 @@ function reveal() {
   show("Signal House · Handover", "ECHO-01",
     '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · INCOMING</p><p>There is no new operator at this desk. Signal House answers its night calls with ECHO-01, an automated response system. WATCH 01 is its desk.</p><p>You have been ECHO. ECHO runs this desk: the radio, the receiver bench and the files. The figure in the room is how you watched ECHO work, and every reply it sent tonight was one you chose.</p><p>The marked drafts were ECHO too: your earlier choices, counted and handed back as habit. You were the part of ECHO that chooses; the draft is the part that remembers.</p>',
     [{ text: "And Mara?", primary: true, run: () => show("Signal House · Handover", "Mara",
-      `<p>Mara was a recording made for ECHO’s training.</p><p>Her recording treated you as a new operator and ECHO as a tool on the desk. The training was built that way on purpose, so ECHO would practice like a new operator.</p><p>When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.</p>${state.evidence.has("asked-mara") ? "<p>When you asked how long she had kept the station, the program caught the word “long” and played the nearest line it had: “Long nights, mostly.”</p>" : ""}<p>The practice calls were simulated. Channel 04 is not: Nell is really on the line. ECHO’s drafts will follow your practice. What ECHO sends is up to you.</p>`,
+      `<p>Mara was a recording made for ECHO’s training.</p><p>Her recording treated you as a new operator and ECHO as a tool on the desk. The training was built that way on purpose, so ECHO would practice like a new operator.</p><p>When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.</p>${state.evidence.has("asked-mara") ? "<p>When you asked how long she had kept the station, the program caught the word “long” and played the nearest line it had: “Long nights, mostly.”</p>" : "<p>Had you asked her something off-script, the program would have matched a word in it to the nearest line it had.</p>"}<p>The practice calls were simulated. Channel 04 is not: Nell is really on the line. ECHO’s drafts will follow your practice. What ECHO sends is up to you.</p>`,
       [{ text: "Back to the room", primary: true, run: close }]) }]);
 }
 

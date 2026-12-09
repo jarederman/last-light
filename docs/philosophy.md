@@ -6,23 +6,23 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 ## Project statement
 
-I designed *Last Light* to make players ask what it takes to believe that someone is listening: first about another voice, then about themselves. Players train for a night shift at a harbor radio station under Mara, who seems to respond to their choices. Before the first live call, they learn Mara’s replies were picked from recordings and they have been playing ECHO, its automated operator. Then Nell calls about her missing father and must decide whether ECHO is listening.
+I designed *Last Light* to make players ask what it takes to believe that someone is listening: first about another voice, then about themselves. Players train at a harbor radio station under Mara, who seems to respond to their choices. Before the first live call, they learn Mara’s replies were picked from recordings and they have been playing ECHO, its automated operator. Then Nell calls about her missing father and must decide whether ECHO is listening.
 
 First, I wanted players to see that ECHO’s habits are their own. Turing suggested teaching a machine like a child, with rewards making behaviour more likely to recur. ECHO learns this way in practice calls: each reply the player picks counts once, three times if the caller wanted it. One caller wants to hear a dock is clear while the harbor log says the check is still pending. Give them that, and ECHO may later suggest telling Nell “I think he’s safe,” naming the practice call behind it. The player then decides whether a reply that pleased someone is one they can stand behind without evidence.
 
-Second, I wanted players to feel how little a fitting reply proves. Mara’s lines fit, yet came from recordings, much as ELIZA matched keywords to ready-made replies. Searle’s Chinese Room sharpens the point: following rules can produce right answers with no understanding behind them. So Nell, like Turing’s interrogator, can only judge what ECHO does. If she asks it to wait until she speaks, the game holds the line silent until she returns. She may then ask: “Did you know why I needed to, or do you always wait when someone asks?”
+Second, I wanted players to feel how little a fitting reply proves. Mara’s lines fit, yet came from recordings, much as ELIZA matched keywords to ready-made replies. Searle argues that following symbol rules cannot by itself yield understanding; Copeland replies that the whole system still might. So Nell, like Turing’s interrogator, can only judge what ECHO does. If she asks it to wait until she speaks, the game holds the line silent until she returns. Then she asks: “When you say ‘I’m here,’ who am I talking to?”
 
-All four playtesters who finished chose “Is a judgment learned from feedback one’s own?” as the question that stayed with them.
+In a post-game survey, all four playtesters who finished chose “Is a judgment learned from feedback one’s own?” as the question that stayed with them.
 
 ## 中文摘要
 
-我设计《Last Light》，是想让玩家追问：凭什么相信有人在听？先是对别人问，然后是对自己问。玩家在港口无线电站接受夜班培训，带他们的玛拉似乎会回应他们的每个选择。第一通真实来电之前，他们才知道玛拉的回应是从录音里挑出来的，而自己一直在扮演站里的自动应答系统 ECHO。随后，内尔为失踪的父亲打来电话，轮到她判断 ECHO 有没有在听。
+我设计《Last Light》，是想让玩家追问：凭什么相信有人在听？先是对别人问，然后是对自己问。玩家在港口无线电站接受培训，带他们的玛拉似乎会回应他们的每个选择。第一通真实来电之前，他们才知道玛拉的回应是从录音里挑出来的，而自己一直在扮演站里的自动应答系统 ECHO。随后，内尔为失踪的父亲打来电话，轮到她判断 ECHO 有没有在听。
 
 第一，我想让玩家看到，ECHO 的习惯就是他们自己的习惯。图灵设想像教孩子一样教机器，用奖励让某种行为更可能重复。ECHO 在练习电话里就是这样学的：玩家选的每类回答记一次，正合来电者心意就记三次。有位来电者想听到“码头已经通了”，而港口记录写着检查结果未出。如果顺着他回答，ECHO 后来可能建议对内尔说“我觉得他应该没事”，并注明是从哪通练习电话学来的。玩家要决定：一句让人满意、却没有证据的话，自己现在还站不站得住。
 
-第二，我想让玩家体会到，一句恰当的回答能证明的东西很少。玛拉的台词都很得体，却来自录音，就像 ELIZA 用关键词匹配现成的回复。Searle 的中文房间把这一点说得更尖锐：照规则办事，可以给出正确的回答，背后却没有理解。所以内尔像图灵测试里的提问者，只能看 ECHO 做了什么。如果她请 ECHO 等她先开口，游戏会让线路一直静默，直到她回来。她可能接着问：“你知道我为什么需要这样吗？还是只要有人开口要求，你都会等？”
+第二，我想让玩家体会到，一句恰当的回答能证明的东西很少。玛拉的台词都很得体，却来自录音，就像 ELIZA 用关键词匹配现成的回复。Searle 认为，单靠按规则操作符号，本身得不到理解；Copeland 则回应说，整个系统仍有可能理解。所以内尔像图灵测试里的提问者，只能看 ECHO 做了什么。如果她请 ECHO 等她先开口，游戏会让线路一直静默，直到她回来。接着她问：“你说‘我在’的时候，我是在跟谁说话？”
 
-玩完全程的四位试玩者，都把“从反馈中学来的判断，算不算自己的判断？”选为最留在脑子里的问题。
+在赛后问卷里，玩完全程的四位试玩者都把“从反馈中学来的判断，算不算自己的判断？”选为最留在脑子里的问题。
 
 ## Design notes (optional appendix)
 
