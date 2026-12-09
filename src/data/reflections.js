@@ -26,7 +26,7 @@ export const reflections = [
 
 export const makerNote = [
   "This story began for me in a class about minds and machines. We kept returning to a difficult pair of ideas: conversation is one of the ways we recognize understanding in others, yet a convincing answer can be produced by following rules. I wanted to put those ideas in a room where someone has a reason to care about the reply.",
-  "ECHO is fictional. Its suggestions follow simple rules, and you, the player, make its choices. That does not tell us what real machines experience. It does make Nell’s question harder to leave at the radio: when a voice says it is here, what have we actually learned about the one on the other end?",
+  "ECHO is fictional. Its suggestions follow simple rules, and you, the player, make its choices. That does not tell us what real machines understand. It does make Nell’s question harder to leave at the radio: when a voice says it is here, what have we actually learned about the one on the other end?",
 ];
 
 // The optional second call. Requests run from one a simple rule anticipates

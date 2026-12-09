@@ -1,7 +1,7 @@
-import { show, done } from "../ui/dialog.js?v=playtest-round-9a";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-9a";
-import { signalTrace } from "../ui/signal.js?v=playtest-round-9a";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-9a";
+import { show, done } from "../ui/dialog.js?v=playtest-round-9b";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-9b";
+import { signalTrace } from "../ui/signal.js?v=playtest-round-9b";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-9b";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open(playing = false) {
@@ -68,7 +68,8 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
           bench();
           if (test.result) playSignal();
         } },
-        ...(testedBoth ? evidence.has("letter")
+        // The old-tape comparison belongs to the archive case, not the live call.
+        ...(testedBoth && !["investigation", "ending"].includes(getState().phase) ? evidence.has("letter")
           ? [{ text: "Compare with tape", primary: true, run: compare }]
           : [{ text: "Read Nell’s letter first", primary: true, run: () => goTo("archive") }] : []),
         { text: "Back to the radio", run: open }, done(),

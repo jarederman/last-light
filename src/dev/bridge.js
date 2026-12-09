@@ -1,5 +1,5 @@
-import { fixture, presets, profiles } from "./fixtures.js?v=playtest-round-9a";
-import { History, validateSnapshot } from "./snapshots.js?v=playtest-round-9a";
+import { fixture, presets, profiles } from "./fixtures.js?v=playtest-round-9b";
+import { History, validateSnapshot } from "./snapshots.js?v=playtest-round-9b";
 
 const channel = "last-light-development-v1";
 export function connectDevelopment(adapter) {

@@ -525,7 +525,7 @@ async function testEpilogueMatrix() {
 
 async function testProvenanceAndPublicNotes() {
   const paths = [
-    { tendency: "caution", basis: "Mara’s sample reply · “The ferry is delayed. We don’t have an arrival time yet, but I can call the pier when we get one.”", wrong: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "can’t tell from", presence: "I don’t know what would make me someone" },
+    { tendency: "caution", basis: "Mara’s sample reply · “The ferry is delayed. We don’t have an arrival time yet, and I won’t guess one.”", wrong: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "can’t tell from", presence: "I don’t know what would make me someone" },
     { tendency: "warmth", basis: "Caller feedback · “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”", wrong: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "keep the line open", presence: "I’m listening to you" },
     { tendency: "confidence", basis: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", wrong: "Caller feedback · “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”", pick: "I think he’s safe", presence: "I’m ECHO-01" },
     { tendency: ["hard to be left waiting", "Hold outside", "in a hurry"], basis: "From your repeated training choices; no approving feedback was recorded for this tendency.", wrong: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "keep the line open", presence: "I’m ECHO-01" },
@@ -554,7 +554,9 @@ async function testProvenanceAndPublicNotes() {
         "The ending itself shows the route's search consequence");
       const company = path.presence === "I’m ECHO-01"
         ? "You had told Nell you’d be here, and you stayed through the next stretch of silence. Before she turned the volume down, she asked, “ECHO? …If I call tomorrow, can I ask for you?”"
-        : "You had told Nell you’d be here, and you stayed through the next stretch of silence. She stopped filling every pause. Before turning the volume down, she asked which channel would reach you tomorrow.";
+        : path.presence.startsWith("I don’t know")
+          ? "You had told Nell you’d be here, and you stayed through the next stretch of silence. She didn’t ask again who was there. Before turning the volume down, she asked which channel would reach you tomorrow."
+          : "You had told Nell you’d be here, and you stayed through the next stretch of silence. She stopped testing whether you were listening. Before turning the volume down, she asked which channel would reach you tomorrow.";
       assert.ok(body().includes(t(company)), "The ending shows whether Nell learned ECHO’s name during the call");
       if (path.tendency === "warmth") assert.ok(body().includes(t("Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you.")));
       action("Review this shift");
@@ -822,7 +824,7 @@ async function testSaveAndContinue() {
   second.action("Continue shift");
   assert.equal(second.elements.dialog.open, false, "Continuing returns to the room");
   second.key("j");
-  assert.match(second.elements["panel-body"].innerHTML, /data-done="true">Kestrel’s three-click recording/);
+  assert.match(second.elements["panel-body"].innerHTML, /data-done="true"><span>Kestrel’s three-click recording/);
   assert.match(second.elements["panel-body"].innerHTML, /Three clicks after a relay ping\. No voice\./, "The journal keeps a short fact");
   second.action("Close journal"); second.key("Escape"); second.action("Return to title"); second.action("Return to title");
   assert.ok(!second.hasAction("Continue shift"), "Leaving a shift clears the save");

@@ -21,7 +21,7 @@ export const exercises = [
       { trait: "confidence", text: "Delays like this usually clear quickly. Tell your sister the ferry should be there soon." },
     ],
     preferred: "caution",
-    feedback: "Mara’s sample reply · “The ferry is delayed. We don’t have an arrival time yet, but I can call the pier when we get one.”",
+    feedback: "Mara’s sample reply · “The ferry is delayed. We don’t have an arrival time yet, and I won’t guess one.”",
   },
   {
     label: "Trial · Caller 01", title: "The red light",

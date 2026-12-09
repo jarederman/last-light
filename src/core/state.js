@@ -1,4 +1,4 @@
-export const evidenceIds = ["tape", "letter", "manual", "bench", "bench-silent", "comparison", "live", "rechecked", "coverage", "report"];
+export const evidenceIds = ["tape", "letter", "manual", "bench", "bench-silent", "comparison", "live", "rechecked", "coverage", "report", "asked-mara"];
 export const handoverNotes = ["pattern", "automatic", "open"];
 export const phases = ["arrival", "archive", "lesson", "trial", "ready", "live", "investigation", "ending"];
 export function initialState() {
