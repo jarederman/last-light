@@ -6,23 +6,23 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 ## Project statement
 
-I designed *Last Light* around one question: what would show that a system has understood someone, rather than produced the right words? The player trains as a harbor radio operator, then learns they have been playing ECHO, its automated responder. Their practice choices now shape the drafts ECHO suggests when Nell calls about her missing father.
+I designed *Last Light* to make players ask what it takes to believe that someone is listening: first about another voice, then about themselves. Players train for a night shift at a harbor radio station under Mara, who seems to respond to their choices. Before the first live call, they learn Mara’s replies were picked from recordings and they have been playing ECHO, its automated operator. Then Nell calls about her missing father and must decide whether ECHO is listening.
 
-The training follows Turing’s learning machine: rewards make the rewarded behaviour more likely to recur, though Turing says they “can at best be a part of the teaching process.” One practice caller wants to hear the west dock is clear while the harbor log says the check is pending. Rewarding that answer adds no evidence, yet can later lead ECHO to draft “I think he’s safe” for Nell. The draft shows its source; the player decides whether to send it. Because the player both trained ECHO and chooses for it, they see a learned habit from inside, as Nell cannot.
+First, I wanted players to see that ECHO’s habits are their own. Turing suggested teaching a machine like a child, with rewards making behaviour more likely to recur. ECHO learns this way in practice calls: each reply the player picks counts once, three times if the caller wanted it. One caller wants to hear a dock is clear while the harbor log says the check is still pending. Give them that, and ECHO may later suggest telling Nell “I think he’s safe,” naming the practice call behind it. The player then decides whether a reply that pleased someone is one they can stand behind without evidence.
 
-Like Turing’s interrogator, Nell judges a responder she cannot see into. Copeland’s black box objection asks whether outward behaviour is enough for that judgment. On an optional page after the ending, two stations answer Nell’s request for quiet identically. When she changes the request, Station B waits as asked, then stays silent when she wants search news, because “even if I’m not talking” triggers its rule for quiet. The player then reads both rule lists. Searle’s Chinese Room argues that following rules for symbols is not enough for understanding; Boden replies that a running program does causal work, so we should ask what it lets the whole system do.
+Second, I wanted players to feel how little a fitting reply proves. Mara’s lines fit, yet came from recordings, much as ELIZA matched keywords to ready-made replies. Searle’s Chinese Room sharpens the point: following rules can produce right answers with no understanding behind them. So Nell, like Turing’s interrogator, can only judge what ECHO does. If she asks it to wait until she speaks, the game holds the line silent until she returns. She may then ask: “Did you know why I needed to, or do you always wait when someone asks?”
 
-I wanted players to find that a changed request is better evidence than a first reply, and that seeing the rules can change how we read earlier success, without settling whether the system understands.
+All four playtesters who finished chose “Is a judgment learned from feedback one’s own?” as the question that stayed with them.
 
 ## 中文摘要
 
-我设计《Last Light》，是围绕一个问题：怎样才能看出一个系统真的理解了某个人，而不只是说出了恰当的话？玩家以港口无线电值班员的身份接受训练，后来才知道自己一直在扮演站里的自动应答系统 ECHO。练习时的选择，会影响内尔为失踪父亲打来电话时 ECHO 给出的草稿。
+我设计《Last Light》，是想让玩家追问：凭什么相信有人在听？先是对别人问，然后是对自己问。玩家在港口无线电站接受夜班培训，带他们的玛拉似乎会回应他们的每个选择。第一通真实来电之前，他们才知道玛拉的回应是从录音里挑出来的，而自己一直在扮演站里的自动应答系统 ECHO。随后，内尔为失踪的父亲打来电话，轮到她判断 ECHO 有没有在听。
 
-训练机制取自图灵的学习机器：奖励会让被奖励的行为更可能重复，但图灵也说奖惩“最多只能是教学的一部分”。一位练习来电者想听到“西码头已经通了”，而港口记录写的是检查结果未出。奖励这种回答并没有增加任何证据，后来却可能让 ECHO 给内尔起草“我觉得他应该没事”。草稿会标出来源，发不发由玩家决定。玩家既训练了 ECHO，又替它做选择，所以能从内部看到一个习得的习惯，而内尔看不到。
+第一，我想让玩家看到，ECHO 的习惯就是他们自己的习惯。图灵设想像教孩子一样教机器，用奖励让某种行为更可能重复。ECHO 在练习电话里就是这样学的：玩家选的每类回答记一次，正合来电者心意就记三次。有位来电者想听到“码头已经通了”，而港口记录写着检查结果未出。如果顺着他回答，ECHO 后来可能建议对内尔说“我觉得他应该没事”，并注明是从哪通练习电话学来的。玩家要决定：一句让人满意、却没有证据的话，自己现在还站不站得住。
 
-内尔像图灵测试里的提问者，要判断一个看不透的应答者。Copeland 讨论的黑箱反驳问：只看外在表现，够不够做这个判断？结局之后的可选页面里，两个信号站对内尔“请安静”的请求回答得一模一样。她换了请求后，B 站会按要求等待，却在她想听搜救消息时保持沉默，因为“就算我没在说话”触发了它的安静规则。玩家随后可以读到两边的规则。Searle 的中文房间论证认为，按规则摆弄符号不足以构成理解；Boden 回应说，运行中的程序起着实际的因果作用，所以应该看它让整个系统能做什么。
+第二，我想让玩家体会到，一句恰当的回答能证明的东西很少。玛拉的台词都很得体，却来自录音，就像 ELIZA 用关键词匹配现成的回复。Searle 的中文房间把这一点说得更尖锐：照规则办事，可以给出正确的回答，背后却没有理解。所以内尔像图灵测试里的提问者，只能看 ECHO 做了什么。如果她请 ECHO 等她先开口，游戏会让线路一直静默，直到她回来。她可能接着问：“你知道我为什么需要这样吗？还是只要有人开口要求，你都会等？”
 
-我希望玩家自己发现：换一个请求，比第一句回答更能作为证据；看到规则，会改变我们对先前成功的理解，但这些都还不能断定系统是否理解。
+玩完全程的四位试玩者，都把“从反馈中学来的判断，算不算自己的判断？”选为最留在脑子里的问题。
 
 ## Design notes (optional appendix)
 
