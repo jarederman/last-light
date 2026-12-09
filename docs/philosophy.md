@@ -8,25 +8,25 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 I made *Last Light* to get players to notice how little a reply on its own tells you about whether anyone is listening.
 
-It starts with an old case: eighteen months ago, three clicks came over a missing boat’s radio, and the skipper’s daughter, Nell, took them as her father tapping “I’m here.” At the harbor station’s test bench, the player hears the same model of radio make the same clicks with no one at the microphone. One output can come from different mechanisms. Copeland’s black box objection raises a related worry: Superparry could pass a short Turing test from stored replies alone.
+In an old case, three clicks came over a missing boat’s radio, and the skipper’s daughter, Nell, took them as her father tapping “I’m here.” At the harbor station, the player hears the same model of radio make the same clicks with nobody at the microphone. One output can come from different mechanisms. Copeland’s black box objection raises a related worry: Superparry could pass a short Turing test from stored replies.
 
-In practice calls with Mara, the keeper, the player’s choices train ECHO, a draft system. This borrows Turing’s learning machine: rewarded behaviour becomes more likely. A reply earns three dots if it matches Mara’s example on the first call, or the caller’s preference later; otherwise one. A driver asking about the west dock prefers a definite “go ahead,” though the check isn’t finished. Approval isn’t evidence, but ECHO counts it.
+In practice calls with Mara, the player’s choices train ECHO, a draft system. This borrows Turing’s learning machine: rewarded behaviour becomes more likely. A reply earns three dots if it matches Mara’s example on the first call, or the caller’s preference later; otherwise one. A caller asking about the west dock prefers a definite “go ahead,” though the check isn’t finished. Approval isn’t evidence, but ECHO counts it: the reply type with most dots becomes its next draft.
 
-Before Nell calls, the game reveals that Mara was a recording and the player has been ECHO, selecting prepared replies. When Mara’s lines fit, the player may have felt heard; now Nell must judge the same about ECHO.
+Before Nell calls, the game reveals that Mara was a recording and the player has been ECHO, selecting prepared replies. Mara’s well-matched lines may have felt like listening; now Nell must judge ECHO.
 
-Searle’s Chinese Room argues that following formal rules is not enough for understanding. Copeland replies that the man’s ignorance doesn’t show the whole system is ignorant. The same point runs the other way: the player understands Nell, but that doesn’t show ECHO does. After the ending, Station B rightly waits for Nell to speak, but the same quiet rule later makes it miss search news she asked for. Reading its rules shows that its earlier success came from that rule too. What this says about understanding stays open.
+In Searle’s Chinese Room, a man who knows no Chinese answers Chinese questions by following rules; Searle concludes rule-following isn’t enough for understanding. Copeland replies that the man’s ignorance doesn’t show the whole system is ignorant. The same point runs the other way: the player understands Nell, but that doesn’t show ECHO does. An epilogue gives Nell’s requests to two stations. Station B rightly waits for Nell to speak, but the same quiet rule later makes it miss search news she asked for. Its rules show its earlier success came from that rule too.
 
 ## 中文摘要
 
 我做《Last Light》，是想让玩家注意到：单看一句回答，几乎说明不了对面有没有人在听。
 
-游戏从一桩旧案开始：十八个月前，一艘失踪渔船的无线电里传来三声咔哒，船长的女儿内尔把它当成父亲在敲“我在”。在港口电台的实验台上，玩家听到同型号的无线电在没人碰麦克风时发出同样的咔哒声。同一个输出可以来自不同的机制。Copeland 讨论的黑箱反驳提出了相近的担忧：Superparry 光靠预存回复就可能通过一场简短的图灵测试。
+在一桩旧案里，一艘失踪渔船的无线电传来三声咔哒，船长的女儿内尔把它当成父亲在敲“我在”。在港口电台，玩家听到同型号的无线电在没人碰麦克风时发出同样的咔哒声。同一个输出可以来自不同的机制。Copeland 讨论的黑箱反驳提出了相近的担忧：Superparry 光靠预存回复就可能通过一场简短的图灵测试。
 
-在和站长玛拉的练习电话里，玩家的选择会训练草稿系统 ECHO。这借用了图灵的学习机器：受奖励的行为会更常出现。第一通电话里，和玛拉示范一致的回答得三点；之后的电话里，符合来电者偏好的回答得三点；其他选过的回答得一点。问西码头的司机更喜欢一句明确的“直接过去”，尽管检查还没结束。认可不是证据，但 ECHO 照样计分。
+在和玛拉的练习电话里，玩家的选择会训练草稿系统 ECHO。这借用了图灵的学习机器：受奖励的行为会更常出现。第一通电话里，和玛拉示范一致的回答得三点；之后符合来电者偏好的回答得三点；其他选过的回答得一点。问西码头的来电者更喜欢一句明确的“直接过去”，尽管检查还没结束。认可不是证据，但 ECHO 照样计分：点数最多的回答类型会成为它的下一份草稿。
 
-内尔来电前，游戏揭晓：玛拉只是录音，而玩家一直就是 ECHO，在预写的回答里作选择。玛拉的台词接得上时，玩家也许已经觉得有人在听；现在内尔得对 ECHO 作同样的判断。
+内尔来电前，游戏揭晓：玛拉只是录音，而玩家一直就是 ECHO，在预写的回答里作选择。玛拉恰好接得上的台词也许让人觉得有人在听；现在轮到内尔来判断 ECHO。
 
-Searle 的中文房间认为，光是执行形式规则，不足以构成理解。Copeland 反驳说，房间里的人不懂，并不说明整个系统不懂。同样的道理反过来也成立：玩家懂内尔，但这不说明 ECHO 懂。结局之后，B 站正确地等内尔先开口，但同一条静默规则后来让它漏掉了内尔要它转达的搜救消息。查看规则会发现，它先前的成功也来自这条规则。这对理解说明了多少，留给玩家判断。
+在 Searle 的中文房间里，一个不懂中文的人靠照规则办事回答中文问题；Searle 由此认为，照规则办事不足以构成理解。Copeland 反驳说，房间里的人不懂，并不说明整个系统不懂。同样的道理反过来也成立：玩家懂内尔，但这不说明 ECHO 懂。尾声把内尔的请求交给两个电台。B 站正确地等内尔先开口，但同一条静默规则后来让它漏掉了她要的搜救消息。它的规则表明，它先前的成功也来自这条规则。
 
 ## Design notes (optional appendix)
 
