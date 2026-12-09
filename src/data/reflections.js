@@ -11,7 +11,7 @@ export const reflections = [
   },
   {
     title: "If the search finds nothing",
-    reading: "Jack Copeland, “Can a Machine Think?”, on adaptability as a mark of thought.",
+    reading: "Jack Copeland, “Can a Machine Think?”, on Superparry: good replies drawn from a store, with nothing weighed.",
     paragraphs: [
       "Last time the Kestrel made it home. Tonight that memory might feel like a reason to say Nell’s father is safe. The relay log gives a different kind of reason: not a reason to believe he is safe, but a reason to search one place first.",
       "Suppose Nell calls again tomorrow: the search found nothing near the breakwater. Imagine ECHO telling her it can change its answer. What would it have to say, or do, for you to believe it had weighed that news, rather than reaching for another reply that sounds right?",

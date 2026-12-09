@@ -1,10 +1,10 @@
-import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-13a";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-13a";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-13a";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-13a";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-13a";
-import { exercises } from "../data/story.js?v=playtest-round-13a";
-import { playEffect } from "../audio/sound.js?v=playtest-round-13a";
+import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-14";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-14";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-14";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-14";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-14";
+import { exercises } from "../data/story.js?v=playtest-round-14";
+import { playEffect } from "../audio/sound.js?v=playtest-round-14";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.

@@ -616,7 +616,7 @@ export const zhCN = {
   "You have both tests. Compare what the spare receiver did with the old tape, at the receiver bench.": "两次测试都做完了。去收发机实验台，把备用机的反应和那盘旧录音比一比。",
   "Course reading": "课程读物",
   "Alan Turing, “Computing Machinery and Intelligence” (1950), §7: a learning machine taught with rewards and punishments.": "艾伦·图灵，《计算机器与智能》（1950），第 7 节：用奖励和惩罚来教的学习机器。",
-  "Jack Copeland, “Can a Machine Think?”, on adaptability as a mark of thought.": "杰克·科普兰，《机器能思考吗？》，论把适应能力当作思考的标志。",
+  "Jack Copeland, “Can a Machine Think?”, on Superparry: good replies drawn from a store, with nothing weighed.": "杰克·科普兰，《机器能思考吗？》，论 Superparry：回答都从预存库里取，什么也没有权衡过。",
   "Jack Copeland, “Can a Machine Think?”: the black box objection, and why how a system works might matter as much as what it says.": "杰克·科普兰，《机器能思考吗？》：黑箱反驳，以及为什么系统如何运作，可能和它说了什么一样重要。",
   "Copeland on telling programs apart by what they would do with other input; Dreyfus on rules and relevance.": "科普兰论如何凭程序面对别的输入会怎么做来区分程序；德雷福斯论规则与相关性。",
   "It draws on Turing’s learning machines, Copeland on ELIZA and the black box objection, and the Chinese Room debate.": "它取材于图灵的学习机器、科普兰对 ELIZA 和黑箱反驳的讨论，以及中文房间之争。",
