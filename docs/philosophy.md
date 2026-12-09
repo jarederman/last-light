@@ -6,23 +6,23 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 ## Project statement
 
-I designed *Last Light*, a narrative game set at a harbor radio station, to explore what gives us reason to think an automated system understands us. The player first meets Mara, who seems to be training them for a night shift. If they ask how long she has worked there, she replies, “Long nights, mostly.” Later the game reveals that a program chose that recording because of the word “long,” and that the player has been playing ECHO, the station’s automated operator. I wanted the reveal to make players look again at an exchange that had felt ordinary.
+I designed *Last Light*, a narrative game set at a harbor radio station, to explore what gives us reason to think an automated system understands us. The player trains at the radio desk, then takes a call from Nell, whose father’s boat is missing.
 
-The practice calls draw on Turing’s learning machine, which is taught like a child: rewarded behaviour becomes more likely. One caller is pleased when told to head for the west dock, though the inspection is still pending. Approval like this can lead ECHO to draft a reply telling Nell her missing father is safe. I wanted players to see how their own choices shaped that draft before they decide whether to send it.
+The practice calls draw on Turing’s learning machine, which is taught like a child: rewarded behaviour becomes more likely. Every pick counts toward ECHO’s next draft, a pick the caller wanted counts triple, and nothing is punished. One caller is pleased to be told to head for the west dock, though the inspection is pending. Keep giving definite answers like this, and ECHO later drafts a reply telling Nell her father is safe. I wanted players to see their own habits come back as a suggestion before deciding whether to send it.
 
-Later, Nell asks for a minute of quiet, and the player can promise to wait until she speaks. The line stays open while they wait. When she then asks who she is talking to, she can weigh whether the operator kept its promise, not only what it said.
+Before Nell’s call, the game reveals the player has been playing ECHO, the station’s automated operator. In Searle’s Chinese Room, a person follows rules to give fitting answers in Chinese without understanding it, and Searle concludes that running a program is not enough for understanding. Copeland argues that the person’s lack of understanding does not settle whether the system as a whole understands. The game turns this around: the player understands Nell, but ECHO keeps only which kind of reply they picked, so the player’s understanding does not show ECHO has any.
 
-In Searle’s Chinese Room, a person gives fitting answers in Chinese by following rules, without understanding the language. Copeland argues that this person’s lack of understanding does not settle whether the system as a whole understands. The game turns this around. The player understands why Nell wants them to wait, but that understanding belongs to the one choosing replies and does not show that ECHO understands her. Nell can only judge by what ECHO says and does, like whether it waited.
+If the player stays on the line, Nell asks for a minute of quiet, and they can promise to wait until she speaks. After the ending, an optional scene has Nell ask two imagined stations to wait. Station B keeps the line open too. Opening its rules shows why: her words matched a rule for silence, and the same rule later makes it miss search news she wanted. This is the worry behind the black box objection Copeland discusses: judging a system by its outputs alone leaves out how it works. I wanted players to wonder whether their own waiting showed more than Station B’s, when Nell, on her end of the line, could not tell the two apart.
 
 ## 中文摘要
 
-我设计《Last Light》这款发生在港口无线电站的叙事游戏，是想探讨：什么能让我们有理由认为一个自动系统理解了我们。玩家最先遇到玛拉，她看上去是在为夜班培训玩家。如果玩家问她在这里干了多久，她会回答“多是些长夜”。游戏后来揭晓：是程序因为“多久”这个词挑出了那段录音，而玩家一直扮演的是电台的自动值守系统 ECHO。我希望这个揭晓让玩家重新审视一段原本显得很平常的对话。
+我设计《Last Light》这款发生在港口无线电站的叙事游戏，是想探讨：什么能让我们有理由认为一个自动系统理解了我们。玩家先在无线电台前接受训练，然后接到内尔的电话，她父亲的渔船失踪了。
 
-练习电话借用了图灵的学习机器：这种机器像孩子一样被教，受奖励的行为会更常出现。一位来电者被告知直接去西码头时很满意，尽管检查还没结束。这样的认可可能让 ECHO 起草一句回复，告诉内尔她失踪的父亲没事。我希望玩家在决定要不要发出去之前，先看到自己的选择是怎样塑造了这份草稿。
+练习电话借用了图灵的学习机器：这种机器像孩子一样被教，受奖励的行为会更常出现。玩家每选一次，都会计入 ECHO 的下一份草稿；来电者想要的回答记三倍，而且没有惩罚。一位来电者被告知直接去西码头时很满意，尽管检查还没结束。如果一直给这样明确的答复，ECHO 之后就会起草一句回复，告诉内尔她父亲没事。我希望玩家在决定要不要发出之前，先看到自己的习惯以建议的形式回到面前。
 
-后来，内尔请求安静一会儿，玩家可以承诺等她先开口。线路在等待时一直开着。之后她问自己在跟谁说话时，她可以考虑的不只是对方说了什么，还有对方是否守住了承诺。
+内尔来电前，游戏揭晓：玩家一直扮演的是电台的自动值守系统 ECHO。在 Searle 的中文房间里，一个人照着规则给出恰当的中文回答，却并不懂中文；Searle 由此认为，运行程序不足以构成理解。Copeland 认为，这个人不懂，并不能决定整个系统懂不懂。游戏把这一点反过来：玩家懂内尔，但 ECHO 只记下了玩家选了哪一类回答，所以玩家的理解并不说明 ECHO 有任何理解。
 
-在 Searle 的中文房间里，一个人照着规则给出恰当的中文回答，却并不懂中文。Copeland 认为，这个人不懂，并不能决定整个系统懂不懂。游戏把这一点反过来：玩家明白内尔为什么要他们等，但这份理解属于作选择的人，并不说明 ECHO 理解她。内尔只能凭 ECHO 说了什么、做了什么来判断，比如它有没有真的等她。
+如果玩家留在线上，内尔会请求安静一会儿，玩家可以承诺等她先开口。结局之后，一个可选场景让内尔请两个假想的电台等她。B 站也把线路一直开着。打开它的规则就能看到原因：她的话匹配上了一条静默规则，而同一条规则后来让它漏掉了她想听的搜救消息。这正是 Copeland 讨论的黑箱反驳背后的担忧：只凭输出判断一个系统，会漏掉它是怎么运作的。我希望玩家去想：自己的等待是否比 B 站的等待说明了更多，而在线路另一头的内尔，其实分不出这两者。
 
 ## Design notes (optional appendix)
 
