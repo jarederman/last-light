@@ -1,8 +1,8 @@
 // Saved progress and development snapshots share one validator: state is data,
 // never executable code or authored dialogue markup.
-import { phases, evidenceIds, initialState, handoverNotes } from "./state.js?v=playtest-round-9b";
-import { canStand } from "./world.js?v=playtest-round-9b";
-import { quietReplies } from "../data/conversation.js?v=playtest-round-9b";
+import { phases, evidenceIds, initialState, handoverNotes } from "./state.js?v=playtest-round-10a";
+import { canStand } from "./world.js?v=playtest-round-10a";
+import { quietReplies } from "../data/conversation.js?v=playtest-round-10a";
 
 const traits = ["warmth", "caution", "confidence", "help"];
 const object = (value) => value && typeof value === "object" && !Array.isArray(value);

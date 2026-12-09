@@ -583,6 +583,7 @@ async function testProvenanceAndPublicNotes() {
       action("Look inside both stations");
       assert.equal(title(), t("Inside the stations"));
       assert.ok(body().includes(t("If the request names a time: wait that long, then ask whether to keep holding.")));
+      action("What the rules show");
       assert.ok(body().includes(t("What would you ask a third station before you trusted it with news of the Kestrel?")));
       action("Back to the notes");
       for (const section of ["The suggested draft", "If the search finds nothing", "The open line"]) {

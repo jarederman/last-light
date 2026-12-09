@@ -1,15 +1,16 @@
-import { show } from "../ui/dialog.js?v=playtest-round-9b";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-9b";
-import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=playtest-round-9b";
+import { show } from "../ui/dialog.js?v=playtest-round-10a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-10a";
+import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=playtest-round-10a";
 
 export function reflectionMenu(back, backText = "Back to the end of the watch") {
+  const sep = () => getLanguage() === "zh-CN" ? "：" : ": ";
   function menu() {
     show("After the line", "A second look",
       "<p>If you were Nell and called back tomorrow, what could happen on that call that would change your mind about ECHO?</p>", [
         { text: "Imagine another call", primary: true, run: compareCall },
         ...reflections.map((section) => ({ text: section.title, run: () => {
           show("After the line", section.title,
-            section.paragraphs.map((text) => `<p>${t(text)}</p>`).join(""),
+            `${section.paragraphs.map((text) => `<p>${t(text)}</p>`).join("")}<p class="muted">${t("Course reading")}${sep()}${t(section.reading)}</p>`,
             [{ text: "Back to the notes", run: menu }, { text: backText, run: back }]);
         } })),
         { text: "Why I made this", run: () => {
@@ -25,7 +26,6 @@ export function reflectionMenu(back, backText = "Back to the end of the watch") 
   // for; only a new request separates them, and a look at their rules shows
   // that the better performer is still following rules it can outgrow.
   const tried = new Set();
-  const sep = () => getLanguage() === "zh-CN" ? "：" : ": ";
 
   function compareCall() {
     const line = t("I’ll wait.");
@@ -56,15 +56,23 @@ export function reflectionMenu(back, backText = "Back to the end of the watch") 
       ]);
   }
 
+  // The rules and what they show are two short pages, so neither scrolls on
+  // the paper sheet.
   function lookInside() {
     const rules = (station) => `<ul>${stationRules[station].map((rule) => `<li>${t(rule)}</li>`).join("")}</ul>`;
     show("After the line", "Inside the stations",
-      `<p>${t(insideNotes.intro)}</p><p><strong>${t("Station A")}</strong></p>${rules("a")}<p><strong>${t("Station B")}</strong></p>${rules("b")}${
-        stationRequests.filter((request) => tried.has(request.id)).map((request) => `<p>${t(insideNotes[request.id])}</p>`).join("")}${
-        tried.size < stationRequests.length ? `<p class="muted">${t(insideNotes.untried)}</p>` : `<p>${t(insideNotes.close)}</p><p>${t(insideNotes.question)}</p>`}`, [
-        { text: "Ask something else", run: chooseRequest },
+      `<p><strong>${t("Station A")}</strong></p>${rules("a")}<p><strong>${t("Station B")}</strong></p>${rules("b")}`, [
+        { text: "What the rules show", primary: true, run: rulesShow },
         { text: "Back to the notes", run: menu },
-        { text: backText, run: back },
+      ]);
+  }
+
+  function rulesShow() {
+    show("After the line", "What the rules show",
+      `${stationRequests.filter((request) => tried.has(request.id)).map((request) => `<p>${t(insideNotes[request.id])}</p>`).join("")}${
+        tried.size < stationRequests.length ? `<p class="muted">${t(insideNotes.untried)}</p>` : `<p>${t(insideNotes.close)}</p><p>${t(insideNotes.question)}</p><p class="muted">${t("Course reading")}${sep()}${t(insideNotes.reading)}</p>`}`, [
+        ...(tried.size < stationRequests.length ? [{ text: "Ask something else", primary: true, run: chooseRequest }] : []),
+        { text: "Back to the notes", primary: tried.size === stationRequests.length, run: menu },
       ]);
   }
 

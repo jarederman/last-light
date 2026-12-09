@@ -1,7 +1,7 @@
-import { show, done } from "../ui/dialog.js?v=playtest-round-9b";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-9b";
-import { signalTrace } from "../ui/signal.js?v=playtest-round-9b";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-9b";
+import { show, done } from "../ui/dialog.js?v=playtest-round-10a";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-10a";
+import { signalTrace } from "../ui/signal.js?v=playtest-round-10a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-10a";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open(playing = false) {

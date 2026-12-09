@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-9b";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-9b";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-9b";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-9b";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-9b";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-9b";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-9b";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-9b";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-9b";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-9b";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-9b";
+import { initialState } from "./core/state.js?v=playtest-round-10a";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-10a";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-10a";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-10a";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-10a";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-10a";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-10a";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-10a";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-10a";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-10a";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-10a";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-9b";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-9b";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-9b";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-9b";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-10a";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-10a";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-10a";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-10a";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -526,7 +526,15 @@ function talk() {
     if (["tape", "letter", "manual", "comparison"].every((id) => state.evidence.has(id))) {
       handover();
     } else {
-      show("Mara · Case review", "Take another look", "<p>“Read the two notes, then try the spare receiver beside the radio. Compare what it does with the tape. Its microphone is unplugged.”</p>", [done()]);
+      // The hint names the next missing step, not the whole list again.
+      const has = (id) => state.evidence.has(id);
+      const hint = !has("tape") ? "Start with the recording on the radio, by the left wall."
+        : !has("letter") && !has("manual") ? "Read the two documents at the archive desk on the right."
+          : !has("letter") ? "Read Nell’s letter at the archive desk."
+            : !has("manual") ? "Read the receiver manual at the archive desk."
+              : !has("bench") || !has("bench-silent") ? "Try the spare receiver beside the radio: one ping with auto-reply off, one with it on. Its microphone is unplugged."
+                : "You have both tests. Compare what the spare receiver did with the old tape, at the receiver bench.";
+      show("Mara · Case review", "Take another look", `<p>“${t(hint)}”</p>`, [done()]);
     }
   } else if (state.phase === "lesson") {
     briefPracticeCall();
@@ -536,7 +544,7 @@ function talk() {
   } else if (state.phase === "ready") {
     // Mara's closing debrief names an unsafe practice reply if there was one.
     const unsafe = state.training.some((entry) => entry.index === 1 && entry.trait === "confidence");
-    show("Mara · Station keeper", "Your turn", `<p class="record">“That was the last practice call. Each caller wanted a different kind of reply, and what they wanted wasn’t always what the log supported. ECHO counted what they wanted either way.”</p>${unsafe ? "<p class=\"record\">“About the red light: you told that family to come in when no one had cleared the entrance. The caller didn’t object, and ECHO counted it like any other pick.”</p>" : ""}<p class="record">“From here, the night shift is yours. Ready to take the desk?”</p>`, [
+    show("Mara · Station keeper", "Your turn", `<p class="record">“That was the last practice call. Each caller wanted a different kind of reply. ECHO only counted what you picked, and counted it three times over when the caller wanted it, whether or not the log supported it.”</p>${unsafe ? "<p class=\"record\">“About the red light: you told that family to come in when no one had cleared the entrance. The caller didn’t object, and ECHO counted it like any other pick.”</p>" : ""}<p class="record">“From here, the night shift is yours. Ready to take the desk?”</p>`, [
       { text: "Take the shift", primary: true, run: reveal },
     ]);
   } else {
@@ -697,7 +705,7 @@ function trainingFeedback(index, option) {
   const body = index === 0
     ? `<p class="record">${t("Mara")}${colon()}“${critique}”</p><p class="muted">${t("Mara’s example")}${colon()}“${quoteOf(call.feedback)}”</p>`
     : `<p class="muted">${t("You said")}${colon()}“${t(option.text)}”</p><p class="record">${t("What the caller wanted")}${colon()}“${quoteOf(call.feedback)}”</p>`;
-  const rule = index === 0 ? `<p class="muted">${t("ECHO learns from what you pick, not from what was right. Your pick gets three dots if it was what the caller wanted (on this call, Mara’s example), one dot if not. The kind with the most dots becomes ECHO’s next draft.")}</p>` : "";
+  const rule = index === 0 ? `<p class="muted">${t("ECHO counts only the kind of reply you pick. On this call, Mara judges: matching her example earns three dots, anything else one. On the next calls, the caller judges by what they wanted, whether or not the log supports it. The kind with the most dots becomes ECHO’s next draft.")}</p>` : "";
   show(call.label, index === 0 ? "Mara’s example" : "After the call",
     `${body}<p>${verdict}</p>${rule}${index > 0 ? `<p class="muted">${t("What the caller liked doesn’t change the log")}${colon()}${t(call.fact)}</p>` : ""}${trainingLog(after, { trait: option.trait, dots: earnedApproval ? 3 : 1 })}<p><strong>${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[leading])}</strong></p><p>${t(next)}</p>`, [
       {
