@@ -6,23 +6,23 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 ## Project statement
 
-I designed *Last Light*, a short narrative game set at a harbor radio station, to explore what gives us reason to think an automated system understands us. The player first meets Mara, who seems to be training them for a night shift. If they ask how long she has worked there, she replies, “Long nights, mostly.” The game later reveals that a program selected the recording based on the word “long,” and that the player has been playing ECHO, the station’s automated operator. I wanted that reveal to make players reconsider an exchange that had felt ordinary.
+I designed *Last Light*, a narrative game set at a harbor radio station, to explore what gives us reason to think an automated system understands us. The player first meets Mara, who seems to be training them for a night shift. If they ask how long she has worked there, she replies, “Long nights, mostly.” Later the game reveals that a program chose that recording because of the word “long,” and that the player has been playing ECHO, the station’s automated operator. I wanted the reveal to make players look again at an exchange that had felt ordinary.
 
-I based the practice calls on Turing’s idea of a learning machine, which is taught like a child: rewarded behaviour becomes more likely. In one call, the caller approves if the player tells them to proceed to the west dock, even though the inspection is still pending. Feedback like this can lead ECHO to suggest telling Nell that her missing father is safe. I wanted players to recognize how their own choices helped shape the suggestion before deciding whether to give that assurance.
+The practice calls draw on Turing’s learning machine, which is taught like a child: rewarded behaviour becomes more likely. One caller is pleased when told to head for the west dock, though the inspection is still pending. Approval like this can lead ECHO to draft a reply telling Nell her missing father is safe. I wanted players to see how their own choices shaped that draft before they decide whether to send it.
 
-When Nell asks for quiet, the player can promise to wait until she speaks again. The line stays open, and the player spends that time waiting with her. When Nell later asks who is listening, she can consider whether the operator kept its promise as well as what it said.
+Later, Nell asks for a minute of quiet, and the player can promise to wait until she speaks. The line stays open while they wait. When she then asks who she is talking to, she can weigh whether the operator kept its promise, not only what it said.
 
-In Searle’s Chinese Room, a person can give appropriate answers in Chinese by following rules without understanding the language. Copeland argues that this person’s lack of understanding does not settle the question for the system as a whole. I use the player’s role to pose the question in reverse. The player can understand why Nell wants them to wait. What would give Nell reason to attribute that understanding to ECHO?
+In Searle’s Chinese Room, a person gives fitting answers in Chinese by following rules, without understanding the language. Copeland argues that this person’s lack of understanding does not settle whether the system as a whole understands. The game turns this around. The player understands why Nell wants them to wait, but that understanding belongs to the one choosing replies and does not show that ECHO understands her. Nell can only judge by what ECHO says and does, like whether it waited.
 
 ## 中文摘要
 
-我设计《Last Light》这款发生在港口无线电站的短篇叙事游戏，是想探讨：什么能让我们有理由认为一个自动系统理解了我们。玩家最先遇到玛拉，她看上去是在为夜班培训玩家。如果玩家问她在这里干了多久，她会回答“多是些长夜”。游戏后来揭晓：是程序根据“多久”这个词挑出了那段录音，而玩家一直扮演的是电台的自动值守系统 ECHO。我希望这个揭晓让玩家重新审视一段原本显得很平常的对话。
+我设计《Last Light》这款发生在港口无线电站的叙事游戏，是想探讨：什么能让我们有理由认为一个自动系统理解了我们。玩家最先遇到玛拉，她看上去是在为夜班培训玩家。如果玩家问她在这里干了多久，她会回答“多是些长夜”。游戏后来揭晓：是程序因为“多久”这个词挑出了那段录音，而玩家一直扮演的是电台的自动值守系统 ECHO。我希望这个揭晓让玩家重新审视一段原本显得很平常的对话。
 
-练习电话是按图灵的学习机器设计的：这种机器像孩子一样被教，受奖励的行为会更常出现。在其中一通电话里，如果玩家让来电者直接去西码头，对方会表示认可，尽管检查还没结束。这样的反馈可能让 ECHO 建议告诉内尔，她失踪的父亲没事。我希望玩家在决定要不要给出这种保证之前，先认出自己的选择是怎样塑造了这条建议。
+练习电话借用了图灵的学习机器：这种机器像孩子一样被教，受奖励的行为会更常出现。一位来电者被告知直接去西码头时很满意，尽管检查还没结束。这样的认可可能让 ECHO 起草一句回复，告诉内尔她失踪的父亲没事。我希望玩家在决定要不要发出去之前，先看到自己的选择是怎样塑造了这份草稿。
 
-当内尔请求安静一会儿时，玩家可以承诺等她先开口。线路一直开着，玩家就这样陪她等。之后内尔问是谁在听时，她可以考虑的不只是对方说了什么，还有对方是否守住了承诺。
+后来，内尔请求安静一会儿，玩家可以承诺等她先开口。线路在等待时一直开着。之后她问自己在跟谁说话时，她可以考虑的不只是对方说了什么，还有对方是否守住了承诺。
 
-在 Searle 的中文房间里，一个人可以靠照规则办事给出恰当的中文回答，却并不懂中文。Copeland 认为，这个人不懂，并不能决定整个系统懂不懂。我借玩家的角色把这个问题反过来问：玩家能明白内尔为什么要他们等。那么，什么能让内尔有理由把这种理解归给 ECHO？
+在 Searle 的中文房间里，一个人照着规则给出恰当的中文回答，却并不懂中文。Copeland 认为，这个人不懂，并不能决定整个系统懂不懂。游戏把这一点反过来：玩家明白内尔为什么要他们等，但这份理解属于作选择的人，并不说明 ECHO 理解她。内尔只能凭 ECHO 说了什么、做了什么来判断，比如它有没有真的等她。
 
 ## Design notes (optional appendix)
 
