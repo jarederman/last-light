@@ -1,7 +1,7 @@
-import { show, done } from "../ui/dialog.js?v=playtest-round-11a";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-11a";
-import { signalTrace } from "../ui/signal.js?v=playtest-round-11a";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-11a";
+import { show, done } from "../ui/dialog.js?v=playtest-round-13a";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-13a";
+import { signalTrace } from "../ui/signal.js?v=playtest-round-13a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-13a";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open(playing = false) {
@@ -115,7 +115,7 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
             ? { text: "Return to Mara", primary: true, run: () => goTo("mara") }
             : { text: "Go to the Archive", primary: true, run: () => goTo("archive") }]
           : []),
-        { text: grounded ? "Back to the radio" : "Compare the recordings again", run: grounded ? open : compare }, done(),
+        { text: grounded ? "Back to the radio" : "Compare the recordings again", primary: !grounded, run: grounded ? open : compare }, done(),
       ]);
   }
 
