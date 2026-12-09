@@ -456,6 +456,7 @@ dialog .terminal.playing, dialog .terminal .playing { color: #ffd88f; animation:
 /* Reply options on the terminal stay compact so every choice fits on screen. */
 dialog[data-surface="terminal"] .action { min-height: 40px; padding: 7px 12px; }
 dialog[data-surface="terminal"][data-grid="two"]:not([data-layout="stacked"]) .actions { grid-template-columns: 1fr 1fr; }
+dialog[data-surface="terminal"][data-grid="three"]:not([data-layout="stacked"]) .actions { grid-template-columns: 1fr 1fr 1fr; }
 dialog .notes li { align-items: flex-start; }
 
 /* ECHO's draft is marked, not recommended: same weight as the other replies,

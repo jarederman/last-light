@@ -856,7 +856,7 @@ async function testHandoverPriorityAndDraftFacts() {
   for (const choice of ["ferry should be", "unsettling", "Go ahead"]) {
     use("Terminal");
     if (choice === "ferry should be") assert.match(elements["panel-body"].innerHTML, /Practice call: read the dispatch log/);
-    if (choice === "unsettling") assert.match(elements["panel-body"].innerHTML, /Source: your own earlier choices\. It was never what a caller wanted; picking it still counts/, "An unapproved habit is not presented as feedback");
+    if (choice === "unsettling") assert.match(elements["panel-body"].innerHTML, /Source: your own earlier choice\. It didn’t match Mara’s example; picking it still counts/, "An unapproved habit is not presented as feedback");
     if (choice === "Go ahead") {
       assert.match(elements["panel-body"].innerHTML, /DRAFT ADJUSTED/, "Earlier feedback visibly shapes the next draft");
       assert.match(elements["panel-body"].innerHTML, /Source: the caller in “The dark marker” wanted this kind of reply\./);

@@ -1,10 +1,10 @@
-import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-16";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-16";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-16";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-16";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-16";
-import { exercises } from "../data/story.js?v=playtest-round-16";
-import { playEffect } from "../audio/sound.js?v=playtest-round-16";
+import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-17";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-17";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-17";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-17";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-17";
+import { exercises } from "../data/story.js?v=playtest-round-17";
+import { playEffect } from "../audio/sound.js?v=playtest-round-17";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -376,7 +376,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
   function reflectionScreen() {
     const { search, company, trust } = getState().ending;
     show("Chapter complete · Last Light", "End of watch",
-      `<p>${t("The line settles into rain. Outside, the harbor light sweeps the water again. No news comes before your watch ends.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p><p class="muted">${t("A second look: imagine Nell asking two stations for the same thing, and see what tells them apart.")}</p>`, [
+      `<p>${t("The line settles into rain. Outside, the harbor light sweeps the water again. No news comes before your watch ends.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p><p class="muted">${t("A second look: Nell asks two stations for the same thing.")}</p>`, [
         { text: "A second look", primary: true, run: () => reflectionMenu(reflectionScreen) },
         { text: "Review this shift", run: recap },
         done("Back to the room"),

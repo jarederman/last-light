@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-16";
-import { t, translateHtml } from "../i18n/index.js?v=playtest-round-16";
+import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-17";
+import { t, translateHtml } from "../i18n/index.js?v=playtest-round-17";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -39,8 +39,9 @@ function applyLayout() {
   dialog.dataset.layout = device && narrow ? "stacked" : dense ? "screen" : "";
   // Three or more short terminal keys sit two to a row, so none falls below
   // the edge of the screen.
-  dialog.dataset.grid = surface === "terminal" && labels.length >= 3
-    && labels.every((text) => visualLength(text) <= 30) ? "two" : "";
+  const short = (limit) => labels.every((text) => visualLength(text) <= limit);
+  dialog.dataset.grid = surface !== "terminal" || labels.length < 3 ? ""
+    : labels.length === 3 && short(18) ? "three" : short(30) ? "two" : "";
   if (narrowQuery) placeChoices(dialog.dataset.layout === "screen");
   updateMoreCue();
 }

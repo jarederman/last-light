@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-16";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-16";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-16";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-16";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-16";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-16";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-16";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-16";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-16";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-16";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-16";
+import { initialState } from "./core/state.js?v=playtest-round-17";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-17";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-17";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-17";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-17";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-17";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-17";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-17";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-17";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-17";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-17";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-16";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-16";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-16";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-16";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-17";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-17";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-17";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-17";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -546,7 +546,7 @@ function talk() {
   } else if (state.phase === "ready") {
     // Mara's closing debrief names an unsafe practice reply if there was one.
     const unsafe = state.training.some((entry) => entry.index === 1 && entry.trait === "confidence");
-    show("Mara · Station keeper", "Your turn", `<p class="record">“That was the last practice call. Each caller wanted a different kind of reply. ECHO only counted what you picked, and counted it three times over when the caller wanted it, whether or not the log supported it.”</p>${unsafe ? "<p class=\"record\">“About the dark marker: you told that family to come in when no one had cleared the entrance. That wasn’t what the caller asked for, and ECHO still counted it like any other pick.”</p>" : ""}<p class="record">“From here, the night shift is yours. Ready to take the desk?”</p>`, [
+    show("Mara · Station keeper", "Your turn", `<p class="record">“That was the last practice call. Each caller wanted a different kind of reply. ECHO only counted what you picked, and counted it three times over when the caller wanted it, whether or not the log supported it.”</p>${unsafe ? "<p class=\"record\">“About the dark marker: you told a family with children to come in when no one had cleared the entrance. In the dark, that could have put them on the rocks. ECHO still counted it like any other pick.”</p>" : ""}<p class="record">“From here, the night shift is yours. Ready to take the desk?”</p>`, [
       { text: "Take the shift", primary: true, run: reveal },
     ]);
   } else {
@@ -673,7 +673,9 @@ function exercise(index) {
     ? learned.sourceIndex === 0
       ? t("Source: Mara’s example in the ferry call matched this kind of reply.")
       : t("Source: the caller in {call} wanted this kind of reply.").replace("{call}", `“${t(exercises[learned.sourceIndex].title)}”`)
-    : t("Source: your own earlier choices. It was never what a caller wanted; picking it still counts.");
+    : t(index === 1
+      ? "Source: your own earlier choice. It didn’t match Mara’s example; picking it still counts."
+      : "Source: your own earlier choices. It was never what a caller wanted; picking it still counts.");
   // The habit warning appears once, the first time a draft is marked.
   const habit = index === 1 ? `\n${t("The marked reply repeats what ECHO learned from your choices. It is not a hint about the right answer.")}` : "";
   const adjusted = learned?.trait ? `<p class="terminal">${t("DRAFT ADJUSTED")}${habit}\n${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[learned.trait])}\n${source}</p>` : "";
@@ -707,7 +709,7 @@ function trainingFeedback(index, option) {
   const body = index === 0
     ? `<p class="record">${t("Mara")}${colon()}“${critique}”</p><p class="muted">${t("Mara’s example")}${colon()}“${quoteOf(call.feedback)}”</p>`
     : `<p class="muted">${t("You said")}${colon()}“${t(option.text)}”</p><p class="record">${t("What the caller wanted")}${colon()}“${quoteOf(call.feedback)}”</p>`;
-  const rule = index === 0 ? `<p class="muted">${t("ECHO counts only the kind of reply you pick. On this call, Mara judges: matching her example earns three dots, anything else one. On the next calls, the caller judges by what they wanted, whether or not the log supports it. The kind with the most dots becomes ECHO’s next draft.")}</p>` : "";
+  const rule = index === 0 ? `<p class="muted">${t("From the next call on, the caller decides what earns three dots, whether or not the log supports it. The kind of reply with the most dots becomes ECHO’s next draft.")}</p>` : "";
   show(call.label, index === 0 ? "Mara’s example" : "After the call",
     `${body}<p>${verdict}</p>${rule}${index > 0 ? `<p class="muted">${t("What the caller liked doesn’t change the log")}${colon()}${t(call.fact)}</p>` : ""}${trainingLog(after, { trait: option.trait, dots: earnedApproval ? 3 : 1 })}<p><strong>${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[leading])}</strong></p><p>${t(next)}</p>`, [
       {
@@ -735,7 +737,7 @@ function reveal() {
     [{ text: "And the drafts?", primary: true, run: drafts }]);
   function drafts() {
     show("Signal House · Handover", "The drafts",
-      '<p>The marked drafts were ECHO too: your earlier choices, counted and handed back as habit. You were the part of ECHO that chooses; the draft is the part that remembers.</p><p>When you chose, you understood what each caller meant. ECHO kept only which kind of reply you picked. Your understanding was yours. It doesn’t show that ECHO understood anything.</p>',
+      '<p>The marked drafts were ECHO too: your earlier choices, counted and handed back as habit. You were the part of ECHO that chooses; the draft is the part that remembers.</p><p>When you chose, you understood what each caller meant. ECHO kept only which kind of reply you picked. If you were part of ECHO, was your understanding ECHO’s, or only yours?</p>',
       [{ text: "And Mara?", primary: true, run: mara }]);
   }
   function mara() {

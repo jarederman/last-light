@@ -1,4 +1,4 @@
-import { zhCN } from "./zh-CN.js?v=playtest-round-16";
+import { zhCN } from "./zh-CN.js?v=playtest-round-17";
 
 export const languages = [["en", "English"], ["zh-CN", "简体中文"]];
 const storageKey = "last-light.language";
