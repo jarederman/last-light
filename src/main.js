@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-15";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-15";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-15";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-15";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-15";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-15";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-15";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-15";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-15";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-15";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-15";
+import { initialState } from "./core/state.js?v=playtest-round-16";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-16";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-16";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-16";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-16";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-16";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-16";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-16";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-16";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-16";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-16";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-15";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-15";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-15";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-15";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-16";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-16";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-16";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-16";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 

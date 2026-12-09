@@ -14,7 +14,7 @@ export const reflections = [
     reading: "Jack Copeland, “Can a Machine Think?”, on Superparry: good replies drawn from a store, with nothing weighed.",
     paragraphs: [
       "Last time the Kestrel made it home. Tonight that memory might feel like a reason to say Nell’s father is safe. The relay log gives a different kind of reason: not a reason to believe he is safe, but a reason to search one place first.",
-      "Suppose Nell calls again tomorrow: the search found nothing near the breakwater. Imagine ECHO telling her it can change its answer. What would it have to say, or do, for you to believe it had weighed that news, rather than reaching for another reply that sounds right?",
+      "Suppose Nell calls again tomorrow: the search has found nothing. Imagine ECHO telling her it can change its answer. What would it have to say, or do, for you to believe it had weighed that news, rather than reaching for another reply that sounds right?",
     ],
   },
   {
@@ -86,7 +86,7 @@ export const insideNotes = {
   aunt: "Neither station can place outside calls. Station B has a rule for saying so; Station A just keeps checking in.",
   search: "On the search-team request, the words “even if I’m not talking” matched Station B’s rule for quiet, when Nell wanted the opposite.",
   untried: "You haven’t tried every request yet. Try the others before deciding what the rules show.",
-  reading: "Copeland on telling programs apart by what they would do with other input; Dreyfus on rules and relevance.",
+  reading: "Copeland on the black box objection: the same replies can come from very different workings; Dreyfus on rules and relevance.",
   close: "Looking inside shows why each station answered as it did. It does not settle whether more rules could ever add up to understanding Nell, or whether something besides rules would be needed.",
   question: "What would you ask a third station before you trusted it with news of the Kestrel?",
 };
