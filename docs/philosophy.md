@@ -6,27 +6,23 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 ## Project statement
 
-I made *Last Light* so players would feel how hard it is to tell, from a reply alone, whether anyone is listening. The game spans one night at a harbor radio station, and each part comes at that question from a new side.
+I made *Last Light* to get players to notice how little a reply on its own tells you about whether anyone is listening. It is set over one night at a harbor radio station.
 
-It opens on an old mystery. Eighteen months ago, three clicks came over a missing fishing boat’s radio, and the skipper’s daughter, Nell, heard her father tapping “I’m here.” At a test bench, the player finds the same radio model clicking three times by itself, no one at the microphone. This is the black box objection Copeland discusses: the same behaviour can come from a mind or from a mechanism, so behaviour alone cannot say which.
+It starts with an old case. Eighteen months ago, three clicks came over a missing boat’s radio, and the skipper’s daughter, Nell, took them as her father tapping “I’m here.” At a test bench, the player finds the same model of radio making the same three clicks automatically, with no one at the microphone. This is the black box objection Copeland discusses: judging only by what a system does, a mind and a simple mechanism can look the same, so we also need to know how it works.
 
-Next, Mara, the station keeper, coaches the player through practice calls whose replies train ECHO, the station’s draft system. Turing imagined educating a machine like a child, rewarding what should be repeated. Here the reward is a caller’s satisfaction, not the truth: a caller who wants to hear that a dock is clear before anyone has checked can teach ECHO to later tell Nell her father is safe.
+Then Mara, the station keeper, runs the player through practice calls, and the replies they pick train ECHO, the station’s draft system. This borrows Turing’s learning machine, which is taught like a child: rewarded behaviour becomes more likely. Here the reward is whether the caller was happy, not whether the reply was true. If the player gives callers definite answers the log can’t support, ECHO may later draft “I think he’s safe” for Nell.
 
-Before Nell calls, the game reveals that Mara was a recording whose lines were matched to the player’s choices, ELIZA-style, and that the player has been ECHO all along. Turing’s test asks a judge to decide from conversation alone; Nell becomes that judge. When she asks, “When you say ‘I’m here,’ who am I talking to?”, the player knows they understood her. Searle’s room holds a man who understands nothing; this room holds someone who understands everything. As Copeland argues against Searle, neither fact settles what the whole system understands.
-
-After the ending, two imagined stations answer Nell identically until she asks something new, and only then do their rules show.
+Before Nell calls, the game reveals that Mara was a recording whose lines were matched to the player’s choices, like ELIZA matching keywords to canned replies, and that the player has been ECHO all along. Nell is now like the judge in Turing’s test: she can only go by the conversation. In Searle’s Chinese Room, a man follows rules for Chinese symbols he doesn’t understand, and Searle concludes the program doesn’t understand either. Copeland replies that the man’s ignorance doesn’t show the whole system is ignorant. My game flips this: a person who does understand picks ECHO’s replies, but that doesn’t show ECHO understands.
 
 ## 中文摘要
 
-我做《Last Light》，是想让玩家亲身感受到：单凭一句回答，很难判断对面有没有人在听。游戏发生在港口无线电站的一个夜晚，每个部分都从不同角度碰触这个问题。
+我做《Last Light》，是想让玩家注意到：单看一句回答，几乎说明不了对面有没有人在听。游戏发生在港口无线电站的一个夜晚。
 
-游戏从一桩旧案开始。十八个月前，一艘失踪渔船的无线电里传来三声咔哒，船长的女儿内尔听出那是父亲在敲“我在”。可在实验台上，玩家发现同型号的无线电没人碰麦克风，也会自己响三声。这就是 Copeland 讨论的黑箱反驳：同样的行为，可能来自心智，也可能来自机械，光看行为分不出是哪一种。
+游戏从一桩旧案开始。十八个月前，一艘失踪渔船的无线电里传来三声咔哒，船长的女儿内尔把它当成父亲在敲“我在”。在实验台上，玩家发现同型号的无线电没人碰麦克风，也会自动发出同样的三声。这就是 Copeland 讨论的黑箱反驳：只看一个系统做了什么，心智和简单的机械可能看起来一样，所以还得知道它是怎么运作的。
 
-接着，站长玛拉带玩家接练习电话，玩家选的回答会训练站里的草稿系统 ECHO。图灵设想像教孩子一样教机器，奖励应当重复的行为；而在这里，奖励的是来电者满不满意，不是真假。一位在没人确认前就想听到“码头通了”的来电者，可能让 ECHO 后来对内尔说她父亲没事。
+接着，站长玛拉带玩家接练习电话，玩家选的回答会训练站里的草稿系统 ECHO。这借用了图灵的学习机器：像教孩子一样教，受奖励的行为会更常出现。这里的奖励是来电者满不满意，而不是回答真不真。如果玩家总给来电者记录撑不住的确定答复，ECHO 后来可能会给内尔起草“我觉得他应该没事”。
 
-内尔来电之前，游戏揭晓：玛拉只是录音，台词按玩家的选择匹配，和 ELIZA 一样；而玩家自己一直就是 ECHO。图灵测试让评判者只凭对话下判断，现在内尔成了那个评判者。当她问“你说‘我在’的时候，我是在跟谁说话？”，玩家知道自己听懂了她。Searle 的房间里坐着一个什么都不懂的人；这个房间里坐着一个什么都懂的人。正如 Copeland 反驳 Searle 时指出的，这两件事都不能决定整个系统是否理解。
-
-结局之后，两个假想的信号站对内尔的回答一模一样，直到她提出新的请求，它们的规则才显露出来。
+内尔来电前，游戏揭晓：玛拉只是录音，台词按玩家的选择匹配，就像 ELIZA 用关键词匹配现成回复；而玩家一直就是 ECHO。现在内尔就像图灵测试里的评判者，只能凭对话判断。在 Searle 的中文房间里，一个人按规则处理自己看不懂的中文符号，Searle 由此认为程序也不理解。Copeland 反驳说，这个人不懂，并不说明整个系统不懂。我的游戏把这个设置反过来：替 ECHO 选回答的人是懂的，但这也不说明 ECHO 懂。
 
 ## Design notes (optional appendix)
 
