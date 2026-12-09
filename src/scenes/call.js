@@ -1,10 +1,10 @@
-import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-8b";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-8b";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-8b";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-8b";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-8b";
-import { exercises } from "../data/story.js?v=playtest-round-8b";
-import { playEffect } from "../audio/sound.js?v=playtest-round-8b";
+import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-9a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-9a";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-9a";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-9a";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-9a";
+import { exercises } from "../data/story.js?v=playtest-round-9a";
+import { playEffect } from "../audio/sound.js?v=playtest-round-9a";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -91,7 +91,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const zh = getLanguage() === "zh-CN";
     const calls = state.training.filter((entry) => entry.trait === snapshot.trait)
       .map((entry) => `“${t(exercises[entry.index].title)}”`).join(zh ? "、" : ", ");
-    const backing = snapshot.kind !== "approval" ? t("No one approved it; choosing it was enough.")
+    const backing = snapshot.kind !== "approval" ? t("It was never what a caller wanted; picking it was enough.")
       : snapshot.sourceIndex === 0 ? t("Mara’s example matched it.")
         : t("The caller in {call} wanted it.").replace("{call}", `“${t(exercises[snapshot.sourceIndex].title)}”`);
     const check = {
@@ -284,7 +284,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const state = getState();
     if (state.finalReply?.trait === "confidence" && !state.accountability) { challenge(); return; }
     show("Live terminal · Channel 04", "A light in the window",
-      '<p class="record">“Can you stay on? Just while we wait. I don’t want it to go quiet again.”</p><p>The search is still in progress. You can spend the remaining watch with Nell, or leave the channel available for her next call.</p>', [
+      `<p class="record">${t("“Can you stay on? Just while we wait. I don’t want it to go quiet again.”")}</p><p>${t("The search is still in progress. You can spend the remaining watch with Nell, or leave the channel available for her next call.")}</p>${state.finalReply ? "" : `<p class="muted">${t("You haven’t answered her question about the clicks yet.")}</p>`}`, [
         { text: "“I’ll be here.”", primary: true, run: () => beginClosing(true) },
         { text: "Keep the channel free for her next call", run: () => beginClosing(false) },
         { text: "Back to Nell", run: open },
@@ -376,7 +376,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
   function reflectionScreen() {
     const { search, company, trust } = getState().ending;
     show("Chapter complete · Last Light", "End of watch",
-      `<p>${t("The line settles into rain. Outside, the breakwater light makes another turn. No news comes before your watch ends.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p>`, [
+      `<p>${t("The line settles into rain. Outside, the harbor light sweeps the water again. No news comes before your watch ends.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p>`, [
         { text: "Review this shift", run: recap },
         { text: "A second look", run: () => reflectionMenu(reflectionScreen) },
         done("Back to the room"),
@@ -415,7 +415,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const calls = getState().training.filter((entry) => entry.trait === suggestion.trait)
       .map((entry) => `“${t(exercises[entry.index].title)}”`).join(zh ? "、" : ", ");
     const lead = t("Learned from your practice: you chose this kind of reply in {calls}.").replace("{calls}", calls);
-    if (suggestion.kind !== "approval") return `${lead}${space}${t("No one approved it; choosing it was enough.")}`;
+    if (suggestion.kind !== "approval") return `${lead}${space}${t("It was never what a caller wanted; picking it was enough.")}`;
     const backing = suggestion.sourceIndex === 0 ? t("Mara’s example matched it.")
       : t("The caller in {call} wanted it.").replace("{call}", `“${t(exercises[suggestion.sourceIndex].title)}”`);
     const said = t(suggestion.basis).match(/“([\s\S]+)”/)?.[1];

@@ -1,6 +1,7 @@
-import { show, done } from "../ui/dialog.js?v=playtest-round-8b";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-8b";
-import { signalTrace } from "../ui/signal.js?v=playtest-round-8b";
+import { show, done } from "../ui/dialog.js?v=playtest-round-9a";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-9a";
+import { signalTrace } from "../ui/signal.js?v=playtest-round-9a";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-9a";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open(playing = false) {
@@ -16,17 +17,17 @@ export function createRadioScene({ getState, mark, goTo }) {
     // With both tests and the letter in, comparing is offered right here.
     const ready = !live && state.evidence.has("letter") && state.evidence.has("bench") && state.evidence.has("bench-silent") && !state.evidence.has("comparison");
     if (ready) actions.unshift({ text: "Compare with tape", primary: true, run: compare });
-    if (live) actions.push({ text: "Read tonight’s relay log", run: relayLog });
-    actions.push({ text: "Open receiver bench", run: bench });
+    if (live) actions.push({ text: "Tonight’s relay log", run: relayLog });
+    actions.push({ text: "Receiver bench", run: bench });
     if (state.phase === "investigation") actions.push({ text: "Back to Nell", run: () => goTo("terminal") });
     actions.push(done());
     show(live ? "Radio · Channel 04" : "Radio · Archive tape 07",
       live ? "Tonight’s signal" : "Kestrel recording",
       // The instruction comes first: the radio display is small.
-      `${live ? "<p>Recording and timestamp saved for the rescue team.</p>" : "<p>This radio plays the old tape. Beside it is a spare receiver, the same model as the Kestrel’s, for testing.</p>"}
+      `${live ? `<p>${t("Recording and timestamp saved for the rescue team.")}${state.phase === "investigation" && !state.reportSent ? `${getLanguage() === "zh-CN" ? "" : " "}${t("You can attach them to a signal report at the Terminal.")}` : ""}</p>` : "<p>This radio plays the old tape. Beside it is a spare receiver, the same model as the Kestrel’s, for testing.</p>"}
       <p class="terminal">${live ? "CHANNEL 04 · 00:17:06 · TONIGHT" : "ARCHIVE 07 · EIGHTEEN MONTHS AGO"}
 Captured after the coast station’s relay ping.${playing ? '\n<span class="playing">▶ PLAYING · CLICK · CLICK · CLICK · THEN SILENCE</span>' : ""}</p>${signalTrace(live ? "Captured live recording" : "Archived recording")}
-      ${state.phase === "investigation" && !state.reportSent ? '<p class="muted">You can attach the recording to a signal report at the Terminal.</p>' : ""}`, actions);
+      `, actions);
   }
 
   function relayLog() {

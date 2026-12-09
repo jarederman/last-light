@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-8b";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-8b";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-8b";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-8b";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-8b";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-8b";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-8b";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-8b";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-8b";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-8b";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-8b";
+import { initialState } from "./core/state.js?v=playtest-round-9a";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-9a";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-9a";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-9a";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-9a";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-9a";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-9a";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-9a";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-9a";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-9a";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-9a";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-8b";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-8b";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-8b";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-8b";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-9a";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-9a";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-9a";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-9a";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -518,7 +518,7 @@ function talk() {
     show("Mara · Station keeper", "Training calls",
       "<p>“The other practice calls are queued at the same terminal. Choose what you’d say and listen to what each caller wanted from the reply.”</p>", [done()]);
   } else if (state.phase === "ready") {
-    show("Mara · Station keeper", "Your turn", '<p class="record">“That was the last practice call. From here, the night shift is yours. Ready to take the desk?”</p>', [
+    show("Mara · Station keeper", "Your turn", '<p class="record">“That was the last practice call. Each caller wanted a different kind of reply, and what they wanted wasn’t always what the log supported. ECHO counted it the same way either time. From here, the night shift is yours. Ready to take the desk?”</p>', [
       { text: "Take the shift", primary: true, run: reveal },
     ]);
   } else {
@@ -578,7 +578,9 @@ function archiveDocument(id, title, body) {
     actions.unshift({ text: state.evidence.has("bench") && state.evidence.has("bench-silent") ? "What did my bench test show?" : "Where is the spare receiver?", run: () => {
       show("Archive · Equipment note", "A matching set",
         state.evidence.has("bench") && state.evidence.has("bench-silent")
-          ? "<p>Your test log shows silence with auto-reply off and three clicks with it on, with the microphone unplugged. That establishes what this model can do, not who sent the old signal.</p>"
+          ? state.evidence.has("comparison")
+            ? "<p>Your test log shows silence with auto-reply off and three clicks with it on, with the microphone unplugged. That establishes what this model can do, not who sent the old signal.</p>"
+            : "<p>Your test log: auto-reply off, no clicks; auto-reply on, three clicks. The microphone was unplugged both times. What that means for the old tape is for you to judge at the receiver bench.</p>"
           : "<p>The spare receiver is beside the radio. Its microphone is unplugged. Try sending a relay ping with its automatic reply switch in each position.</p>",
         [done("Back to the room")]);
     } });
@@ -586,8 +588,8 @@ function archiveDocument(id, title, body) {
       actions.unshift({ text: "Return to Mara", primary: true, run: () => goTo("mara") });
     }
   }
-  // Once both bench tests and the letter are in, the next step is the bench.
-  if (state.phase === "archive" && state.evidence.has("letter") && !state.evidence.has("comparison")
+  // Once both documents and both bench tests are in, the next step is the bench.
+  if (state.phase === "archive" && state.evidence.has("letter") && state.evidence.has("manual") && !state.evidence.has("comparison")
     && state.evidence.has("bench") && state.evidence.has("bench-silent")) {
     actions.unshift({ text: "Compare at the receiver bench", primary: true, run: () => { close(); walkTo(stations.radio, radioScene.compare); } });
   }
@@ -641,7 +643,7 @@ function exercise(index) {
     ? learned.sourceIndex === 0
       ? t("Source: Mara’s example in the ferry call matched this kind of reply.")
       : t("Source: the caller in {call} wanted this kind of reply.").replace("{call}", `“${t(exercises[learned.sourceIndex].title)}”`)
-    : t("Source: your own earlier choice. No one approved it; choosing it still counts.");
+    : t("Source: your own earlier choices. It was never what a caller wanted; picking it still counts.");
   // The habit warning appears once, the first time a draft is marked.
   const habit = index === 1 ? `\n${t("The marked reply repeats what ECHO learned from your choices. It is not a hint about the right answer.")}` : "";
   const adjusted = learned?.trait ? `<p class="terminal">${t("DRAFT ADJUSTED")}${habit}\n${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[learned.trait])}\n${source}</p>` : "";
@@ -675,7 +677,7 @@ function trainingFeedback(index, option) {
   const body = index === 0
     ? `<p class="record">${t("Mara")}${colon()}“${critique}”</p><p class="muted">${t("Mara’s example")}${colon()}“${quoteOf(call.feedback)}”</p>`
     : `<p class="muted">${t("You said")}${colon()}“${t(option.text)}”</p><p class="record">${t("What the caller wanted")}${colon()}“${quoteOf(call.feedback)}”</p>`;
-  const rule = index === 0 ? `<p class="muted">${t("ECHO keeps this log. Only the kind of reply you picked gets dots: three if it was what the caller wanted, one if not. On this first call, Mara’s example stands for what the caller wanted. The kind with the most dots becomes ECHO’s next draft.")}</p>` : "";
+  const rule = index === 0 ? `<p class="muted">${t("ECHO learns from what you pick, not from what was right. Your pick gets three dots if it was what the caller wanted (on this call, Mara’s example), one dot if not. The kind with the most dots becomes ECHO’s next draft.")}</p>` : "";
   show(call.label, index === 0 ? "Mara’s example" : "After the call",
     `${body}<p>${verdict}</p>${rule}${index > 0 ? `<p class="muted">${t("What the caller liked doesn’t change the log")}${colon()}${t(call.fact)}</p>` : ""}${trainingLog(after, { trait: option.trait, dots: earnedApproval ? 3 : 1 })}<p><strong>${t("The next draft now favors:")}${getLanguage() === "zh-CN" ? "" : " "}${t(tendencyLabels[leading])}</strong></p><p>${t(next)}</p>`, [
       {
@@ -699,9 +701,9 @@ function trainingFeedback(index, option) {
 function reveal() {
   setPhase("live");
   show("Signal House · Handover", "ECHO-01",
-    '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · INCOMING</p><p>There is no new operator at this desk. Signal House answers its night calls with ECHO-01, an automated response system. WATCH 01 is its desk.</p><p>You have been ECHO. The figure in the room is ECHO’s avatar, and every reply it sent tonight was one you chose. The station, its radio and its files are real.</p><p>The marked drafts were ECHO too: your earlier choices, counted and handed back as habit. You were the part of ECHO that chooses; the draft is the part that remembers.</p>',
+    '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · INCOMING</p><p>There is no new operator at this desk. Signal House answers its night calls with ECHO-01, an automated response system. WATCH 01 is its desk.</p><p>You have been ECHO. ECHO runs this desk: the radio, the receiver bench and the files. The figure in the room is how you watched ECHO work, and every reply it sent tonight was one you chose.</p><p>The marked drafts were ECHO too: your earlier choices, counted and handed back as habit. You were the part of ECHO that chooses; the draft is the part that remembers.</p>',
     [{ text: "And Mara?", primary: true, run: () => show("Signal House · Handover", "Mara",
-      '<p>Mara was a recording made for ECHO’s training.</p><p>Her recording spoke of ECHO as a tool on the desk. The training was built that way, so ECHO would practice as if it were a new operator.</p><p>When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.</p><p>The practice calls were simulated. Channel 04 is not: Nell is really on the line. ECHO’s drafts will follow your practice. What ECHO sends is up to you.</p>',
+      '<p>Mara was a recording made for ECHO’s training.</p><p>Her recording treated you as a new operator and ECHO as a tool on the desk. The training was built that way on purpose, so ECHO would practice like a new operator.</p><p>When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.</p><p>The practice calls were simulated. Channel 04 is not: Nell is really on the line. ECHO’s drafts will follow your practice. What ECHO sends is up to you.</p>',
       [{ text: "Back to the room", primary: true, run: close }]) }]);
 }
 

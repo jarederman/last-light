@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-8b";
-import { t, translateHtml } from "../i18n/index.js?v=playtest-round-8b";
+import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-9a";
+import { t, translateHtml } from "../i18n/index.js?v=playtest-round-9a";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -87,7 +87,7 @@ function scroller() {
 function updateMoreCue() {
   const element = dialog.open ? scroller() : null;
   // The bottom spacer (26px) is not content; ignore it when deciding.
-  const more = Boolean(element) && element.scrollTop + element.clientHeight < element.scrollHeight - 30;
+  const more = Boolean(element) && element.scrollTop + element.clientHeight < element.scrollHeight - 40;
   moreCue.hidden = !more;
   if (!more) return;
   moreCue.textContent = `▾ ${t("More below")}`;

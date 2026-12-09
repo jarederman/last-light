@@ -4,7 +4,7 @@ export const reflections = [
   {
     title: "The suggested draft",
     paragraphs: [
-      "The replies you chose in the practice calls became ECHO’s history. Every choice added to it, and approval added more. The suggestion beside Nell’s call carried that history, even when it sounded like a fresh judgment about her father.",
+      "The replies you chose in the practice calls became ECHO’s history. Every choice added to it, and a reply the caller wanted added more. The suggestion beside Nell’s call carried that history, even when it sounded like a fresh judgment about her father.",
       "You made those earlier choices too. The draft was neither a stranger’s command nor a fact from the sea. It was something learned, placed back in front of you when another person’s next move could depend on it.",
     ],
   },
