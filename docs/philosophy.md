@@ -6,23 +6,29 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 ## Project statement
 
-In *Last Light*, the player takes a night shift at a harbor radio station and later learns they have been playing ECHO, the station’s automated operator. Turing’s learning machine is taught with rewards, so learning becomes “a search for a form of behaviour which will satisfy the teacher.” ECHO’s teachers are practice callers, and what satisfies them is not always true. One caller prefers a definite answer before the harbor confirms anything. That approval can later make ECHO suggest telling Nell that her missing father is safe.
+In *Last Light*, the player takes a night shift at a harbor radio station and later learns they have been ECHO, the station’s automated operator. The game opens on an old case: three clicks over a missing boat’s radio, which Nell, the skipper’s daughter, heard as her father tapping “I’m here.” On a bench, the same receiver model clicks three times unaided, microphone unplugged. This is Copeland’s black box objection in miniature: one output, two possible sources, so we must ask how the system works. The manual gives that inside view; the switch position that would settle it was never recorded.
 
-Nell, like Turing’s interrogator, only has ECHO’s replies. Copeland’s black box objection holds that outward behaviour cannot settle whether something thinks, so he adds a “design criterion” that checks how the program works. The player has that inside view, since each draft shows the practice reply behind it. They have also been on Nell’s side: Mara, the guide who seemed to answer them, was picking prepared lines, much as ELIZA did.
+Then the player trains. Turing calls learning “a search for a form of behaviour which will satisfy the teacher (or some other criterion).” ECHO counts the player’s picks, triple when a practice caller wanted them. My extension: what satisfies a caller is not always true. One caller wants a definite answer before anything is confirmed; a player who obliges can later see ECHO draft “I think he’s safe” for Nell.
 
-Copeland’s Chinese Room has two voices, Joe and the system answering in Chinese, and Joe not understanding does not show the system doesn’t. The player and ECHO are two voices as well. In an optional last call, two stations answer Nell the same way until she changes her request. For Copeland, what program a machine runs shows in what it would have done with different input. Opening the stations shows the better one follows more rules and still fails a request no rule anticipated.
+Nell, like Turing’s interrogator, has only replies. The player has been there: Mara, the guide who seemed to answer them, was a recording choosing prepared lines, like ELIZA. On one route Nell asks, “Somebody taught you all this too, I guess. Is that the same thing?” This echoes Lady Lovelace’s objection and Turing’s reply: who can be sure their own work is not “the growth of the seed planted in him by teaching”?
 
-In six playtests, all four players who finished named “Is a judgment learned from feedback one’s own?” as the question that stayed with them. One wrote that the game asks whether we can really understand someone’s intentions from outputs alone. I wanted players to leave with that question and a sense of what evidence would change their answer.
+Afterwards, two imagined stations answer Nell identically until her request changes. For Copeland, a program shows in what it would do with other input. Inside, both stations run on rules, one firing on the wrong words.
+
+All four playtesters who finished chose “Is a judgment learned from feedback one’s own?” as their lingering question.
 
 ## 中文摘要
 
-《Last Light》是一款面向公众的双语叙事游戏。玩家接下港口信号站的夜班，后来发现自己一直在扮演应答系统 ECHO。练习里的选择和来电者的赞许，会影响 ECHO 在内尔真的打来时给出的建议草稿。图灵在“学习机器”一节里说，奖励会让导致它的行为更可能重复；在游戏里，让来电者满意的回答不一定是真的。
+《Last Light》是一款面向公众的双语叙事游戏。玩家在港口无线电站值夜班，后来才知道自己一直就是站里的自动应答系统 ECHO。
 
-内尔处在图灵测试里提问者的位置，只听得到回答。玩家其实先经历过一次：一路上好像在回应自己的玛拉，原来只是训练程序按玩家的选择，挑出事先录好的台词，和 ELIZA 的做法相似。Copeland 的“黑箱反驳”认为，只看外在表现不足以判断一个东西是否在思考，所以要再看程序如何运作。玩家能看到草稿的依据，内尔看不到。Copeland 转述的中文房间里有两个声音：照规则操作的 Joe，和用中文回答的系统。Joe 不懂，推不出系统不懂；同样，玩家懂，也推不出 ECHO 懂。
+开场是一桩旧案：失踪渔船的无线电里传来三声咔哒，船长的女儿内尔认定那是父亲在敲“我在”。可在实验台上，同型号的收发机拔掉麦克风，也会自己响三声。这是 Copeland“黑箱反驳”的缩影：同一个输出可能来自心智，也可能来自电路，所以要看系统如何运作。说明书提供了这个“往里看”的视角，可真正能定案的开关位置，当晚没人记录。
 
-结束后的可选来电里，两个信号站对同一个请求给出同样的回答。玩家替内尔换新的请求，才看出它们的差别，再打开两边的规则来看。这呼应 Copeland 的反事实论证和“高度适应”的标准：表现更好的那个，也只是规则更多，碰到没人预料过的请求仍会露馅。哪种证据能让你改变判断，留给玩家自己想。
+接着是训练。图灵把学习描述为“寻找一种能让老师（或某种别的标准）满意的行为方式”。ECHO 记下玩家的每次选择，来电者想要的回答记三倍。我在这里往前推了一步：让来电者满意的，不一定是真的。有位来电者在什么都没确认之前就想要确定的答复；顺着来电者回答的玩家，后来可能看到 ECHO 给内尔起草“我觉得他应该没事”。
 
-六位试玩者里，四位玩完了这一章。被问到“哪个问题最留在脑子里”时，四位都选了“从反馈中学来的判断，算不算自己的判断？”。其中一位写道，游戏在问“我们难以通过输出的结果真正理解对方的意图”。
+内尔像图灵测试里的提问者，只听得到回答。玩家其实先经历过一次：一路上好像在回应自己的玛拉，只是训练程序挑出的录音台词，和 ELIZA 相似。如果玩家承认自己不确定，内尔会问：“你这些话……也是有人教你的吧。那算是一回事吗？”这正是“洛夫莱斯夫人的反驳”，也对应图灵的回应：谁能肯定自己的“原创”不是教育播下的种子长出来的？
+
+结局之后，两个假想的信号站对内尔的回答一模一样，直到她换一个请求。按 Copeland 的说法，一台机器运行什么程序，要看它面对别的输入会怎么做。打开两边，看到的都是规则，其中一条被不相干的字眼触发了。
+
+玩完全程的四位试玩者，都把“从反馈中学来的判断，算不算自己的判断？”选为最留在脑子里的问题。
 
 ## Design notes (optional appendix)
 
@@ -30,25 +36,30 @@ The statement above covers the main line. These notes give the fuller connection
 
 ### 1. Learning from approval (Turing, §7)
 
-- **Reading.** Turing proposes building a “child machine” and educating it. A punishment signal makes the events just before it unlikely to repeat, while a reward signal “increased the probability of repetition of the events which led up to it.” He describes learning as “a search for a form of behaviour which will satisfy the teacher (or some other criterion).” He also notes that a learning machine’s teacher “will often be very largely ignorant of quite what is going on inside.”
-- **In the game.** Each practice caller rates ECHO’s reply by what comforted them. Approval raises the score of that kind of reply, and choosing a reply at all makes it a little more likely, so habit counts too. The next draft shows which tendency it now favors and where that came from: a named caller’s approval, or only the player’s own earlier choice.
+- **Reading.** Turing proposes building a “child machine” and educating it. A punishment signal makes the events just before it unlikely to repeat, while a reward signal “increased the probability of repetition of the events which led up to it.” He describes learning as “a search for a form of behaviour which will satisfy the teacher (or some other criterion)”; the line comes from his discussion of random elements in learning. He adds that rewards and punishments “can at best be a part of the teaching process,” and that a teacher also needs “unemotional” channels of communication. He notes that a learning machine’s teacher “will often be very largely ignorant of quite what is going on inside.”
+- **In the game.** On the first practice call, Mara’s example sets the standard. After that, each caller says what they wanted: company on the line, or a definite answer. Only the kind of reply the player picks is counted, three dots if it was what the caller wanted and one if not. Approval therefore amplifies the player’s own choices; it adds nothing to a reply the player never picked. The next draft shows which tendency it now favors and where that came from: a named caller, or only the player’s own earlier choices.
+- **My extension.** Turing does not say that what satisfies a teacher may be false. The game adds that point: the supply-run caller wants a definite answer the log cannot support, and ECHO counts that preference like any other. On routes where the player gives callers what they want, the draft for Nell becomes “Three clicks sounds like your dad. I think he’s safe.” A careful player gets a careful draft. The game shows what ECHO learns, not that learning always goes wrong.
+- **Lovelace.** Turing quotes Lady Lovelace: the Analytical Engine “has no pretensions to originate anything.” Part of his reply asks who can be certain that their own “original work” was not “the growth of the seed planted in him by teaching.” If the player tells Nell they do not know what would make them someone, she answers, “Dad taught me those three taps. Somebody taught you all this too, I guess. Is that the same thing?” Her question is the one the playtesters picked: whether a judgment learned from feedback is one’s own.
 - **What the game adds.** Turing’s teacher cannot see inside the pupil. In the game the teacher can, because the player is shown the draft’s basis. The person who cannot see inside is Nell. The same learned reply looks different from each side of the line.
 
 ### 2. The interrogator and the black box (Turing §§1–2; Copeland, “Can a Machine Think?”)
 
 - **Reading.** In the imitation game, an interrogator judges only from typed answers. Copeland’s black box objection says outward behaviour is not a sufficient basis for judging that something thinks. His Superparry stores every short conversation in advance and could still pass. He suggests strengthening the test with a look at how the program works, and with open-ended tasks the programmer could not prepare for.
-- **In the game.** Nell can only judge ECHO by what it says and does. The player can open the draft and see its basis. If the player answers Nell’s final question with “I’m ECHO-01, the station’s response system,” she asks whether “I’m here” means something else now. This mirrors Copeland’s example of a friend who turns out to be made of chips stamped “Made in Taiwan”: the same easy conversation no longer feels like enough, once you learn what produced it.
-- **ELIZA and Mara.** Copeland shows how ELIZA and Parry answer by matching patterns and choosing from lists of ready-made sentences, and how Weizenbaum’s executive took ELIZA for a person because it “never occurred to him to test this assumption by asking some suitably searching questions.” The player meets the same problem before Nell does. Mara answers their handover note and practice replies as if she were listening. The reveal tells them she was a recorded guide, and the training program picked one of her prepared lines to match what they chose. Nell, later, does ask a searching question. Whether her question is enough is left to the player.
+- **The Kestrel case.** The old case is the objection at small scale. A skipper’s deliberate taps and an automatic reply circuit produce the same three clicks. The receiver manual is the look inside: it shows a mechanism that needs no one at the microphone. The bench test shows the mechanism working. The one fact that would settle the old case, the position of the Kestrel’s switch that night, was never recorded, so the player’s handover note has to say what the evidence can and cannot show.
+- **In the game.** Nell can only judge ECHO by what it says and does. The player can open the draft and see its basis. If the player answers Nell’s final question with “I’m ECHO-01, the station’s response system,” she asks whether “I’m here” means something else now. Copeland’s example of a friend who turns out to be made of chips stamped “Made in Taiwan” is relevant here, with care. For Copeland, learning what something is made of is not a reason to withdraw the attribution; finding a Superparry-style design inside would be. Nell’s next words, “You still heard me when I asked you to stay,” are closer to Copeland’s view than to a sense of betrayal.
+- **ELIZA and Mara.** Copeland shows how ELIZA and Parry answer by matching patterns and choosing from lists of ready-made sentences, and how a Bolt Beranek and Newman vice-president, at a terminal Daniel Bobrow had left running ELIZA, took it for a person because it “never occurred to him to test this assumption by asking some suitably searching questions.” The player meets the same problem before Nell does. Mara answers their handover note and practice replies as if she were listening. At the start the player can ask her one off-script question, “How long have you kept this station?” She answers, “Long nights, mostly,” the nearest line to the word “long.” The reveal tells them she was a recorded guide, and the training program picked one of her prepared lines to match what they chose. Nell, later, does ask a searching question. Whether her question is enough is left to the player.
 
 ### 3. Two voices in the room (Copeland, “The Curious Case of the Chinese Room”)
 
 - **Reading.** Copeland retells Searle’s argument with Joe Soap, who hand-works the program, and Miss Wong Soo Ling, the Chinese-speaking voice the program produces. Searle concludes from Joe’s lack of understanding that the system lacks it. Copeland calls this inference invalid: the premise may be true while saying nothing about the wider system. He is careful that this does not prove the system does understand.
-- **In the game.** There are two voices as well: the player, who reads every word and knows why the draft appeared, and ECHO, whose replies reach Nell. Nell’s last question asks which voice she has been talking to. Unlike Joe, the player understands the language. That difference matters, and the game does not hide it. The player’s understanding is not evidence that ECHO understands, just as Joe’s lack of it is not evidence that the system lacks it.
+- **Searle’s reply and Copeland’s answer.** Searle answers the systems reply by letting Joe memorise the rules and work them in his head, so that he is the whole system and still understands nothing. Copeland answers that the part-whole problem returns: Joe’s lack of understanding still says nothing about the program now running inside him.
+- **In the game, the analogy is loose.** The game borrows the structure of two voices: the player, who reads every word and knows why the draft appeared, and ECHO, whose replies reach Nell. Nell’s last question asks which one she has been talking to. But unlike Joe, the player understands the language and chooses each reply. The player is closer to the figure in Boden’s “Escaping from the Chinese Room”: the man in the room is not a blank, since he understands the English instructions, and Boden argues that a program’s instructions have a minimal, procedural kind of meaning for the machine that runs them. The game does not settle which picture is right. It only blocks one inference in each direction: the player’s understanding is not evidence that ECHO understands, just as Joe’s lack of it is not evidence that the system lacks it.
 
 ### 4. A different request (Copeland on counterfactuals and adaptability)
 
 - **Reading.** Against Searle’s claim that a wall could be running Wordstar, Copeland argues that a device implements a program only if counterfactuals are true of it: what it *would have done* had the input been different. In “Can a Machine Think?” he suggests making the Turing Test open-ended, with tasks the programmer could not prepare for, and ties thinking to being “massively adaptable”: able to “revise beliefs in the light of experience” and “make reasonable decisions on the basis of imperfect information,” unlike the digger wasp that repeats its fixed routine forty times.
 - **In the game.** In the optional last call, two imagined stations both tell Nell “I’ll wait” and keep the line open. That call cannot tell them apart. The player then chooses what Nell asks next. If she asks them to wait until she speaks, Station A checks in after a minute and Station B holds the line. If she asks them to call her aunt after ten minutes, B waits ten minutes and says it cannot place outside calls. If she asks them to tell her when the search team mentions the Kestrel on the radio, “even if I’m not talking,” B stays silent: those words matched its rule for quiet. The player can then open both stations and read their rules.
+- **Why B fails.** B does not lack a rule. A rule fires on the wrong words: “even if I’m not talking” matches its rule for quiet. This is the problem Dreyfus presses in “From Micro-Worlds to Knowledge Representation” and Dennett calls the frame problem in “Cognitive Wheels”: knowing which features of a situation matter is not obviously something more rules can supply.
 - **What stays open.** Station B’s good answers came from rules too, and the search-team request shows a fixed routine where Nell needed judgment. That does not settle the question. Copeland himself thinks a program could one day be adaptable enough to count as thinking. The scene asks what further request, or what look inside, would show it.
 
 ### 5. Deciding what to call it (Copeland, “Decision time”)
@@ -59,7 +70,7 @@ The statement above covers the main line. These notes give the fuller connection
 ### 6. Limits
 
 - ECHO is fictional and player-controlled. Its suggestions come from a small scoring rule, and every reply is chosen by a person. The game is a thought experiment about attributing understanding. It is not evidence about what real machines can do.
-- The game separates understanding from consciousness, as Copeland does in §3.1. Nell’s question is about who is listening, not about what it feels like to be ECHO.
+- The game mostly asks about understanding, but some of its words reach further. Nell asks whether “someone” is at the station, and one answer begins “I don’t know what would make me someone.” Copeland separates understanding from consciousness; Nell does not, and the game leaves her question mixed. Chalmers and Schneider would add a caution: a system trained on human words saying “I’m here” or “I heard you” is weak evidence either way, because it learned such words from people.
 - The game does not award a correct answer. Players who conclude that ECHO only follows rules, and players who conclude it understood Nell, are both asked what evidence would change their minds.
 
 ### 7. What players took from it
@@ -68,6 +79,11 @@ Six people filled in a short playtest form; four finished the chapter. Asked whi
 
 ## Readings
 
-- Alan Turing (1950), “Computing Machinery and Intelligence,” §§1–2 and §7.
+- Alan Turing (1950), “Computing Machinery and Intelligence,” §§1–2, §6 (Lady Lovelace’s objection) and §7.
 - Jack Copeland, “Some Dazzling Exhibits,” “Can a Machine Think?” and “The Curious Case of the Chinese Room,” in *Artificial Intelligence: A Philosophical Introduction*.
+- Margaret Boden, “Escaping from the Chinese Room.”
+- Hubert Dreyfus, “From Micro-Worlds to Knowledge Representation.”
+- Daniel Dennett, “Cognitive Wheels: The Frame Problem of AI.”
+- David Chalmers, “Could a Large Language Model Be Conscious?”
+- Susan Schneider, “The Problem of AI Consciousness.”
 
