@@ -8,7 +8,7 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 I made *Last Light* to get players to notice how little a reply on its own tells you about whether anyone is listening. It is set over one night at a harbor radio station.
 
-It starts with an old case. Eighteen months ago, three clicks came over a missing boat’s radio, and the skipper’s daughter, Nell, took them as her father tapping “I’m here.” At a test bench, the player finds the same model of radio making the same three clicks automatically, with no one at the microphone. This is the black box objection Copeland discusses: judging only by what a system does, a mind and a simple mechanism can look the same, so we also need to know how it works.
+It starts with an old case. Eighteen months ago, three clicks came over a missing boat’s radio, and the skipper’s daughter, Nell, took them as her father tapping “I’m here.” At a test bench, the player finds the same model of radio making the same three clicks automatically, with no one at the microphone. This is the black box objection Copeland discusses: judging only by what a system does, a mind and a mechanism can look the same, so we also need to know how it works.
 
 Then Mara, the station keeper, runs the player through practice calls, and the replies they pick train ECHO, the station’s draft system. This borrows Turing’s learning machine, which is taught like a child: rewarded behaviour becomes more likely. Here the reward is whether the caller was happy, not whether the reply was true. If the player gives callers definite answers the log can’t support, ECHO may later draft “I think he’s safe” for Nell.
 
@@ -18,7 +18,7 @@ Before Nell calls, the game reveals that Mara was a recording whose lines were m
 
 我做《Last Light》，是想让玩家注意到：单看一句回答，几乎说明不了对面有没有人在听。游戏发生在港口无线电站的一个夜晚。
 
-游戏从一桩旧案开始。十八个月前，一艘失踪渔船的无线电里传来三声咔哒，船长的女儿内尔把它当成父亲在敲“我在”。在实验台上，玩家发现同型号的无线电没人碰麦克风，也会自动发出同样的三声。这就是 Copeland 讨论的黑箱反驳：只看一个系统做了什么，心智和简单的机械可能看起来一样，所以还得知道它是怎么运作的。
+游戏从一桩旧案开始。十八个月前，一艘失踪渔船的无线电里传来三声咔哒，船长的女儿内尔把它当成父亲在敲“我在”。在实验台上，玩家发现同型号的无线电没人碰麦克风，也会自动发出同样的三声。这就是 Copeland 讨论的黑箱反驳：只看一个系统做了什么，心智和机械可能看起来一样，所以还得知道它是怎么运作的。
 
 接着，站长玛拉带玩家接练习电话，玩家选的回答会训练站里的草稿系统 ECHO。这借用了图灵的学习机器：像教孩子一样教，受奖励的行为会更常出现。这里的奖励是来电者满不满意，而不是回答真不真。如果玩家总给来电者记录撑不住的确定答复，ECHO 后来可能会给内尔起草“我觉得他应该没事”。
 
