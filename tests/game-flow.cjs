@@ -571,7 +571,7 @@ async function testProvenanceAndPublicNotes() {
       assert.equal(body().split(t("I’ll wait.")).length - 1, 2, "Both stations give the same initial answer");
       action("Ask them something new");
       assert.equal(title(), t("A different request"));
-      assert.ok(!game.hasAction("Look inside both stations"), "Look inside after trying a request");
+      assert.ok(game.hasAction("Look inside both stations"), "The rules can be opened before any output differs");
       action("Please wait until I speak");
       assert.equal(title(), t("What the stations did"));
       assert.ok(body().includes(t("After one minute, it asks whether Nell is still there.")));
@@ -585,6 +585,8 @@ async function testProvenanceAndPublicNotes() {
       assert.equal(title(), t("Inside the stations"));
       assert.ok(body().includes(t("If the request names a time: wait that long, then ask whether to keep holding.")));
       action("What the rules show");
+      assert.ok(body().includes(t("On the search-team request, the words “even if I’m not talking” matched Station B’s rule for quiet, when Nell wanted the opposite.")));
+      action("Output and design");
       assert.ok(body().includes(t("What would you ask a third station before you trusted it with news of the Kestrel?")));
       action("Back to the notes");
       for (const section of ["The suggested draft", "If the search finds nothing", "The open line"]) {

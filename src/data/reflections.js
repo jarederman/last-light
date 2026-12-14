@@ -82,11 +82,13 @@ export const stationRules = {
 // Notes for the look inside depend on which requests the player has tried,
 // so the page never reports a result the player has not seen.
 export const insideNotes = {
+  same: "Both stations first said “I’ll wait.” Their rules show two different designs behind the same words: Station A will interrupt after a minute, and Station B will stay silent until Nell speaks.",
+  design: "New requests test what the stations say. Looking inside checks how they work. Copeland’s black box objection is that the Turing test examines only outward behaviour, when the design of the program ought to count too.",
   wait: "Station B has a rule for “wait until I speak.” Station A does not, so it checks in after a minute anyway.",
   aunt: "Neither station can place outside calls. Station B has a rule for saying so; Station A just keeps checking in.",
   search: "On the search-team request, the words “even if I’m not talking” matched Station B’s rule for quiet, when Nell wanted the opposite.",
-  untried: "You haven’t tried every request yet. Try the others before deciding what the rules show.",
-  reading: "Copeland on the black box objection: the same replies can come from very different workings; Dreyfus on rules and relevance.",
+  untried: "You haven’t tried every request yet. Try the others to see what else these designs do.",
+  reading: "Jack Copeland, “Can a Machine Think?”: the black box objection, that a program’s design, not only its outward behaviour, should be taken into account. Hubert Dreyfus on rules and relevance.",
   close: "Looking inside shows why each station answered as it did. It does not settle whether more rules could ever add up to understanding Nell, or whether something besides rules would be needed.",
   question: "What would you ask a third station before you trusted it with news of the Kestrel?",
 };

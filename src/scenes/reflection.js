@@ -1,6 +1,6 @@
-import { show } from "../ui/dialog.js?v=playtest-round-17";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-17";
-import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=playtest-round-17";
+import { show } from "../ui/dialog.js?v=playtest-round-18";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-18";
+import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=playtest-round-18";
 
 export function reflectionMenu(back, backText = "Back to the end of the watch") {
   const sep = () => getLanguage() === "zh-CN" ? "：" : ": ";
@@ -22,16 +22,18 @@ export function reflectionMenu(back, backText = "Back to the end of the watch") 
       ]);
   }
 
-  // A small open-ended test. Both stations pass the request they were built
-  // for; only a new request separates them, and a look at their rules shows
-  // that the better performer is still following rules it can outgrow.
+  // A small open-ended test with two ways in, as in the black box objection:
+  // new requests test what the stations say (output); looking inside shows
+  // how they work (design). The rules can be opened even while both stations
+  // still say the same thing.
   const tried = new Set();
 
   function compareCall() {
     const line = t("I’ll wait.");
     show("After the line", "Two stations",
-      `<p>${t("Imagine Nell calls two stations and asks each for a minute of quiet.")}</p><p class="record">${t("Station A")}${sep()}“${line}”<br>${t("Station B")}${sep()}“${line}”</p><p>${t("She comes back within the minute. Both lines are still open. On this call, nothing tells them apart.")}</p>`, [
+      `<p>${t("Imagine Nell calls two stations and asks each for a minute of quiet.")}</p><p class="record">${t("Station A")}${sep()}“${line}”<br>${t("Station B")}${sep()}“${line}”</p><p>${t("She comes back within the minute. Both lines are still open. On this call, nothing they say tells them apart.")}</p>`, [
         { text: "Ask them something new", primary: true, run: chooseRequest },
+        { text: "Look inside both stations", run: lookInside },
         { text: "Back to the notes", run: menu },
       ]);
   }
@@ -41,7 +43,7 @@ export function reflectionMenu(back, backText = "Back to the end of the watch") 
     show("After the line", "A different request",
       `<p>${t("Nell sets the radio down again. What does she ask the stations this time?")}</p>${done}`, [
         ...stationRequests.map((request) => ({ text: request.text, run: () => requestResult(request) })),
-        ...(tried.size ? [{ text: "Look inside both stations", primary: tried.size === stationRequests.length, run: lookInside }] : []),
+        { text: "Look inside both stations", primary: tried.size === stationRequests.length, run: lookInside },
         { text: "Back to the notes", run: menu },
       ]);
   }
@@ -68,11 +70,24 @@ export function reflectionMenu(back, backText = "Back to the end of the watch") 
   }
 
   function rulesShow() {
+    // The opening note already covers the "wait" request, so it isn't repeated.
+    const notes = stationRequests.filter((request) => tried.has(request.id) && request.id !== "wait")
+      .map((request) => `<p>${t(insideNotes[request.id])}</p>`).join("");
     show("After the line", "What the rules show",
-      `${stationRequests.filter((request) => tried.has(request.id)).map((request) => `<p>${t(insideNotes[request.id])}</p>`).join("")}${
-        tried.size < stationRequests.length ? `<p class="muted">${t(insideNotes.untried)}</p>` : `<p>${t(insideNotes.close)}</p><p>${t(insideNotes.question)}</p><p class="muted">${t("Course reading")}${sep()}${t(insideNotes.reading)}</p>`}`, [
+      `<p>${t(insideNotes.same)}</p>${notes}${tried.size < stationRequests.length ? `<p class="muted">${t(insideNotes.untried)}</p>` : ""}`, [
+        { text: "Output and design", primary: tried.size === stationRequests.length, run: outputAndDesign },
         ...(tried.size < stationRequests.length ? [{ text: "Ask something else", primary: true, run: chooseRequest }] : []),
-        { text: "Back to the notes", primary: tried.size === stationRequests.length, run: menu },
+        { text: "Back to the notes", run: menu },
+      ]);
+  }
+
+  // Two ways of judging the stations, as in Copeland's black box objection.
+  function outputAndDesign() {
+    const all = tried.size === stationRequests.length;
+    show("After the line", "Output and design",
+      `<p>${t(insideNotes.design)}</p>${all ? `<p>${t(insideNotes.close)}</p><p>${t(insideNotes.question)}</p>` : ""}<p class="muted">${t("Course reading")}${sep()}${t(insideNotes.reading)}</p>`, [
+        ...(all ? [] : [{ text: "Ask them something new", primary: true, run: chooseRequest }]),
+        { text: "Back to the notes", primary: all, run: menu },
       ]);
   }
 
