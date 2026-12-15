@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-20";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-20";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-20";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-20";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-20";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-20";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-20";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-20";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-20";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-20";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-20";
+import { initialState } from "./core/state.js?v=playtest-round-21";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-21";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-21";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-21";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-21";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-21";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-21";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-21";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-21";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-21";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-21";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-20";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-20";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-20";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-20";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-21";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-21";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-21";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-21";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -768,7 +768,7 @@ function reveal() {
     const words = exercises[2].options.find((option) => option.trait === last?.trait)?.text;
     const trait = suggestion();
     show("Signal House · Handover", "The drafts",
-      `<p>ECHO kept a tally of the replies you chose. The kind you picked most often could lose out to a single reply a caller liked.</p>${words ? `<p class="record">${t("Your reply on the west dock call")}${colon()}“${t(words)}”</p>` : ""}${trait ? `<p>${t("Next draft")}${colon()}${t(tendencyLabels[trait])}</p>` : ""}<p>You’ll be the one choosing what the caller hears.</p>`,
+      `<p>ECHO kept a tally of the replies you chose. The kind you picked most often could lose out to a single reply a caller liked.</p>${words ? `<p class="record">${t("Your reply on the west dock call")}${colon()}“${t(words)}”</p>` : ""}${trait ? `<p>${t("Next draft")}${colon()}${t(tendencyLabels[trait])}</p>` : ""}<p>By the last call, were you already listening for what would please the caller?</p>`,
       [{ text: "And Mara?", primary: true, run: mara }]);
   }
   function mara() {

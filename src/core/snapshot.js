@@ -1,8 +1,8 @@
 // Saved progress and development snapshots share one validator: state is data,
 // never executable code or authored dialogue markup.
-import { phases, evidenceIds, initialState, handoverNotes } from "./state.js?v=playtest-round-20";
-import { canStand } from "./world.js?v=playtest-round-20";
-import { quietReplies } from "../data/conversation.js?v=playtest-round-20";
+import { phases, evidenceIds, initialState, handoverNotes } from "./state.js?v=playtest-round-21";
+import { canStand } from "./world.js?v=playtest-round-21";
+import { quietReplies } from "../data/conversation.js?v=playtest-round-21";
 
 const traits = ["warmth", "caution", "confidence", "help"];
 const object = (value) => value && typeof value === "object" && !Array.isArray(value);
@@ -23,6 +23,9 @@ export function validateSnapshot(input) {
   const s = data.state;
   assert(data.schema === 1 && object(s), "不支持的快照格式");
   assert(phases.includes(s.phase), "阶段无效");
+  // Earlier saves predate the private draft.
+  if (!Object.hasOwn(s, "firstDraft")) s.firstDraft = s.finalReply ? "skipped" : null;
+  assert(s.firstDraft === null || s.firstDraft === "skipped" || traits.includes(s.firstDraft), "初稿无效");
   const keys = Object.keys(initialState());
   assert(Object.keys(s).length === keys.length && keys.every((key) => Object.hasOwn(s, key)), "状态字段不完整或包含未知字段");
   assert(Array.isArray(s.evidence) && s.evidence.every((id) => evidenceIds.includes(id)), "证据 ID 无效");

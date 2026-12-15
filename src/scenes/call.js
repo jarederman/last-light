@@ -1,10 +1,10 @@
-import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-20";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-20";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-20";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-20";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-20";
-import { exercises } from "../data/story.js?v=playtest-round-20";
-import { playEffect } from "../audio/sound.js?v=playtest-round-20";
+import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-21";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-21";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-21";
+import { reflectionMenu, tryRule } from "./reflection.js?v=playtest-round-21";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-21";
+import { exercises } from "../data/story.js?v=playtest-round-21";
+import { playEffect } from "../audio/sound.js?v=playtest-round-21";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -82,6 +82,20 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
         ? "I saved the signal at 00:17:06. It could be automatic, but I can send it to the search team."
         : "I saved the signal at 00:17:06. I can send that recording to the search team." });
     }
+    // Record the first inclination once. It never changes training weights.
+    if (state.firstDraft === null) {
+      const remember = (trait) => {
+        state.firstDraft = trait;
+        compose();
+      };
+      show("Live terminal · Unsent", "What comes to mind first?",
+        "<p>Pick a line to put beside the station’s draft. Nell won’t hear anything until you send it.</p>", [
+          ...replyOptions(options, (option) => remember(option.trait), null),
+          { text: "Show the station’s draft first", run: () => remember("skipped") },
+          { text: "Back to the call", run: open },
+        ]);
+      return;
+    }
     const learned = recommendation();
     const suggested = options.find((option) => option.trait === learned.trait);
     const snapshot = { ...learned, text: suggested?.text ?? null, basis: suggested ? learned.basis : null };
@@ -105,10 +119,15 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const basisNote = snapshot.basis && calls
       ? `${t("Learned from your practice: you chose this kind of reply in {calls}.").replace("{calls}", calls)}${space}${backing}${check ? `\n${t("Before you send")}${zh ? "：" : ": "}${t(check)}` : ""}` : null;
     const prompt = suggested ? "Choose what to send. The marked reply follows your practice choices." : "Choose what to tell Nell.";
-    show("Live terminal · Reply draft", "What do you tell Nell?",
+    const title = state.firstDraft === "skipped" || !suggested ? "What do you tell Nell?"
+      : state.firstDraft === suggested.trait ? "You both picked the same approach." : "Which reply would you send?";
+    show("Live terminal · Reply draft", title,
       `${suggested ? "" : `<p class="muted">${t(prompt)}</p>`}`,
       [...replyOptions(options, (option) => preview(option, snapshot), snapshot.trait)
-        .map((action) => action.suggested && basisNote ? { ...action, note: basisNote } : action),
+        .map((action, index) => {
+          if (action.suggested && basisNote) return { ...action, note: basisNote };
+          return options[index].trait === state.firstDraft ? { ...action, note: t("Your first choice") } : action;
+        }),
       { text: "Back to the call", run: open }]);
   }
 
@@ -401,11 +420,23 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     reflectionScreen();
   }
 
+  function lastQuestion({ firstDraft, finalReply }) {
+    if (!finalReply) return "Nell heard you say you were there. The station kept the line open. Who was there for her?";
+    const draft = finalReply.suggestion.trait;
+    if (firstDraft && firstDraft !== "skipped") {
+      if (firstDraft === draft) return "Your first thought matched the draft. The callers’ reactions shaped that draft. How did they shape your answer?";
+      if (finalReply.trait === draft) return "You changed your mind and sent ECHO’s draft. Nell heard one voice. Whose judgment did she hear?";
+      if (finalReply.trait === firstDraft) return "You set the draft aside. If Nell thinks ECHO understood her, does her idea of ECHO include you?";
+    }
+    return "You chose the words. ECHO learned from your choices. When Nell asked who was listening, where did you draw the line between you and ECHO?";
+  }
+
   function reflectionScreen() {
     const { search, company, trust } = getState().ending;
     show("Chapter complete · Last Light", "End of watch",
-      `<p>${t("The harbor light sweeps across the water. Your shift ends with no further word from the Kestrel.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p><p class="muted">${t("If you were Nell, what would you ask the next time you called?")}</p>`, [
-        { text: "A second look", primary: true, run: () => reflectionMenu(reflectionScreen, "Back to the end of the watch", getState().closing) },
+      `<p>${t("The harbor light sweeps across the water. Your shift ends with no further word from the Kestrel.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p><p class="muted">${t(lastQuestion(getState()))}</p>`, [
+        { text: "What if Nell asks for quiet and news?", primary: true, run: () => tryRule(reflectionScreen) },
+        { text: "A second look", run: () => reflectionMenu(reflectionScreen, "Back to the end of the watch", getState().closing) },
         { text: "Review this shift", run: recap },
         done("Back to the room"),
       ]);

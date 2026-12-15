@@ -28,7 +28,14 @@ const root = path.resolve(__dirname, '..');
   function snap(state) { return JSON.parse(JSON.stringify({ schema: 1, state: { ...state, evidence: [...state.evidence] }, position: { x: 320, y: 355 }, direction: 'up', language: 'en', panelOpen: true })); }
   for (const [id] of presets) for (const [profile] of profiles) validateSnapshot(snap(fixture(id, profile).state));
   const valid = snap(fixture('full').state);
+  const legacy = snap(fixture('full').state);
+  delete legacy.state.firstDraft;
+  assert.equal(validateSnapshot(legacy).state.firstDraft, 'skipped');
+  const fresh = snap(fixture('arrival').state);
+  delete fresh.state.firstDraft;
+  assert.equal(validateSnapshot(fresh).state.firstDraft, null);
   for (const corrupt of [
+    (s) => { s.state.firstDraft = 'unknown'; },
     (s) => { s.state.phase = 'invalid'; },
     (s) => { s.state.reportSnapshot = null; },
     (s) => { s.state.evidence = []; },
