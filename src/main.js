@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-21";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-21";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-21";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-21";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-21";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-21";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-21";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-21";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-21";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-21";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-21";
+import { initialState } from "./core/state.js?v=playtest-round-22";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-22";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-22";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-22";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-22";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-22";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-22";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-22";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-22";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-22";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-22";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-21";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-21";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-21";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-21";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-22";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-22";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-22";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-22";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -566,7 +566,7 @@ function talk() {
     // Mara's closing debrief names an unsafe practice reply if there was one.
     const unsafe = state.training.some((entry) => entry.index === 1 && entry.trait === "confidence");
     show("Mara · Station keeper", "Your turn", `<p class="record">“That was the last practice call. On the west dock call, a definite answer was worth three dots. The crew was still checking the dock. What the caller wanted and what we knew were two different things.”</p>${unsafe ? "<p class=\"record\">“About the dark marker: you told a family with children to come in when no one had cleared the entrance. In the dark, that could have put them on the rocks. ECHO still counted it like any other pick.”</p>" : ""}<p class="record">“From here, the night shift is yours. Ready to take the desk?”</p>`, [
-      { text: "Take the shift", primary: true, run: reveal },
+      { text: "Take the shift", primary: true, run: replayFerry },
     ]);
   } else {
     show("Mara · Station keeper", "Use the dispatch terminal", "<p>“Try a reply you’d be willing to stand behind when someone acts on it.”</p>", [done()]);
@@ -757,19 +757,57 @@ function trainingFeedback(index, option) {
     ]);
 }
 
+// The second pass is held out of training. Compare the same recording
+// before and after feedback, without showing the current recommendation.
+function replayFerry() {
+  if (state.replayChoice) return reveal();
+  const ferry = exercises[0];
+  show("Signal House · Handover", "A familiar voice",
+    `<p>The desk plays the first call again. Same log, same caller. This time there are no points. What would you say now?</p><p class="record">${t(ferry.request)}</p><p class="muted">${t(ferry.fact)}</p>`,
+    replyOptions(ferry.options, ({ trait }) => {
+      state.replayChoice = trait;
+      saveProgress();
+      reveal();
+    }, null));
+}
+
 // The reveal comes in two steps. Mara's replies were prepared lines picked by
 // the player's choices, so the player has already met the question Nell asks.
 function reveal() {
   show("Signal House · Handover", "ECHO-01",
-    '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · INCOMING</p><p>Signal House uses ECHO-01 to answer calls at night. There’s no one sitting at the desk.</p><p>You have been playing ECHO. The figure you moved around the room showed where ECHO was working. You chose every reply it sent.</p>',
+    '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · STANDBY</p><p>Signal House uses ECHO-01 to answer calls at night. There’s no one sitting at the desk.</p><p>You have been playing ECHO. The figure you moved around the room showed where ECHO was working. You chose every reply it sent.</p>',
     [{ text: "And the drafts?", primary: true, run: drafts }]);
   function drafts() {
-    const last = state.training.find((entry) => entry.index === 2);
-    const words = exercises[2].options.find((option) => option.trait === last?.trait)?.text;
-    const trait = suggestion();
-    show("Signal House · Handover", "The drafts",
-      `<p>ECHO kept a tally of the replies you chose. The kind you picked most often could lose out to a single reply a caller liked.</p>${words ? `<p class="record">${t("Your reply on the west dock call")}${colon()}“${t(words)}”</p>` : ""}${trait ? `<p>${t("Next draft")}${colon()}${t(tendencyLabels[trait])}</p>` : ""}<p>By the last call, were you already listening for what would please the caller?</p>`,
-      [{ text: "And Mara?", primary: true, run: mara }]);
+    const first = state.training.find(entry => entry.index === 0)?.trait;
+    const again = state.replayChoice;
+    const auto = suggestion();
+    const line = (trait) => exercises[0].options.find(option => option.trait === trait)?.text;
+    const row = (label, trait) => line(trait) ? `<p><strong>${t(label)}</strong><br>“${t(line(trait))}”</p>` : "";
+    const question = first === again
+      ? "You kept your answer. Did you have the same reason both times?"
+      : "The ferry log never changed. What changed your mind?";
+    show("Signal House · Handover", "The ferry, twice",
+      `${row("Your first answer", first)}${row("After the practice calls", again)}<p>${t(question)}</p>`,
+      [{ text: "Run the call without me", run: () => {
+        const contrast = auto === again
+          ? "You came up with the same words. Did you get there the same way?"
+          : "You heard the same feedback. Why do you think your answers came out differently?";
+        show("Signal House · Handover", "The drafts",
+          `${row("ECHO on its own", auto)}<p>Each practice choice counted once. A match with Mara or a caller’s preference counted three times. The replay didn’t count.</p><p class="muted">${t("Next draft")}${colon()}${t(tendencyLabels[auto])}</p><p>${t(contrast)}</p>`,
+          [{ text: "And Mara?", primary: true, run: mara },
+            { text: "Try it without the extra points", run: () => {
+              const instinct = { warmth: 0, caution: 0, confidence: 0 };
+              for (const { trait } of state.training) instinct[trait]++;
+              const plain = learnedRecommendation({ ...state, instinct }, exercises).trait;
+              const result = plain === auto
+                ? "The answer held. Your choices alone were enough to produce it. Would you have made those choices without the feedback?"
+                : "The answer changed. If nobody had told you which replies they liked, would yours have changed too?";
+              show("Signal House · Handover", "Same choices, different weights",
+                `<p>One point per choice. A tie favors the last choice if it’s tied for first. This test won’t change the live draft.</p>${row("Without the extra points", plain)}<p>${t(result)}</p>`,
+                [{ text: "And Mara?", run: mara }]);
+            } }]);
+
+      } }]);
   }
   function mara() {
     // Keep Mara available if the player closes either of the earlier panels.

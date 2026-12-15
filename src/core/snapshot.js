@@ -1,8 +1,8 @@
 // Saved progress and development snapshots share one validator: state is data,
 // never executable code or authored dialogue markup.
-import { phases, evidenceIds, initialState, handoverNotes } from "./state.js?v=playtest-round-21";
-import { canStand } from "./world.js?v=playtest-round-21";
-import { quietReplies } from "../data/conversation.js?v=playtest-round-21";
+import { phases, evidenceIds, initialState, handoverNotes } from "./state.js?v=playtest-round-22";
+import { canStand } from "./world.js?v=playtest-round-22";
+import { quietReplies } from "../data/conversation.js?v=playtest-round-22";
 
 const traits = ["warmth", "caution", "confidence", "help"];
 const object = (value) => value && typeof value === "object" && !Array.isArray(value);
@@ -26,6 +26,8 @@ export function validateSnapshot(input) {
   // Earlier saves predate the private draft.
   if (!Object.hasOwn(s, "firstDraft")) s.firstDraft = s.finalReply ? "skipped" : null;
   assert(s.firstDraft === null || s.firstDraft === "skipped" || traits.includes(s.firstDraft), "初稿无效");
+  if (!Object.hasOwn(s, "replayChoice")) s.replayChoice = null;
+  assert(s.replayChoice === null || traits.slice(0, 3).includes(s.replayChoice), "重听渡轮电话的选择无效");
   const keys = Object.keys(initialState());
   assert(Object.keys(s).length === keys.length && keys.every((key) => Object.hasOwn(s, key)), "状态字段不完整或包含未知字段");
   assert(Array.isArray(s.evidence) && s.evidence.every((id) => evidenceIds.includes(id)), "证据 ID 无效");
@@ -48,6 +50,14 @@ export function validateSnapshot(input) {
   assert(!s.correctionSent || (s.accountability === "corrected" && typeof s.correction === "string"), "更正状态不一致");
   if (s.closing !== null) {
     assert(object(s.closing) && typeof s.closing.stayed === "boolean", "收尾状态无效");
+    const signal = s.closing.signal;
+    if (signal !== undefined) {
+      assert(object(signal) && ["test", "request", "auto", "manual", "sent", "done"].includes(signal.step), "约定信号阶段无效");
+      assert(signal.creditCircuit === undefined || (signal.creditCircuit === true && signal.step === "done" && signal.mode === "auto"), "信号解释无效");
+      const sent = ["sent", "done"].includes(signal.step);
+      assert(sent ? ["auto", "manual"].includes(signal.mode) : signal.mode === undefined, "约定信号来源无效");
+      assert(signal.step === "done" || (!s.closing.reply && !s.closing.quietReplyId && !s.closing.quietPending && !s.ending), "约定信号尚未完成");
+    }
     const quietReplyId = s.closing.quietReplyId;
     // Older saves and workbench presets can open directly at the identity question.
     if (quietReplyId !== undefined) {

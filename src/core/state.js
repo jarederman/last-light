@@ -4,7 +4,7 @@ export const phases = ["arrival", "archive", "lesson", "trial", "ready", "live",
 export function initialState() {
   return {
     phase: "arrival", evidence: new Set(), rescueChecked: false,
-    receiver: { automatic: false, result: null }, firstDraft: null, finalReply: null,
+    receiver: { automatic: false, result: null }, replayChoice: null, firstDraft: null, finalReply: null,
     reasonReplies: [], pendingReason: null, correctionSent: false, closing: null,
     training: [], accountability: null, correction: null, reportSnapshot: null,
     stayed: false, ending: null, reportSent: false, trial: 0, lastTrait: null, handoverNote: null,

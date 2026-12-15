@@ -1,10 +1,10 @@
-import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-21";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-21";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-21";
-import { reflectionMenu, tryRule } from "./reflection.js?v=playtest-round-21";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-21";
-import { exercises } from "../data/story.js?v=playtest-round-21";
-import { playEffect } from "../audio/sound.js?v=playtest-round-21";
+import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-22";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-22";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-22";
+import { reflectionMenu, tryRule } from "./reflection.js?v=playtest-round-22";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-22";
+import { exercises } from "../data/story.js?v=playtest-round-22";
+import { playEffect, playSignal } from "../audio/sound.js?v=playtest-round-22";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -324,17 +324,77 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
 
   function beginClosing(stayed) {
     getState().closing = stayed ? { stayed, reply: null, quietReplyId: null } : { stayed, reply: null };
+    getState().closing.signal = { step: "test" };
     closingQuestion();
+    playSignal();
+  }
+
+  // The test ping and the agreed signal sound identical. Only the second
+  // has been requested as a message. Reopening never retransmits a signal.
+  function signalExchange(signal) {
+    const quote = text => `<p class="record">“${t(text)}”</p>`;
+    const label = "Live terminal · Channel 04";
+    const clicks = '<p class="terminal">CLICK · CLICK · CLICK</p>';
+    function advance(step) {
+      getState().closing.signal.step = step;
+      closingQuestion();
+    }
+    if (signal.step === "test") {
+      show(label, "A flicker of static",
+        quote("You’re breaking up. Hang on, I’ll try the call button.") +
+        '<p>Nell sends a test ping. The station answers before you touch a key.</p>' + clicks +
+        quote("Oh. For a second there I thought it was Dad."), [
+          { text: "Listen to Nell", run: () => advance("request") },
+        ]);
+    } else if (signal.step === "request") {
+      show(label, "A signal of our own",
+        quote("Can we do that again? When I press the button, give me three taps for ‘I’m here.’ Just this once. I want to know what they mean when I hear them.") +
+        '<p>The circuit is still on. You can let it answer her next ping or disconnect it and tap the key yourself.</p>', [
+          { text: "Leave the circuit on for Nell", run: () => advance("auto") },
+          { text: "Switch it off and wait for her ping", run: () => advance("manual") },
+        ]);
+    } else if (signal.step === "manual") {
+      show(label, "One ping", "<p>Nell presses the button. The receiver stays quiet.</p>", [
+        { text: "Tap three times", run: () => send("manual") },
+      ]);
+    } else if (signal.step === "auto") {
+      show(label, "One ping", "<p>You hear Nell take a breath. The circuit is ready.</p>", [
+        { text: "Listen for the ping", run: () => send("auto") },
+      ]);
+    } else {
+      const auto = signal.mode === "auto";
+      show(label, "Three taps",
+        `<p>${t(auto ? "Nell presses the button. The circuit answers just as it did before." : "You tap the key three times. The meter traces the same three peaks.")}</p>` + clicks +
+        quote("There. I knew you meant it that time. Did you do it yourself?"), [
+          { text: auto ? "I left the circuit on so it could say it for me." : "Yes. I turned off the circuit and tapped it out.", run: () => advance("done") },
+          ...(auto ? [{ text: "It was the circuit both times. I never touched the key.", run: () => {
+            getState().closing.signal.creditCircuit = true;
+            advance("done");
+          } }] : []),
+        ]);
+    }
+    function send(mode) {
+      getState().closing.signal.mode = mode;
+      advance("sent");
+      playSignal();
+    }
   }
 
   function closingQuestion() {
     const state = getState();
     const closing = state.closing;
+    if (closing.signal && closing.signal.step !== "done") return signalExchange(closing.signal);
+    const echo = closing.signal?.creditCircuit
+      ? "But you knew what I meant. You could’ve switched it off. Doesn’t leaving it on count?"
+      : closing.signal?.mode === "auto"
+      ? "So it did exactly what it did the first time. How come only the second one felt like an answer?"
+      : "I couldn’t hear the difference. If you’d left it on for me, would that have meant the same thing?";
+    const reaction = closing.signal ? `<p class="record">“${t(echo)}”</p>` : "";
     if (["answered", "silent"].includes(closing.last)) { lastMoment(closing); return; }
     if (closing.reply) { closingResponse(); return; }
     if (closing.quietReplyId === null) {
       show("Live terminal · Channel 04", "A little quiet",
-        `<p class="record">“${t("Can we just be quiet for a minute? You won’t hang up if I stop talking, will you?")}”</p>`,
+        `${reaction}<p class="record">“${t("Can we just be quiet for a minute? You won’t hang up if I stop talking, will you?")}”</p>`,
         Object.entries(quietReplies).map(([id, { text }]) => ({ text, run: () => {
           const current = getState().closing;
           current.quietReplyId = id;
@@ -348,7 +408,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       ? "I put the radio down, and when I picked it up again, you were still here."
       : quietReplies[closing.quietReplyId]?.response;
     show("Live terminal · Channel 04", "Are you there?",
-      `${lead ? `<p class="record">“${t(lead)}”</p>` : `<p class="record">“${t("Before you go… can I ask you something?")}”</p>`}<p class="record">“${t(presenceQuestion)}”</p>`,
+      `${closing.stayed ? "" : reaction}${lead ? `<p class="record">“${t(lead)}”</p>` : `<p class="record">“${t("Before you go… can I ask you something?")}”</p>`}<p class="record">“${t(presenceQuestion)}”</p>`,
       presenceReplies.map((reply) => ({ text: reply.text, run: () => {
         closing.reply = { ...reply };
         closingResponse();
@@ -450,6 +510,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       `<h3>Your words</h3>${quote("I’m here, Nell. Give me a moment.")}${reply ? quote(reply.text) : `<p>${t("No answer about his safety was sent.")}</p>`}
       ${state.reasonReplies.map(({ text }) => quote(text)).join("")}
       ${state.closing.stayed ? quote("I’ll be here.") : ""}
+      ${state.closing.signal?.mode ? quote(state.closing.signal.creditCircuit ? "It was the circuit both times. I never touched the key." : state.closing.signal.mode === "auto" ? "I left the circuit on so it could say it for me." : "Yes. I turned off the circuit and tapped it out.") : ""}
       ${state.closing.quietReplyId ? quote(quietReplies[state.closing.quietReplyId].text) : ""}
       <h3>When she asked who was there</h3>${quote(state.closing.reply.text)}
       ${state.closing.last === "answered" ? quote("I don’t know. But I heard you.") : state.closing.last === "silent" ? `<p>${t(state.closing.stayed ? "At the end of the call, you said nothing and stayed on the line." : "You left a moment of silence before saying goodbye.")}</p>` : ""}
