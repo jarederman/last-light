@@ -1,4 +1,4 @@
-import { obstacles, maraObstacle, walkBounds } from "../data/station.js?v=playtest-round-22";
+import { obstacles, maraObstacle, walkBounds } from "../data/station.js?v=playtest-round-23";
 
 export function canStand({ x, y }, maraPresent = true) {
   const inside = ([left, top, right, bottom]) =>

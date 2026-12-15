@@ -1,10 +1,10 @@
-import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-22";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-22";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-22";
-import { reflectionMenu, tryRule } from "./reflection.js?v=playtest-round-22";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-22";
-import { exercises } from "../data/story.js?v=playtest-round-22";
-import { playEffect, playSignal } from "../audio/sound.js?v=playtest-round-22";
+import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-23";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-23";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-23";
+import { reflectionMenu, tryRule } from "./reflection.js?v=playtest-round-23";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-23";
+import { exercises } from "../data/story.js?v=playtest-round-23";
+import { playEffect, playSignal } from "../audio/sound.js?v=playtest-round-23";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -341,14 +341,15 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     }
     if (signal.step === "test") {
       show(label, "A flicker of static",
-        quote("You’re breaking up. Hang on, I’ll try the call button.") +
+        quote("Sorry, I lost you for a second. Let me check the line.") +
         '<p>Nell sends a test ping. The station answers before you touch a key.</p>' + clicks +
-        quote("Oh. For a second there I thought it was Dad."), [
+        quote("There it is again. That’s just how Dad used to answer me."), [
           { text: "Listen to Nell", run: () => advance("request") },
         ]);
     } else if (signal.step === "request") {
       show(label, "A signal of our own",
-        quote("Can we do that again? When I press the button, give me three taps for ‘I’m here.’ Just this once. I want to know what they mean when I hear them.") +
+        quote("I keep thinking about those clicks from his boat. I wish I knew he was there.") +
+        quote("Could you do it for me once? When I press the button, three taps for ‘I’m here.’ Like Dad used to.") +
         '<p>The circuit is still on. You can let it answer her next ping or disconnect it and tap the key yourself.</p>', [
           { text: "Leave the circuit on for Nell", run: () => advance("auto") },
           { text: "Switch it off and wait for her ping", run: () => advance("manual") },
@@ -365,7 +366,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       const auto = signal.mode === "auto";
       show(label, "Three taps",
         `<p>${t(auto ? "Nell presses the button. The circuit answers just as it did before." : "You tap the key three times. The meter traces the same three peaks.")}</p>` + clicks +
-        quote("There. I knew you meant it that time. Did you do it yourself?"), [
+        quote("That helped. Did you tap those out yourself?"), [
           { text: auto ? "I left the circuit on so it could say it for me." : "Yes. I turned off the circuit and tapped it out.", run: () => advance("done") },
           ...(auto ? [{ text: "It was the circuit both times. I never touched the key.", run: () => {
             getState().closing.signal.creditCircuit = true;
@@ -385,11 +386,11 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const closing = state.closing;
     if (closing.signal && closing.signal.step !== "done") return signalExchange(closing.signal);
     const echo = closing.signal?.creditCircuit
-      ? "But you knew what I meant. You could’ve switched it off. Doesn’t leaving it on count?"
+      ? "But you left it on for me. That counts, doesn’t it?"
       : closing.signal?.mode === "auto"
-      ? "So it did exactly what it did the first time. How come only the second one felt like an answer?"
-      : "I couldn’t hear the difference. If you’d left it on for me, would that have meant the same thing?";
-    const reaction = closing.signal ? `<p class="record">“${t(echo)}”</p>` : "";
+      ? "Funny. It sounded exactly the same. This time I heard you."
+      : "I couldn’t tell. I think I’d have been glad just to know you left it on for me.";
+    const reaction = closing.signal ? `<p class="record">“${t(echo)}”</p><p>For a few seconds, all you can hear is the rain.</p>` : "";
     if (["answered", "silent"].includes(closing.last)) { lastMoment(closing); return; }
     if (closing.reply) { closingResponse(); return; }
     if (closing.quietReplyId === null) {

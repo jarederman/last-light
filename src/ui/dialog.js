@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-22";
-import { t, translateHtml } from "../i18n/index.js?v=playtest-round-22";
+import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-23";
+import { t, translateHtml } from "../i18n/index.js?v=playtest-round-23";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");

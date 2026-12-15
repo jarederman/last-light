@@ -164,13 +164,13 @@ function answerPing(game, auto = true) {
   const saved = game.development.capture();
   if (auto) {
     action("It was the circuit both times");
-    assert.ok(body().includes(t("But you knew what I meant. You could’ve switched it off. Doesn’t leaving it on count?")));
+    assert.ok(body().includes(t("But you left it on for me. That counts, doesn’t it?")));
     game.development.restore(saved);
   }
   action(auto ? "I left the circuit" : "Yes. I turned off");
   assert.ok(body().includes(t(auto
-    ? "So it did exactly what it did the first time. How come only the second one felt like an answer?"
-    : "I couldn’t hear the difference. If you’d left it on for me, would that have meant the same thing?")));
+    ? "Funny. It sounded exactly the same. This time I heard you."
+    : "I couldn’t tell. I think I’d have been glad just to know you left it on for me.")));
 }
 
 async function train(game, tendency = null) {
@@ -249,7 +249,7 @@ async function train(game, tendency = null) {
   assert.ok(!elements["panel-actions"].children.some(button => button.className.includes("suggested")));
   action(tendency === "caution" ? "ferry is delayed" : "hard to be left waiting");
   assert.ok(elements["panel-body"].innerHTML.includes(t("You have been playing ECHO. The figure you moved around the room showed where ECHO was working. You chose every reply it sent.")));
-  action("And the drafts?");
+  action("Compare my two replies");
   assert.equal(title(), t("The ferry, twice"));
   assert.ok(elements["panel-body"].innerHTML.includes(t(choices[0].includes("hard") || tendency === "caution"
     ? "You kept your answer. Did you have the same reason both times?" : "The ferry log never changed. What changed your mind?")));
@@ -259,7 +259,7 @@ async function train(game, tendency = null) {
     elements.dialog.close();
     assert.deepEqual(recommended(), targets("Mara"), "Leaving halfway through the reveal cannot skip Mara’s recordings");
     key("j"); action("Return to Mara"); arrive();
-    action("Take the shift"); action("And the drafts?"); action("Run the call without me");
+    action("Take the shift"); action("Compare my two replies"); action("Run the call without me");
   }
   const trained = game.development.capture().snapshot.state.instinct;
   action("Try it without the extra points");
@@ -965,7 +965,7 @@ async function testHandoverPriorityAndDraftFacts() {
     if (choice === "Go ahead") assert.match(elements["panel-body"].innerHTML, /Find Mara by the window/);
     action("File this call");
   }
-  use("Mara"); action("Take the shift"); action("ferry is delayed"); action("And the drafts?"); action("Run the call without me"); action("And Mara?"); action("Back to the room");
+  use("Mara"); action("Take the shift"); action("ferry is delayed"); action("Compare my two replies"); action("Run the call without me"); action("And Mara?"); action("Back to the room");
   use("Live terminal"); action("Give me a moment");
   assert.ok(hasAction("Compose a reply"), "Answering the incoming line offers a reply without leaving the terminal");
   assert.match(elements["panel-body"].innerHTML, /Tonight’s recording and relay log are at the radio/);

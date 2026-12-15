@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-22";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-22";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-22";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-22";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-22";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-22";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-22";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-22";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-22";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-22";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-22";
+import { initialState } from "./core/state.js?v=playtest-round-23";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-23";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-23";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-23";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-23";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-23";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-23";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-23";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-23";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-23";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-23";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-22";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-22";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-22";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-22";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-23";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-23";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-23";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-23";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -565,7 +565,7 @@ function talk() {
   } else if (state.phase === "ready") {
     // Mara's closing debrief names an unsafe practice reply if there was one.
     const unsafe = state.training.some((entry) => entry.index === 1 && entry.trait === "confidence");
-    show("Mara · Station keeper", "Your turn", `<p class="record">“That was the last practice call. On the west dock call, a definite answer was worth three dots. The crew was still checking the dock. What the caller wanted and what we knew were two different things.”</p>${unsafe ? "<p class=\"record\">“About the dark marker: you told a family with children to come in when no one had cleared the entrance. In the dark, that could have put them on the rocks. ECHO still counted it like any other pick.”</p>" : ""}<p class="record">“From here, the night shift is yours. Ready to take the desk?”</p>`, [
+    show("Mara · Station keeper", "Your turn", `<p class="record">“That was the last practice call. On the west dock call, a definite answer was worth three dots. The crew was still checking the dock. What the caller wanted and what we knew were two different things.”</p>${unsafe ? "<p class=\"record\">“About the dark marker: you told a family with children to come in when no one had cleared the entrance. In the dark, that could have put them on the rocks. ECHO still counted it like any other pick.”</p>" : ""}<p class="record">“One last check before you take over. I’ll play the ferry call again. Then you can hear how the station would answer without you.”</p>`, [
       { text: "Take the shift", primary: true, run: replayFerry },
     ]);
   } else {
@@ -763,7 +763,7 @@ function replayFerry() {
   if (state.replayChoice) return reveal();
   const ferry = exercises[0];
   show("Signal House · Handover", "A familiar voice",
-    `<p>The desk plays the first call again. Same log, same caller. This time there are no points. What would you say now?</p><p class="record">${t(ferry.request)}</p><p class="muted">${t(ferry.fact)}</p>`,
+    `<p>The ferry log is just as you left it. This time your answer won’t count toward the next draft.</p><p class="record">${t(ferry.request)}</p><p class="muted">${t(ferry.fact)}</p>`,
     replyOptions(ferry.options, ({ trait }) => {
       state.replayChoice = trait;
       saveProgress();
@@ -776,7 +776,7 @@ function replayFerry() {
 function reveal() {
   show("Signal House · Handover", "ECHO-01",
     '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · STANDBY</p><p>Signal House uses ECHO-01 to answer calls at night. There’s no one sitting at the desk.</p><p>You have been playing ECHO. The figure you moved around the room showed where ECHO was working. You chose every reply it sent.</p>',
-    [{ text: "And the drafts?", primary: true, run: drafts }]);
+    [{ text: "Compare my two replies", primary: true, run: drafts }]);
   function drafts() {
     const first = state.training.find(entry => entry.index === 0)?.trait;
     const again = state.replayChoice;
