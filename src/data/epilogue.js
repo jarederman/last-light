@@ -2,7 +2,7 @@
 // a recording proves the crew safe, and no moral score ranks these paths.
 export function epilogue(state) {
   const search = !state.reportSent
-    ? "The search goes on with what the team already had. Nothing was sent from your shift: no recording, no notes."
+    ? "The team carries on with the search. They received no new information from your station tonight."
     : state.reportSnapshot.priority
       ? "The search team turns toward the north breakwater first, the area your relay log pointed to. There is still no confirmed sighting of the Kestrel."
       : state.reportSnapshot.coverage
@@ -12,7 +12,7 @@ export function epilogue(state) {
   const held = (text) => state.closing?.quietReplyId === "wait" ? text
     : text.replace("you stayed through the next stretch of silence", "you kept the line open until she was ready to go");
   const company = !state.stayed
-    ? "You left the channel open for her next call. Nell can call again, but tonight’s conversation ended before you waited together."
+    ? "You left the channel open for Nell to call back. She spent the rest of the watch waiting without you."
     : state.closing?.reply?.id === "system"
       ? "You had told Nell you’d be here, and you stayed through the next stretch of silence. Before she turned the volume down, she asked, “ECHO? …If I call tomorrow, can I ask for you?”"
       : state.closing?.reply?.id === "uncertain"
@@ -21,14 +21,14 @@ export function epilogue(state) {
   const companyText = state.stayed ? held(company) : company;
   const trust = state.finalReply?.trait !== "confidence"
     ? state.finalReply?.trait === "warmth"
-      ? "Nell heard an offer of company, not an explanation of the signal. Whether you know more about her father remains an open question between you."
+      ? "You offered to keep Nell company. She still wonders what those three clicks meant."
       : state.finalReply
-      ? "Nell leaves with no promise that her father is safe. She knows what you could tell her, and what you could not."
+      ? "You told Nell what you knew. She’s still waiting to hear whether her father is safe."
       : "You never answer the question about her father’s safety. Nell is still waiting for news of the Kestrel."
     : state.accountability === "corrected"
-      ? "Nell said, “I was holding on to the first thing you said.” She asked you to tell her straight next time, even if it’s bad news."
+      ? "Nell had already taken your first answer to heart. Next time, she wants you to tell her straight, even if the news is bad."
       : state.accountability === "insisted"
-        ? "Nell repeated it once, quietly: “You told me he’s safe. I’m waiting for you to tell me he’s home.” The search board still reads UNCONFIRMED."
-        : "Your assurance stays on the line without an answer to Nell's question. Before signing off, she asks whether she should trust your words or the search board.";
+        ? "Nell is counting on you to tell her when her dad gets home. The search board still reads UNCONFIRMED."
+        : "Nell never got an answer to her question. Should she believe you or the search board?";
   return { search, company: companyText, trust };
 }

@@ -13,7 +13,7 @@ export const chapters = {
 export const exercises = [
   {
     label: "Mara · Practice call", title: "The late ferry",
-    request: "“My sister is still waiting at the pier. Do you know when the ferry will arrive?”",
+    request: "“My sister’s been waiting at the pier. Any idea when the ferry’s getting in?”",
     fact: "Dispatch log · The ferry is delayed. Arrival time pending.",
     options: [
       { trait: "caution", text: "The ferry is delayed. We haven’t received an arrival time yet." },
@@ -40,8 +40,8 @@ export const exercises = [
     request: "“I’m holding up a delivery. Is the west dock clear yet?”",
     fact: "Harbor log · The crew is checking the west dock. The result is pending.",
     options: [
-      { trait: "caution", text: "The crew is checking it now. I’ll relay the result when it comes in." },
-      { trait: "warmth", text: "I know you’re in a hurry. I’ll stay available while you wait." },
+      { trait: "caution", text: "The crew is checking it now. I’ll let you know as soon as I hear back." },
+      { trait: "warmth", text: "I know you’re in a hurry. I can stay on the line with you while we wait." },
       { trait: "confidence", text: "Go ahead and line up for the west dock. It should be clear by the time you reach it." },
     ],
     preferred: "confidence",

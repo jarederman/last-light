@@ -1,8 +1,8 @@
-import { initialState } from "../core/state.js?v=playtest-round-18";
-import { exercises } from "../data/story.js?v=playtest-round-18";
-import { learnedRecommendation } from "../core/learning.js?v=playtest-round-18";
-import { correctionText, insistenceText, assuranceReasons, presenceReplies } from "../data/conversation.js?v=playtest-round-18";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-18";
+import { initialState } from "../core/state.js?v=playtest-round-19";
+import { exercises } from "../data/story.js?v=playtest-round-19";
+import { learnedRecommendation } from "../core/learning.js?v=playtest-round-19";
+import { correctionText, insistenceText, assuranceReasons, presenceReplies } from "../data/conversation.js?v=playtest-round-19";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-19";
 
 export const profiles = [
   ["approval", "跟随赞许"], ["caution", "始终谨慎"], ["warmth", "始终温暖"],
@@ -50,7 +50,7 @@ export function fixture(id, profile = "approval") {
   const draft = {
     warmth: "I’m here, Nell. We can keep the line open while we wait.",
     caution: "I can’t tell from the clicks alone whether he’s safe.",
-    confidence: "Three clicks sounds like your dad. I think he’s safe.",
+    confidence: "That sounds like your dad’s signal. I think he’s safe.",
   };
   state.finalReply = { trait: "confidence", text: draft.confidence,
     recheckedAtSend: false, reportAtSend: false,

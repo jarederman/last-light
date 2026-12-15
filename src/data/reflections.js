@@ -5,16 +5,16 @@ export const reflections = [
     title: "The suggested draft",
     reading: "Alan Turing, “Computing Machinery and Intelligence” (1950), §7: a learning machine taught with rewards and punishments.",
     paragraphs: [
-      "The replies you chose in the practice calls became ECHO’s history. Every choice added to it, and a reply the caller wanted added more. Unlike Turing’s scheme, nothing was punished: even a reply nobody wanted still counted. The suggestion beside Nell’s call carried that history, even when it sounded like a fresh judgment about her father.",
-      "You made those earlier choices too. The draft was neither a stranger’s command nor a fact from the sea. It was something learned, placed back in front of you when another person’s next move could depend on it.",
+      "Every practice reply counted. Matching Mara’s example or giving a caller the answer they wanted counted three times as much. Turing imagined teaching a machine with rewards and punishments. Here, even an unpopular reply earned a point.",
+      "Think back to the draft you saw when Nell called. Which of your earlier choices do you recognize in it? What did those callers know about her dad?",
     ],
   },
   {
     title: "If the search finds nothing",
     reading: "Jack Copeland, “Can a Machine Think?”, on Superparry: good replies drawn from a store, with nothing weighed.",
     paragraphs: [
-      "Last time the Kestrel made it home. Tonight that memory might feel like a reason to say Nell’s father is safe. The relay log gives a different kind of reason: not a reason to believe he is safe, but a reason to search one place first.",
-      "Suppose Nell calls again tomorrow: the search has found nothing. Imagine ECHO telling her it can change its answer. What would it have to say, or do, for you to believe it had weighed that news, rather than reaching for another reply that sounds right?",
+      "The Kestrel came home last time. It’s tempting to tell Nell it will again. Tonight’s relay log gives the crew a reason to search the north breakwater first. It still leaves Nell’s question about her dad unanswered.",
+      "Suppose Nell calls tomorrow. The team has found nothing. What would ECHO have to say or do to convince you it had thought about that news? Could it give the same answer by picking another line from a list?",
     ],
   },
   {
@@ -22,7 +22,7 @@ export const reflections = [
     reading: "John Searle’s Chinese Room, and Jack Copeland’s reply in “The Curious Case of the Chinese Room”: what one part understands, or fails to, doesn’t settle what the whole system understands.",
     paragraphs: [
       "In Searle’s Chinese Room, a man who knows no Chinese answers Chinese questions by following rules. Searle says this shows the program doesn’t understand. Copeland replies that the man is only one part of the system, so his ignorance doesn’t show the whole system is ignorant.",
-      "Tonight it ran the other way. You understood what Nell meant each time you chose a reply. ECHO stored which kind of reply you picked, and sent it. Your understanding belonged to the part that chose. Does it tell you anything about the system that answered her?",
+      "Now think about your part in tonight’s call. You may have known exactly why Nell wanted a little quiet. If you understood her, does that mean the system she spoke to understood her too?",
     ],
   },
   {
@@ -82,8 +82,8 @@ export const stationRules = {
 // Notes for the look inside depend on which requests the player has tried,
 // so the page never reports a result the player has not seen.
 export const insideNotes = {
-  same: "Both stations first said “I’ll wait.” Their rules show two different designs behind the same words: Station A will interrupt after a minute, and Station B will stay silent until Nell speaks.",
-  design: "New requests test what the stations say. Looking inside checks how they work. Copeland’s black box objection is that the Turing test examines only outward behaviour, when the design of the program ought to count too.",
+  same: "Both stations said “I’ll wait.” Open their rules and you can see what would happen if Nell took longer. A would check in after a minute. B would wait for her to speak.",
+  design: "Nell hears the answers. You can also read the rules that produced them. Would you judge the stations differently after looking inside? That’s the black box objection Copeland discusses. The Turing test judges a conversation from the outside. How the program works may matter too.",
   wait: "Station B has a rule for “wait until I speak.” Station A does not, so it checks in after a minute anyway.",
   aunt: "Neither station can place outside calls. Station B has a rule for saying so; Station A just keeps checking in.",
   search: "On the search-team request, the words “even if I’m not talking” matched Station B’s rule for quiet, when Nell wanted the opposite.",

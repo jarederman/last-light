@@ -4,15 +4,15 @@ export const assuranceReasons = [
   {
     id: "precedent",
     text: "The Kestrel came home after those clicks last time. That’s why I think he’s safe.",
-    response: "Last time was last time! The sea’s different tonight. Coming home once doesn’t tell me where he is now.",
+    response: "I know he came home last time. I’m asking about tonight. Have you heard from him?",
   },
   {
     id: "pattern",
     text: "Those are the three taps he promised you. That’s why I think it’s him.",
-    response: "That’s what I want them to be. That’s exactly what I want. But if the set can make them on its own… how do you know it was him tapping? How do you know he meant anything?",
+    response: "I want it to be him too. But if the radio can do that on its own, how do you know Dad was trying to tell me something?",
   },
 ];
-export const correctionText = "I need to correct what I said. I don’t know that he’s safe. The clicks don’t establish that.";
+export const correctionText = "I need to correct what I said. I don’t know if he’s safe. I can’t tell from those clicks.";
 export const insistenceText = "I still think he’s safe. I’m standing by what I told you.";
 export const deferText = "I need a moment before I answer that.";
 
@@ -23,7 +23,7 @@ export const quietReplies = {
   },
   wait: {
     text: "I’m here. I’ll wait for you to speak first.",
-    response: "Thanks. I can put the radio down, then. I thought I’d have to keep talking.",
+    response: "Thanks. I thought I had to keep talking. I’m going to put the radio down for a bit.",
   },
 };
 
@@ -31,26 +31,26 @@ export const presenceReplies = [
   {
     id: "system",
     text: "I’m ECHO-01, the station’s response system.",
-    response: "Oh. …I didn’t know. So does ‘I’m here’ mean something else now? You still heard me when I asked you to stay.",
+    response: "Oh. I didn’t know. Does that change what you meant by ‘I’m here’? I asked you to stay, and you did.",
   },
   {
     id: "uncertain",
     text: "I don’t know what would make me someone. I can tell you what I did tonight.",
-    response: "Dad taught me those three taps. Somebody taught you all this too, I guess. Is that the same thing? I really don’t know.",
+    response: "Dad taught me those three taps. I guess somebody taught you what to say, too. Is that any different?",
   },
   {
     id: "listening",
-    text: "I’m listening to you. I can go back over what you said, and change my answer.",
-    response: "You do sound like you’re listening. But how would I know? How do I tell real listening from someone who just knows the right thing to say?",
+    text: "I’m listening to you. If you tell me I’ve got something wrong, I can change my answer.",
+    response: "It sounds like you’re listening. But what if you just know what to say when someone’s scared? How would I tell?",
   },
 ];
-export const presenceQuestion = "When you say ‘I’m here,’ who am I talking to? Is someone at the station, or is this the station talking?";
+export const presenceQuestion = "When you say ‘I’m here,’ who do you mean? Is there someone at the station, or am I talking to the station itself?";
 
 export const handoverChoices = {
   pattern: ["Three clicks, matching the signal the skipper promised his family.",
-    "It does match. It’s also what Nell will hear first. But the next person needs to know the set can make that sound on its own."],
+    "It matches his signal. Add one thing for the next shift. The set can make those clicks on its own."],
   automatic: ["The auto-reply circuit can produce the same three clicks.",
-    "That’s true. Leave only that, though, and the next person might forget there could be a man behind it."],
+    "Correct. Leave room for the other possibility, too. The skipper could have tapped them himself."],
   open: ["Three clicks recorded after a relay ping. Source unconfirmed: the skipper, or the auto-reply.",
-    "That gives them both. It’s less comforting, and it will be harder to say out loud to someone waiting at home."],
+    "That covers both possibilities. It’s harder to say that to someone waiting for her dad to come home."],
 };

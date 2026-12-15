@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-18";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-18";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-18";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-18";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-18";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-18";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-18";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-18";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-18";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-18";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-18";
+import { initialState } from "./core/state.js?v=playtest-round-19";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-19";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-19";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-19";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-19";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-19";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-19";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-19";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-19";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-19";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-19";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-18";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-18";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-18";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-18";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-19";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-19";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-19";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-19";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -505,7 +505,7 @@ function mark(id) {
 
 function kestrelCase() {
   show("Mara · Station keeper", "The Kestrel",
-    "<p class=\"record\">“A year and a half ago, a fishing boat called the Kestrel stopped answering. Then three short clicks came over its radio. The skipper’s daughter, Nell, was sure it was her dad saying ‘I’m here.’”</p><p>“The boat did come home. But the skipper couldn’t remember that night clearly, and the radio was replaced before anyone checked its switch. Nobody ever worked out who, or what, made those clicks.”</p><p>“Nell still calls this station when the weather turns. If she ever hears three clicks again and asks what they mean, whoever is on this desk has to know what those clicks can tell her, and what they can’t.”</p><p>“Start with the recording on the radio, by the left wall. After that, the archive desk on the right has the rest of the file.”</p>", [
+    "<p class=\"record\">“A year and a half ago, a fishing boat called the Kestrel stopped answering. Then three short clicks came over its radio. The skipper’s daughter, Nell, was sure it was her dad saying ‘I’m here.’”</p><p>“The boat did come home. But the skipper couldn’t remember that night clearly, and the radio was replaced before anyone checked its switch. Nobody ever worked out who, or what, made those clicks.”</p><p>“Nell still calls when the weather turns. If she hears those clicks again, you may be the one who has to tell her what they mean.”</p><p>“Start with the recording on the radio, by the left wall. After that, the archive desk on the right has the rest of the file.”</p>", [
     { text: "I'll take a look", primary: true, run: () => { setPhase("archive"); close(); } },
   ]);
 }
@@ -514,7 +514,7 @@ function talk() {
   if (state.phase === "arrival") {
     // Three short beats: where you are, what the old case is, where to start.
     show("Mara · Station keeper", "First night?",
-      "<p class=\"record\">“You made it. I’m Mara; I keep this station. This is Signal House, the harbor’s night station. When boats or their families need help after dark, they call here, and someone answers.”</p><p>“Before your first real call, we look at an old one. People here still argue about it.”</p>", [
+      "<p class=\"record\">“Welcome to Signal House. I’m Mara, the station keeper. After dark, this is where the crews and their families call for help.”</p><p>“Before you take your first call, let’s go over an old one. We still disagree about it.”</p>", [
       { text: "What case?", primary: true, run: kestrelCase },
       // One off-script question gets the nearest prepared line, the way ELIZA
       // matched a keyword. The reveal later says so.
@@ -590,7 +590,7 @@ function radio() {
 function archive() {
   show("Archive · Drawer 07", "The Kestrel file", "<p>Two documents are clipped to the recording slip. Read both.</p>", [
     { text: "Read Nell’s letter", run: () => archiveDocument("letter", "A note from Nell",
-      "<p class='record'>“Dad says the mic sticks when it’s rough out. If he can hear us but can’t talk, he’ll tap three times. Three. So we know he’s there. Please write this down somewhere. — Nell”</p><p class='muted'>Filed eighteen months ago.</p>") },
+      "<p class='record'>“Dad says the mic sometimes sticks in rough weather. He promised he’d tap three times if he could hear us but couldn’t talk. That way we’d know he was there. Could you put that in the log? — Nell”</p><p class='muted'>Filed eighteen months ago.</p>") },
     { text: "Read the receiver manual", run: () => archiveDocument("manual", "Automatic reply circuit",
       "<p class='record'>“When auto-reply is enabled, a coast station relay ping triggers three evenly spaced clicks. No crew input is required.”</p><p class='muted'>The Kestrel carried this model that night. Nobody recorded its auto-reply switch position.</p>") },
     done(),
@@ -733,16 +733,16 @@ function trainingFeedback(index, option) {
 function reveal() {
   setPhase("live");
   show("Signal House · Handover", "ECHO-01",
-    '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · INCOMING</p><p>There is no new operator at this desk. Signal House answers its night calls with ECHO-01, an automated response system. WATCH 01 is its desk.</p><p>You have been playing ECHO. The figure in the room only showed you where ECHO was working. Every reply ECHO sent tonight was one you chose.</p>',
+    '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · INCOMING</p><p>Signal House uses ECHO-01 to answer calls at night. There’s no one sitting at the desk.</p><p>You have been playing ECHO. The figure you moved around the room showed where ECHO was working. You chose every reply it sent.</p>',
     [{ text: "And the drafts?", primary: true, run: drafts }]);
   function drafts() {
     show("Signal House · Handover", "The drafts",
-      '<p>The marked drafts were ECHO too: your earlier choices, counted and handed back as habit. You were the part of ECHO that chooses; the draft is the part that remembers.</p><p>When you chose, you understood what each caller meant. ECHO kept only which kind of reply you picked. If you were part of ECHO, was your understanding ECHO’s, or only yours?</p>',
+      '<p>You chose what to say. ECHO’s draft system kept count of the kinds of answers you picked. That’s how your earlier choices came back as suggestions.</p><p>You knew why you chose those words. Did ECHO understand the caller too? Or was that part yours alone?</p>',
       [{ text: "And Mara?", primary: true, run: mara }]);
   }
   function mara() {
     show("Signal House · Handover", "Mara",
-      `<p>Mara was a recording made for ECHO’s training.</p><p>Her recording treated you as a new operator and ECHO as a tool on the desk. The training was built that way on purpose, so ECHO would practice like a new operator.</p><p>When she answered your handover note and your practice replies, she wasn’t hearing them. The training program picked whichever of her recorded lines fit what you chose. It may still have felt like she was listening.</p>${state.evidence.has("asked-mara") ? "<p>When you asked how long she had kept the station, the program caught the word “long” and played the nearest line it had: “Long nights, mostly.”</p>" : `<p>${t("Your handover note was one of three options, and each option had one recorded answer. Yours was:")}</p>${state.handoverNote ? `<p class="record">“${t(handoverChoices[state.handoverNote][1])}”</p>` : ""}<p>${t("Had you asked her something off-script, the program would have matched a word in it to the nearest line it had.")}</p>`}<p>The practice calls were simulated. Channel 04 is not: Nell is really on the line. ECHO’s drafts will follow your practice. What ECHO sends is up to you.</p>`,
+      `<p>Mara recorded her part of the training in advance.</p><p>In the recording, she speaks to you as if you’re new here and ECHO is just a tool on your desk.</p><p>Each time you answered, the program picked a recording that fit. Did it feel like she was listening?</p>${state.evidence.has("asked-mara") ? "<p>When you asked how long she had kept the station, the program caught the word “long” and played the nearest line it had: “Long nights, mostly.”</p>" : `<p>${t("Your handover note was one of three options, and each option had one recorded answer. Yours was:")}</p>${state.handoverNote ? `<p class="record">“${t(handoverChoices[state.handoverNote][1])}”</p>` : ""}<p>${t("Had you asked her something off-script, the program would have matched a word in it to the nearest line it had.")}</p>`}<p>The practice calls are over. Nell is on Channel 04 now. ECHO will suggest a reply based on your training. You decide what she hears.</p>`,
       [{ text: "Back to the room", primary: true, run: close }]);
   }
 }
