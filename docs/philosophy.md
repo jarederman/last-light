@@ -12,7 +12,9 @@ At a harbor radio station, Mara asks players to review a recording of three clic
 
 During three practice calls, players help train ECHO, the station’s automated operator. I drew on Turing’s idea of shaping behavior through rewards. ECHO tracks players’ choices and suggests the kind of reply with the most points. A reply that matches Mara’s example or a caller’s preference counts triple.
 
-One friend who played an earlier version noticed ECHO picking up their way of speaking. Another said the callers’ reactions helped them improve their replies. I wanted players to experience how hard it can be to tell whether their judgment has improved or they’ve simply pleased someone. On the last practice call, telling someone to line up for the west dock earns their approval even though the inspection is still underway.
+One friend noticed ECHO picking up their way of speaking. Another said the callers’ reactions helped them improve their replies. I was encouraged that the game had made learning from feedback visible from both sides.
+
+The last practice call raises a further question. Does pleasing a caller mean your judgment has improved? Telling someone to line up for the west dock earns their approval even though the inspection is still underway.
 
 At handover, players discover they’ve been ECHO all along. Now Nell calls about her missing father, the skipper from the old case. She’s heard those three clicks again. If every practice reply earned approval, ECHO suggests, “That sounds like your dad’s signal. I think he’s safe.” Players can see how the caller at the dock helped put those words on the screen. Nell hears only what they decide to say.
 
@@ -34,7 +36,9 @@ In the epilogue, two stations wait when Nell asks for quiet. Then she asks for s
 
 接下来有三通练习来电。玩家在练习的同时，也在训练电台的自动接线员 ECHO。我借用了图灵关于通过奖励来塑造机器行为的想法。ECHO 会给玩家选过的各类回答分别记分，得分最高的那一类会成为下一次的建议。符合玛拉的示范或来电者的偏好，就记三倍的分。
 
-一位试玩过早期版本的朋友发现，ECHO 在学自己说话。另一位朋友则觉得，留意来电者听了自己的话有什么反应，能帮自己把下一次的回答说得更好。我想让玩家体会的是，有时候很难分清，自己究竟是判断得更准了，还是更会说对方想听的话了。最后一通练习电话里，西码头还没检查完，玩家只要说一句“先过去排队吧”，就能得到来电者的肯定。
+一位朋友发现，ECHO 在学自己说话。另一位朋友说，听了来电者的反应，自己也在学着怎么把话说得更好。这让我很受鼓舞。我希望玩家看到反馈怎样影响 ECHO，也留意它怎样改变自己的选择。两位朋友恰好各自注意到了其中一面。
+
+最后一通练习电话里，我想让玩家再多想一步。对方听了满意，就说明自己的判断更准了吗？西码头还没检查完，玩家只要说一句“先过去排队吧”，就能得到来电者的肯定。
 
 交班时，玩家才发现自己一直扮演着 ECHO。这时，内尔为了失联的父亲打来电话。她父亲就是旧案里的船长，今晚她又听到了当年约好的那三声短响。如果玩家在三次练习里都得到了肯定，ECHO 就会建议他们说：“听着像你爸约好的信号。我觉得他应该没事。”玩家看得出，西码头那位来电者的反应，影响了屏幕上这句话。内尔却只能听见玩家最后决定说出口的话。
 
