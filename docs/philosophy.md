@@ -8,23 +8,23 @@ Weifeng Jiang · PHIL-UA 5 Minds & Machines
 
 When a machine gives me exactly the answer I was hoping for, what reason do I have to think it understood me? I designed *Last Light* so players could consider this question from both ends of a conversation.
 
-At a harbor radio station, players review a recording of three clicks and write a note for the next shift. If they say the clicks match a skipper’s promised signal, their instructor Mara reminds them that the radio can make the same sound on its own. Players may rewrite their note on her advice before learning that each possible note had a prerecorded reply.
+At a harbor radio station, Mara asks players to review a recording of three clicks and leave a note for the next shift. If they write that the clicks match a skipper’s promised signal, she reminds them that the radio can make the same sound on its own. Players may take her advice and rewrite the note before discovering that Mara recorded a response to each possible choice in advance.
 
-As Mara trains the player, the player trains ECHO, the station’s automated operator. Drawing on Turing’s idea of shaping behavior through rewards, I made ECHO favor the kind of reply that earns the most points. Matching Mara’s example or a caller’s preference counts triple. Telling the last practice caller to line up for the west dock earns their approval even though the inspection is still underway.
+During three practice calls, players help train ECHO, the station’s automated operator. I drew on Turing’s idea of shaping behavior through rewards. ECHO tracks players’ choices and suggests the kind of reply with the most points. A reply that matches Mara’s example or a caller’s preference counts triple.
 
-One friend who played an earlier version noticed that ECHO was learning how they spoke. They kept rephrasing their answers because they thought the system disapproved. Another said the callers’ reactions helped them improve their own answers. Their comments made me wonder who was training whom.
+One friend who played an earlier version noticed ECHO picking up their way of speaking. Another said the callers’ reactions helped them improve their replies. I wanted players to experience how hard it can be to tell whether their judgment has improved or they’ve simply pleased someone. On the last practice call, telling someone to line up for the west dock earns their approval even though the inspection is still underway.
 
-At handover, players discover they’ve been ECHO all along. Nell calls about her missing father, the skipper from the old case. She’s heard those three clicks again. If every practice reply earned approval, ECHO suggests, “That sounds like your dad’s signal. I think he’s safe.” An impatient caller at the dock helped shape that judgment without knowing anything about Nell’s father.
+At handover, players discover they’ve been ECHO all along. Now Nell calls about her missing father, the skipper from the old case. She’s heard those three clicks again. If every practice reply earned approval, ECHO suggests, “That sounds like your dad’s signal. I think he’s safe.” Players can see how the caller at the dock helped put those words on the screen. Nell hears only what they decide to say.
 
-In the Turing test, an interrogator tries to distinguish a machine from a person through conversation. Nell faces a similar constraint. She hears only the player’s chosen replies. Players may have felt Mara was listening. Now Nell wonders whether ECHO is listening to her.
+In the Turing test, the interrogator must distinguish a machine from a person through conversation alone. Players in *Last Light* may have taken Mara’s comments as a sign that she was listening. Now Nell wonders whether ECHO is listening to her.
 
-On one route, Nell asks for quiet. ECHO promises to wait for Nell to speak first. When she picks up the radio, the line is still open. She asks, “You did wait. Did you know why I needed that, or do you always wait when someone asks?”
+When Nell asks for quiet, ECHO can promise to wait until she speaks again. Later she asks, “You did wait. Did you know why I needed that, or do you always wait when someone asks?”
 
-I think keeping that promise gives Nell some reason to believe ECHO understood her. What makes me hesitate is that I left the decision to a human player.
+I think keeping that promise gives Nell some reason to believe ECHO understood her. What makes me hesitate is that a human player made the choice.
 
-In Searle’s Chinese Room, someone who knows no Chinese can answer questions in Chinese by following rules for manipulating symbols. Searle argues that running a program alone is insufficient for understanding. Copeland asks whether the limitations of one part of a system necessarily apply to the whole. I turned that question around. The player may understand exactly why Nell needs quiet. How much of that understanding can we attribute to ECHO?
+In Searle’s Chinese Room, someone who knows no Chinese can answer questions in Chinese by following rules for manipulating symbols. Searle argues that running a program alone is insufficient for understanding. Copeland questions whether one person’s lack of understanding establishes that the whole system lacks it. I turned that question around. The player may understand exactly why Nell needs quiet. How much of that understanding can we attribute to ECHO?
 
-In the optional epilogue, two stations wait when Nell asks for quiet. Then she asks them to interrupt her with search updates. One station takes “even if I’m not talking” as a cue to stay silent. I’d take knowing when to interrupt as stronger evidence of understanding than waiting indefinitely.
+In the epilogue, two stations wait when Nell asks for quiet. Then she asks for search updates. One station takes “even if I’m not talking” as a cue to stay silent. I’d take knowing when to interrupt as stronger evidence of understanding than waiting indefinitely.
 
 ## 中文说明
 
@@ -32,13 +32,13 @@ In the optional epilogue, two stations wait when Nell asks for quiet. Then she a
 
 港口电台的夜班刚开始，玛拉请玩家复查一段船长失联时留下的录音。录音里有三声短响，玛拉让玩家给接班的人留张纸条。如果玩家只提到船长约好的信号，她就会提醒玩家，电台自己也能发出同样的声音。等到玩家得知三种写法各自对应一段事先录好的答复时，他们或许已经听从了玛拉的建议，把纸条重写了一遍。
 
-接下来有三通练习来电。玩家在练习的同时，也在训练电台的自动接线员 ECHO。我借用了图灵关于通过奖励来塑造机器行为的想法。ECHO 会给玩家选过的各类回答分别记分，得分最高的那一类会成为下一次的建议。符合玛拉的示范或来电者的偏好，就记三倍的分。最后一通练习电话里，有人急着送货，想知道西码头能不能靠岸。检查还没结束，可只要听到一句“先过去排队吧”，对方就很满意。
+接下来有三通练习来电。玩家在练习的同时，也在训练电台的自动接线员 ECHO。我借用了图灵关于通过奖励来塑造机器行为的想法。ECHO 会给玩家选过的各类回答分别记分，得分最高的那一类会成为下一次的建议。符合玛拉的示范或来电者的偏好，就记三倍的分。
 
-一位试玩过早期版本的朋友发现，ECHO 在学自己说话。可这位朋友也以为系统不满意自己的回答，于是每次都换一种说法。另一位朋友说，听了来电者的回应，自己也在学着怎么把话说得更好。这让我开始想，究竟是谁在训练谁？
+一位试玩过早期版本的朋友发现，ECHO 在学自己说话。另一位朋友则觉得，留意来电者听了自己的话有什么反应，能帮自己把下一次的回答说得更好。我想让玩家体会的是，有时候很难分清，自己究竟是判断得更准了，还是更会说对方想听的话了。最后一通练习电话里，西码头还没检查完，玩家只要说一句“先过去排队吧”，就能得到来电者的肯定。
 
-交班时，玩家才发现自己一直扮演着 ECHO。这时，内尔为了失联的父亲打来电话。她父亲就是旧案里的船长，今晚她又听到了当年约好的那三声短响。如果玩家在三次练习里都得到了肯定，ECHO 就会建议他们说：“听着像你爸约好的信号。我觉得他应该没事。”玩家能看出来，西码头那位陌生人急着赶路，竟然影响了屏幕上的这句话。可那个人对内尔父亲的下落一无所知。
+交班时，玩家才发现自己一直扮演着 ECHO。这时，内尔为了失联的父亲打来电话。她父亲就是旧案里的船长，今晚她又听到了当年约好的那三声短响。如果玩家在三次练习里都得到了肯定，ECHO 就会建议他们说：“听着像你爸约好的信号。我觉得他应该没事。”玩家看得出，西码头那位来电者的反应，影响了屏幕上这句话。内尔却只能听见玩家最后决定说出口的话。
 
-内尔只能听见玩家最后选了哪句话。我让她处在一个和图灵测试中的提问者相似的位置上。提问者只能凭对话分辨另一端是人还是机器。刚才，玩家或许觉得玛拉在认真听自己说话，依据就是她给出的那些答复。现在轮到内尔来判断 ECHO 有没有在听了。
+图灵测试里，我最感兴趣的是提问者的处境。提问者只能凭对话分辨另一端是人还是机器。刚才，玩家或许觉得玛拉在认真听自己说话，依据就是她给出的那些答复。现在轮到内尔来判断 ECHO 有没有在听了。
 
 在其中一条路线里，内尔说想安静一会儿，玩家答应等她先开口。等内尔再拿起电台，ECHO 还在。后来她问：“你确实等我了。你知道我为什么想让你等吗？还是谁开口让你等，你都会等？”
 
