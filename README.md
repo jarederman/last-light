@@ -139,7 +139,7 @@ check the north breakwater first; the receipt and epilogue treat that as a
 place to look, not a sighting. Without the log, the report carries only the
 recording and the time.
 
-The old case closes with a handover note rather than a quiz: three notes keep
+The old case closes with a handover note. Three notes keep
 different facts, Mara says what the next operator would still need, and the
 player keeps or rewrites the note. The note reappears in the field journal and
 beside the live draft, together with the facts known at the station and a
@@ -159,14 +159,16 @@ stability after exploration. It also checks all 56 modular epilogue combinations
 and their Chinese translations. Additional regressions cover all three learned
 tendencies, unapproved habits, reason-specific objections, closing identity
 answers, report acknowledgment after an uncorrected assurance, receiver-before-
-letter ordering, reflection navigation and replay.
+letter ordering, reflection navigation and replay. Eight additional routes cover
+interrupted conversations, report timing, and the distinction between offering
+to send a recording and actually sending it.
 
 ## Public philosophy
 
 The sign-off returns the old signal’s ambiguity to ECHO’s own voice. The watch
 ends quietly before any optional interpretation. Players can then revisit
-three moments from the room, test two hypothetical stations with new requests
-and look inside their rules, and read a short maker's note about the questions behind the story. These pages
+four moments from the room, try a hypothetical follow-up call with two stations,
+and read a short maker's note about the questions behind the story. These pages
 contain no reading list or philosophical score.
 The separate course explanation retains sources for the instructor.
 

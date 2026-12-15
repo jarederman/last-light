@@ -1,7 +1,7 @@
-import { show, done } from "../ui/dialog.js?v=playtest-round-19";
-import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-19";
-import { signalTrace } from "../ui/signal.js?v=playtest-round-19";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-19";
+import { show, done } from "../ui/dialog.js?v=playtest-round-20";
+import { playSignal, stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-20";
+import { signalTrace } from "../ui/signal.js?v=playtest-round-20";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-20";
 
 export function createRadioScene({ getState, mark, goTo }) {
   function open(playing = false) {
@@ -24,7 +24,7 @@ export function createRadioScene({ getState, mark, goTo }) {
     show(live ? "Radio · Channel 04" : "Radio · Archive tape 07",
       live ? "Tonight’s signal" : "Kestrel recording",
       // The instruction comes first: the radio display is small.
-      `${live ? `<p>${t("Recording and timestamp saved for the rescue team.")}${state.phase === "investigation" && !state.reportSent ? `${getLanguage() === "zh-CN" ? "" : " "}${t("You can attach them to a signal report at the Terminal.")}` : ""}</p>` : "<p>This radio plays the old tape. Beside it is a spare receiver, the same model as the Kestrel’s, for testing.</p>"}
+      `${live ? `<p>${t(state.phase === "ending" ? "The recording is in the station log. Your shift is over." : state.reportSent ? "The search team already has your report. This is the station’s copy." : "Recording and timestamp saved for the rescue team.")}${state.phase === "investigation" && !state.reportSent ? `${getLanguage() === "zh-CN" ? "" : " "}${t("You can attach them to a signal report at the Terminal.")}` : ""}</p>` : "<p>The old tape is loaded. The spare receiver beside you is the same model the Kestrel used.</p><p>A relay ping is a short signal the coast station sends to see which radios answer.</p>"}
       <p class="terminal">${live ? "CHANNEL 04 · 00:17:06 · TONIGHT" : "ARCHIVE 07 · EIGHTEEN MONTHS AGO"}
 Captured after the coast station’s relay ping.${playing ? '\n<span class="playing">▶ PLAYING · CLICK · CLICK · CLICK · THEN SILENCE</span>' : ""}</p>${signalTrace(live ? "Captured live recording" : "Archived recording")}
       `, actions);
@@ -34,7 +34,8 @@ Captured after the coast station’s relay ping.${playing ? '\n<span class="play
     const returningToCall = getState().phase === "investigation";
     mark("coverage");
     show("Radio · Relay log", "A place to check",
-      '<p class="terminal">00:17:04 · NORTH BREAKWATER RELAY PING\n00:17:06 · THREE-CLICK RETURN\nCOVERAGE · NORTH BREAKWATER / OUTER APPROACH</p><p>This route narrows where dispatch can check next. It cannot identify the sender or confirm anyone is safe.</p>',
+      '<p class="terminal">00:17:04 · NORTH BREAKWATER RELAY PING\n00:17:06 · THREE-CLICK RETURN\nCOVERAGE · NORTH BREAKWATER / OUTER APPROACH</p><p>The relay only reaches the north breakwater and the water just beyond it. The team can check there first. The log can’t tell us who sent the clicks.</p>' + (getState().reportSent && !getState().reportSnapshot.coverage
+        ? `<p class="muted">${t("The report has already gone out. This log stays in your journal.")}</p>` : ""),
       [...(returningToCall ? [{ text: "Back to Nell", primary: true, run: () => goTo("terminal") }] : []),
         { text: "Back to the radio", run: open }, done()]);
   }
@@ -45,7 +46,7 @@ Captured after the coast station’s relay ping.${playing ? '\n<span class="play
     show("Radio · Isolated receiver bench", "The spare receiver",
       `<div class="terminal">MICROPHONE · DISCONNECTED
 AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
-      ${test.result === null ? '<p>A spare of the Kestrel’s radio is connected to a local test line. Its microphone is unplugged.</p><p class="muted">Send one ping with auto-reply off, then turn it on and send another.</p>' : signalTrace("Bench output", test.result)}
+      ${test.result === null ? '<p>A spare of the Kestrel’s radio is connected to a local test line. Its microphone is unplugged.</p>' : signalTrace("Bench output", test.result)}
       <p class="muted">${testedBoth
         ? evidence.has("comparison") ? "Both tests are logged, and your comparison is in the field journal."
           : evidence.has("letter") ? "Both tests are logged. Compare the automatic reply with the old tape." : "Both tests are logged. Before comparing, read Nell’s letter at the Archive desk: it says what the skipper’s three taps meant."
@@ -53,7 +54,7 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
           ? evidence.has(test.automatic ? "bench" : "bench-silent")
             ? "One test logged. Now flip the switch and send another ping."
             : "One test logged. Send a ping in this switch position."
-          : "The switch on the real Kestrel is still unknown."}</p>`, [
+          : "Check the switch, then send a ping. Try both positions with the microphone unplugged."}</p>`, [
         { text: `Turn auto-reply ${test.automatic ? "off" : "on"}`, run: () => {
           stopSignal();
           playEffect("switch");
@@ -119,5 +120,5 @@ AUTO-REPLY · ${test.automatic ? "ON" : "OFF"}</div>
       ]);
   }
 
-  return { open, compare };
+  return { open, bench, compare, relayLog };
 }

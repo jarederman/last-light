@@ -2,7 +2,9 @@
 // a recording proves the crew safe, and no moral score ranks these paths.
 export function epilogue(state) {
   const search = !state.reportSent
-    ? "The team carries on with the search. They received no new information from your station tonight."
+    ? state.finalReply?.trait === "help"
+      ? "You offered to send the recording. Nell asked you to, but it never left the station."
+      : "The team carries on with the search. They received no new information from your station tonight."
     : state.reportSnapshot.priority
       ? "The search team turns toward the north breakwater first, the area your relay log pointed to. There is still no confirmed sighting of the Kestrel."
       : state.reportSnapshot.coverage
@@ -12,7 +14,7 @@ export function epilogue(state) {
   const held = (text) => state.closing?.quietReplyId === "wait" ? text
     : text.replace("you stayed through the next stretch of silence", "you kept the line open until she was ready to go");
   const company = !state.stayed
-    ? "You left the channel open for Nell to call back. She spent the rest of the watch waiting without you."
+    ? "After you signed off, the channel stayed open for another call. Nell didn’t call back before your shift ended."
     : state.closing?.reply?.id === "system"
       ? "You had told Nell you’d be here, and you stayed through the next stretch of silence. Before she turned the volume down, she asked, “ECHO? …If I call tomorrow, can I ask for you?”"
       : state.closing?.reply?.id === "uncertain"

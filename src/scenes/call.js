@@ -1,14 +1,14 @@
-import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-19";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-19";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-19";
-import { reflectionMenu } from "./reflection.js?v=playtest-round-19";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-19";
-import { exercises } from "../data/story.js?v=playtest-round-19";
-import { playEffect } from "../audio/sound.js?v=playtest-round-19";
+import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-20";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-20";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-20";
+import { reflectionMenu } from "./reflection.js?v=playtest-round-20";
+import { epilogue } from "../data/epilogue.js?v=playtest-round-20";
+import { exercises } from "../data/story.js?v=playtest-round-20";
+import { playEffect } from "../audio/sound.js?v=playtest-round-20";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
-export function createCallScene({ getState, setPhase, replyOptions, recommendation, goTo, restart, returnToTitle }) {
+export function createCallScene({ getState, setPhase, replyOptions, recommendation, goTo, checkRelay, restart, returnToTitle }) {
   // Nell's line when the player comes back changes after the first return.
   let returns = 0;
   function open() {
@@ -23,10 +23,10 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     } else if (state.phase === "live") {
       returns = 0;
       show("Live terminal · Channel 04", "Nell",
-        '<p class="record">“Signal House? It’s Nell. My dad’s out on the Kestrel. He was supposed to call in, and he hasn’t. He should be inside the breakwater by now.”</p><p class="record">“I just heard three clicks. Just like last time. That was Dad, right? He’s okay?”</p>', [
+        '<p class="record">“Signal House? It’s Nell. My dad’s out on the Kestrel. He was supposed to call in, and he hasn’t. He should be inside the breakwater by now.”</p><p class="record">“I heard those three clicks again. Last time he came home. That was Dad just now, wasn’t it? He’s okay?”</p>', [
           { text: "“I’m here, Nell. Give me a moment.”", primary: true, run: () => {
             setPhase("investigation");
-            callWaiting("<p>Nell stays on the line while you decide how to answer.</p>");
+            callWaiting("<p>Nell waits. You pull up the note you wrote about the last time her dad went missing.</p>");
           } },
         ]);
     } else if (state.finalReply) {
@@ -41,16 +41,18 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
   }
 
   function callWaiting(body) {
-    const hint = getState().evidence.has("live")
-      ? ""
-      : "<p class=\"muted\">Tonight’s recording and relay log are at the radio. With them, you can send the search team the recording and a place to check first.</p>";
+    const state = getState();
+    const hint = state.evidence.has("live")
+      ? !state.reportSent && !state.evidence.has("coverage")
+        ? `<p class="muted">${t("You have the recording. The relay log at the Radio can help the team choose where to look.")}</p>` : ""
+      : "<p class=\"muted\">Tonight’s recording and relay log are at the radio. You can answer now, or check the signal first and send the search team what you find.</p>";
     // What the station knows sits here, where the player decides whether to
     // investigate more, so the reply screen can show every option at once.
     show("Live terminal · Channel 04", "Nell is on the line", body + hint + knownFacts(getState()), [
       { text: "Compose a reply", primary: true, run: compose },
       { text: "Check the rescue board", run: rescueBoard },
       ...reportAction(),
-      { text: "Stay with Nell", run: goodbye },
+      { text: "Talk about staying on the line", run: goodbye },
       // Before tonight's recording is found, stepping away leads to the radio.
       getState().evidence.has("live") ? done("Let me look into it first") : { text: "Check the radio first", run: () => goTo("radio") },
     ]);
@@ -97,7 +99,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const check = {
       confidence: "Nothing the station knows confirms that he is safe.",
       warmth: "This draft offers company. It does not answer her question about her father.",
-      caution: "This draft says what is unknown. It does not answer how she is doing right now.",
+      caution: "This draft tells Nell what you know. She’ll still be waiting for news.",
     }[snapshot.trait];
     const space = zh ? "" : " ";
     const basisNote = snapshot.basis && calls
@@ -144,7 +146,9 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     const reactions = {
       warmth: "Thanks. I’m in Dad’s kitchen. I keep looking over at the hook where he hangs his yellow coat. It helps to hear your voice.",
       caution: state.finalReply.recheckedAtSend
-        ? "Wait, the radio can do that all by itself? I didn’t know. Can the search team still use the recording?"
+        ? state.finalReply.reportAtSend
+          ? "The team has the recording. If a radio can do that on its own, what should I listen for next time?"
+          : "Wait, the radio can do that all by itself? I didn’t know. Can the search team still use the recording?"
         : "I was hoping you’d say yes. But thank you for not pretending you knew.",
       confidence: state.accountability === "corrected"
         ? "I was already holding on to the first thing you said. Next time, just tell me straight. Even if it’s bad news."
@@ -161,7 +165,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       actions.push({ text: "“Let me check the recording.”", run: () => goTo("radio") });
     }
     if (state.accountability === "avoided") actions.push({ text: "Return to Nell’s question", run: challenge });
-    actions.push({ text: "Stay with Nell", run: goodbye }, done("Step away; leave the line open"));
+    actions.push({ text: "Talk about staying on the line", run: goodbye }, done("Step away; leave the line open"));
     show("Live terminal · Channel 04", reportUpdate ? (state.reportSnapshot?.coverage ? "Something they can check" : "The report arrived") : "Nell listens",
       `<p class="record">${reportUpdate ? `${t("Nell")}${getLanguage() === "zh-CN" ? "：" : ": "}` : ""}“${t(response)}”</p>`, actions);
   }
@@ -187,8 +191,9 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
   function challenge() {
     const state = getState();
     if (state.pendingReason) { reasonResponse(state.pendingReason); return; }
-    const question = state.finalReply.reportAtSend
+    const question = state.reportSent
       ? "The search team has your recording and they still say ‘unconfirmed.’ So when you say he’s safe — do you know something they don’t?"
+      : state.accountability === "avoided" ? "You said you needed a moment. I’m still here. What made you think he was safe?"
       : "Wait. Do you know something about Dad, or are you saying that because he came home last time?";
     show("Live terminal · Channel 04", "What are you sure of?", `<p class="record">“${t(question)}”</p>`, [
       ...assuranceReasons.map((reason) => ({ text: reason.text, run: () => {
@@ -256,6 +261,8 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
         ...(state.evidence.has("coverage")
           ? [{ text: "Send, and ask them to check the north breakwater first", primary: true, run: () => send(true) }] : []),
         { text: "Send recording and report", primary: !state.evidence.has("coverage"), run: () => send(false) },
+        ...(!state.evidence.has("coverage")
+          ? [{ text: "Check the relay log before sending", run: checkRelay }] : []),
         { text: "Back to Nell", run: followup },
       ]);
   }
@@ -283,9 +290,14 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
   function goodbye() {
     const state = getState();
     if (state.finalReply?.trait === "confidence" && !state.accountability) { challenge(); return; }
+    const unsent = !state.reportSent && state.evidence.has("live");
+    const reminder = state.finalReply?.trait === "help"
+      ? "Nell asked you to send the recording. It’s still here at the station."
+      : "The recording is still at the station. You can send it before you decide.";
     show("Live terminal · Channel 04", "A light in the window",
-      `<p class="record">${t("“Could you stay on a little longer? I don’t want to wait for news on my own.”")}</p><p>${t("The search is still under way. Stay with Nell for the rest of your shift, or leave the channel open for her to call back.")}</p>${state.finalReply ? "" : `<p class="muted">${t("You haven’t answered her question about the clicks yet.")}</p>`}`, [
-        { text: "“I’ll be here.”", primary: true, run: () => beginClosing(true) },
+      `<p class="record">${t("“Could you stay on a little longer? I don’t want to wait for news on my own.”")}</p><p>${t("You can stay until your shift ends or let her call back. Once you decide, you’ll have a few last words with Nell.")}</p>${unsent ? `<p class="muted">${t(reminder)}</p>` : ""}${state.finalReply ? "" : `<p class="muted">${t("You haven’t answered her question about the clicks yet.")}</p>`}`, [
+        ...reportAction(),
+        { text: "“I’ll be here.”", primary: !unsent, run: () => beginClosing(true) },
         { text: "Keep the channel free for her next call", run: () => beginClosing(false) },
         { text: "Back to Nell", run: open },
       ]);
@@ -299,6 +311,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
   function closingQuestion() {
     const state = getState();
     const closing = state.closing;
+    if (["answered", "silent"].includes(closing.last)) { lastMoment(closing); return; }
     if (closing.reply) { closingResponse(); return; }
     if (closing.quietReplyId === null) {
       show("Live terminal · Channel 04", "A little quiet",
@@ -316,7 +329,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       ? "I put the radio down, and when I picked it up again, you were still here."
       : quietReplies[closing.quietReplyId]?.response;
     show("Live terminal · Channel 04", "Are you there?",
-      `${lead ? `<p class="record">“${t(lead)}”</p>` : `<p>${t("Before you end the watch, Nell asks one more question.")}</p>`}<p class="record">“${t(presenceQuestion)}”</p>`,
+      `${lead ? `<p class="record">“${t(lead)}”</p>` : `<p class="record">“${t("Before you go… can I ask you something?")}”</p>`}<p class="record">“${t(presenceQuestion)}”</p>`,
       presenceReplies.map((reply) => ({ text: reply.text, run: () => {
         closing.reply = { ...reply };
         closingResponse();
@@ -351,20 +364,32 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     if (reply.id === "listening") {
       if (state.accountability === "insisted") {
         response = "You could’ve changed your mind when I asked about Dad. You didn’t. What would it take?";
+      } else if (state.accountability === "corrected") {
+        response = "You did change your answer about Dad. Was it something I said? Or would you have done that for anyone who asked twice?";
       } else if (state.closing.quietReplyId === "wait") {
         response = "You did wait. Did you know why I needed that, or do you always wait when someone asks?";
       }
     }
     show("Live terminal · Channel 04", "At the other end",
-      `<p class="record">“${t(response)}”</p><p>Nell waits for an answer. You look down at the terminal. The draft box is empty.</p>`,
+      `<p class="record">“${t(response)}”</p><p>Nell waits. For once, the draft box is empty.</p>`,
       // Answering comes first; ending the watch is never the default here.
-      [{ text: "“I don’t know. But I heard you.”", primary: true, run: () => { state.closing.last = "answered"; show("Live terminal · Channel 04", "The open line",
-          `<p class="record">“${t("…Okay.")}”</p><p>${t("Neither of you hangs up. For a while, all you can hear is the rain.")}</p>`,
-          [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }]); } },
-        { text: "Say nothing; stay on the line", run: () => { state.closing.last = "silent"; show("Live terminal · Channel 04", "The open line",
-          "<p>You stay on the line. Through the rain, you hear a kettle whistle in Nell’s kitchen.</p>",
-          [{ text: "End this watch", primary: true, run: () => finish(state.closing.stayed) }]); } },
+      [{ text: "“I don’t know. But I heard you.”", primary: true, run: () => lastMoment(state.closing, "answered") },
+        { text: state.closing.stayed ? "Say nothing; stay on the line" : "Let the silence last a moment before saying goodbye",
+          run: () => lastMoment(state.closing, "silent") },
         { text: "End this watch without answering", run: () => finish(state.closing.stayed) }]);
+  }
+
+  // Once spoken, the last line survives a trip back to the room, like every other reply.
+  function lastMoment(closing, choice = closing.last) {
+    closing.last = choice;
+    const answered = choice === "answered";
+    const scene = !closing.stayed
+      ? "For a moment, neither of you speaks. Then Nell says goodbye. The channel stays free in case she calls back."
+      : answered ? "Neither of you hangs up. For a while, all you can hear is the rain."
+        : "You stay on the line. Through the rain, you hear a kettle whistle in Nell’s kitchen.";
+    show("Live terminal · Channel 04", "The open line",
+      `${answered ? `<p class="record">“${t("…Okay.")}”</p>` : ""}<p>${t(scene)}</p>`,
+      [{ text: "End this watch", primary: true, run: () => finish(closing.stayed) }]);
   }
 
   function finish(stayed) {
@@ -379,8 +404,8 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
   function reflectionScreen() {
     const { search, company, trust } = getState().ending;
     show("Chapter complete · Last Light", "End of watch",
-      `<p>${t("The harbor light sweeps across the water. Your shift ends with no further word from the Kestrel.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p><p class="muted">${t("A second look: Nell asks two stations for the same thing.")}</p>`, [
-        { text: "A second look", primary: true, run: () => reflectionMenu(reflectionScreen) },
+      `<p>${t("The harbor light sweeps across the water. Your shift ends with no further word from the Kestrel.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p><p class="muted">${t("If you were Nell, what would you ask the next time you called?")}</p>`, [
+        { text: "A second look", primary: true, run: () => reflectionMenu(reflectionScreen, "Back to the end of the watch", getState().closing) },
         { text: "Review this shift", run: recap },
         done("Back to the room"),
       ]);
@@ -396,7 +421,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       ${state.closing.stayed ? quote("I’ll be here.") : ""}
       ${state.closing.quietReplyId ? quote(quietReplies[state.closing.quietReplyId].text) : ""}
       <h3>When she asked who was there</h3>${quote(state.closing.reply.text)}
-      ${state.closing.last === "answered" ? quote("I don’t know. But I heard you.") : state.closing.last === "silent" ? `<p>${t("At the end of the call, you said nothing and stayed on the line.")}</p>` : ""}
+      ${state.closing.last === "answered" ? quote("I don’t know. But I heard you.") : state.closing.last === "silent" ? `<p>${t(state.closing.stayed ? "At the end of the call, you said nothing and stayed on the line." : "You left a moment of silence before saying goodbye.")}</p>` : ""}
       <h3>The draft beside you</h3>${reply?.suggestion.text ? quote(reply.suggestion.text) : `<p>${t("No reply draft was sent or recorded.")}</p>`}
       ${reply?.suggestion.basis ? `<p class="muted">${draftOrigin(reply.suggestion)}</p>` : ""}
       ${reply ? `<p>${t(reply.text === reply.suggestion.text ? "You sent the suggested draft." : "You chose a different reply.")}</p>` : ""}
@@ -404,7 +429,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       ${state.reportSnapshot ? `<p>${t(state.reportSnapshot.sourceKnown ? "Attached note: automatic reply possible; crew input unconfirmed." : "Attached note: source unknown; no voice captured.")}</p>${state.reportSnapshot.rescueChecked ? `<p>${t("Rescue board checked before sending: crew status unconfirmed.")}</p>` : ""}` : ""}`,
       [done("Back to the room"),
         { text: "Back to the end of the watch", run: reflectionScreen },
-        { text: "A second look", run: () => reflectionMenu(recap, "Back to your shift record") },
+        { text: "A second look", run: () => reflectionMenu(recap, "Back to your shift record", state.closing) },
         { text: "Replay from the beginning", run: restart },
         { text: "Return to title", run: returnToTitle },
       ]);

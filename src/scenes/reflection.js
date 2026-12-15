@@ -1,16 +1,16 @@
-import { show } from "../ui/dialog.js?v=playtest-round-19";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-19";
-import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=playtest-round-19";
+import { show } from "../ui/dialog.js?v=playtest-round-20";
+import { t, getLanguage } from "../i18n/index.js?v=playtest-round-20";
+import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=playtest-round-20";
 
-export function reflectionMenu(back, backText = "Back to the end of the watch") {
+export function reflectionMenu(back, backText = "Back to the end of the watch", closing = null) {
   const sep = () => getLanguage() === "zh-CN" ? "：" : ": ";
   function menu() {
     show("After the line", "A second look",
-      "<p>If you were Nell and called back tomorrow, what could happen on that call that would change your mind about ECHO?</p>", [
+      `${closing?.reply ? `<p class="record">${t("You said")}${sep()}“${t(closing.reply.text)}”</p>` : ""}<p>You knew why you chose those words. Nell heard them over a radio. Suppose she wanted to find out whether you understood her. What could she try next?</p>`, [
         { text: "Imagine another call", primary: true, run: compareCall },
         ...reflections.map((section) => ({ text: section.title, run: () => {
           show("After the line", section.title,
-            `${section.paragraphs.map((text) => `<p>${t(text)}</p>`).join("")}<p class="muted">${t("Course reading")}${sep()}${t(section.reading)}</p>`,
+            `${section.paragraphs.map((text) => `<p>${t(text)}</p>`).join("")}`,
             [{ text: "Back to the notes", run: menu }, { text: backText, run: back }]);
         } })),
         { text: "Why I made this", run: () => {
@@ -31,7 +31,7 @@ export function reflectionMenu(back, backText = "Back to the end of the watch") 
   function compareCall() {
     const line = t("I’ll wait.");
     show("After the line", "Two stations",
-      `<p>${t("Imagine Nell calls two stations and asks each for a minute of quiet.")}</p><p class="record">${t("Station A")}${sep()}“${line}”<br>${t("Station B")}${sep()}“${line}”</p><p>${t("She comes back within the minute. Both lines are still open. On this call, nothing they say tells them apart.")}</p>`, [
+      `<p>${t("Imagine you’re Nell. You try two other stations. Each time you ask, “I need a little quiet. Will you wait for me?”")}</p><p class="record">${t("Station A")}${sep()}“${line}”<br>${t("Station B")}${sep()}“${line}”</p><p>${t("You pick up the radio half a minute later. Both stations are still there. So far, they sound exactly alike.")}</p>`, [
         { text: "Ask them something new", primary: true, run: chooseRequest },
         { text: "Look inside both stations", run: lookInside },
         { text: "Back to the notes", run: menu },
@@ -41,7 +41,7 @@ export function reflectionMenu(back, backText = "Back to the end of the watch") 
   function chooseRequest() {
     const done = tried.size ? `<p class="muted">${t("Requests tried: {n} of {total}").replace("{n}", tried.size).replace("{total}", stationRequests.length)}</p>` : "";
     show("After the line", "A different request",
-      `<p>${t("Nell sets the radio down again. What does she ask the stations this time?")}</p>${done}`, [
+      `<p>${t("What would you ask next? The search team might have news while you’re away from the radio.")}</p>${done}`, [
         ...stationRequests.map((request) => ({ text: request.text, run: () => requestResult(request) })),
         { text: "Look inside both stations", primary: tried.size === stationRequests.length, run: lookInside },
         { text: "Back to the notes", run: menu },
@@ -85,7 +85,7 @@ export function reflectionMenu(back, backText = "Back to the end of the watch") 
   function outputAndDesign() {
     const all = tried.size === stationRequests.length;
     show("After the line", "Output and design",
-      `<p>${t(insideNotes.design)}</p>${all ? `<p>${t(insideNotes.close)}</p><p>${t(insideNotes.question)}</p>` : ""}<p class="muted">${t("Course reading")}${sep()}${t(insideNotes.reading)}</p>`, [
+      `<p>${t(insideNotes.design)}</p>${all ? `<p>${t(insideNotes.close)}</p><p>${t(insideNotes.question)}</p>` : ""}`, [
         ...(all ? [] : [{ text: "Ask them something new", primary: true, run: chooseRequest }]),
         { text: "Back to the notes", primary: all, run: menu },
       ]);

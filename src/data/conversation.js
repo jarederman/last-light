@@ -44,7 +44,7 @@ export const presenceReplies = [
     response: "It sounds like you’re listening. But what if you just know what to say when someone’s scared? How would I tell?",
   },
 ];
-export const presenceQuestion = "When you say ‘I’m here,’ who do you mean? Is there someone at the station, or am I talking to the station itself?";
+export const presenceQuestion = "Dad said those three taps meant ‘I’m here.’ You said that too, when I called. Is there someone at the desk, or am I talking to the station itself?";
 
 export const handoverChoices = {
   pattern: ["Three clicks, matching the signal the skipper promised his family.",
