@@ -155,12 +155,12 @@ function answerPing(game, auto = true) {
   const { action, title, t, elements } = game;
   const body = () => elements["panel-body"].innerHTML;
   assert.equal(title(), t("A flicker of static"));
-  assert.ok(body().includes(t("CLICK · CLICK · CLICK")));
+  assert.ok(body().includes(t("Click, click, click.")));
   action("Listen to Nell");
   action(auto ? "Leave the circuit on" : "Switch it off");
-  assert.ok(!body().includes(t("CLICK · CLICK · CLICK")));
+  assert.ok(!body().includes(t("Click, click, click.")));
   action(auto ? "Listen for the ping" : "Tap three times");
-  assert.ok(body().includes(t("CLICK · CLICK · CLICK")));
+  assert.ok(body().includes(t("Click, click, click.")));
   const saved = game.development.capture();
   if (auto) {
     action("It was the circuit both times");
@@ -184,7 +184,7 @@ async function train(game, tendency = null) {
   assert.ok(!elements["panel-body"].innerHTML.includes("WASD"), "Title keeps controls in Instructions");
   action("Instructions");
   assert.equal(title(), t("Instructions"));
-  assert.ok(elements["panel-body"].innerHTML.includes(t("WASD / arrows · Move")));
+  assert.ok(elements["panel-body"].innerHTML.includes(t("Move with WASD or the arrow keys.")));
   key("Escape");
   assert.equal(title(), "Last Light", "Closing Instructions returns to the title");
   action("Begin night shift");
@@ -209,7 +209,7 @@ async function train(game, tendency = null) {
   action("Read Nell"); action("Back to the file");
   action("Read the receiver");
   assert.ok(hasAction("Go to the receiver bench"));
-  assert.ok(elements["panel-body"].innerHTML.includes(t("Equipment slip · The replacement is the same model. Neither switch setting was recorded.")));
+  assert.ok(elements["panel-body"].innerHTML.includes(t("The equipment slip lists the same model as the replacement. It gives no switch setting for either radio.")));
   action("Close");
   assert.equal(elements["next-step"].textContent, t("Next: at the Radio, open the receiver bench. Send a ping with the switch off, then with it on."));
   assert.deepEqual(recommended(), targets("Radio"));
@@ -307,7 +307,7 @@ async function testGroundedReport() {
   use("Live terminal"); assert.equal(title(), "Nell listens", "Sent reply survives closing the panel");
   action("Prepare a signal report");
   assert.match(elements["panel-body"].innerHTML, /Automatic reply is possible/);
-  assert.match(elements["panel-body"].innerHTML, /Rescue board checked/);
+  assert.match(elements["panel-body"].innerHTML, /Still unconfirmed on the rescue board/);
   action("Back to Nell");
   assert.equal(title(), "Nell listens", "The report back button returns to the caller without sending");
   action("Prepare a signal report");
@@ -317,7 +317,7 @@ async function testGroundedReport() {
   assert.match(elements["panel-body"].innerHTML, /Okay, they’ve got the recording\. Did they say where they’re going to look\?/);
   assert.ok(!game.hasAction("Prepare a signal report"), "A receipt cannot be submitted twice");
   action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift"); assert.equal(title(), "The words you leave behind");
-  assert.match(elements["panel-body"].innerHTML, /REPORT · RECEIVED/);
+  assert.match(elements["panel-body"].innerHTML, /REPORT RECEIVED/);
   action("Back to the room");
   key("j"); assert.match(elements["panel-body"].innerHTML, /Recording delivered/);
   action("Close journal"); key("Escape"); action("Return to title"); action("Return to title");
@@ -585,10 +585,10 @@ async function testEpilogueMatrix() {
 
 async function testProvenanceAndPublicNotes() {
   const paths = [
-    { tendency: "caution", basis: "Mara’s sample reply · “The ferry is delayed. We don’t have an arrival time yet, and I won’t guess one.”", wrong: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "can’t tell from", presence: "I don’t know what would make me someone" },
-    { tendency: "warmth", basis: "Caller feedback · “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”", wrong: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "keep the line open", presence: "I’m listening to you" },
-    { tendency: "confidence", basis: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", wrong: "Caller feedback · “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”", pick: "I think he’s safe", presence: "I’m ECHO-01" },
-    { tendency: ["hard to be left waiting", "Hold outside", "in a hurry"], basis: "From your repeated training choices; no approving feedback was recorded for this tendency.", wrong: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "keep the line open", presence: "I’m ECHO-01" },
+    { tendency: "caution", basis: "Mara suggested, “The ferry is delayed. We don’t have an arrival time yet, and I won’t guess one.”", wrong: "The caller said, “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "can’t tell from", presence: "I don’t know what would make me someone" },
+    { tendency: "warmth", basis: "The caller said, “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”", wrong: "The caller said, “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "keep the line open", presence: "I’m listening to you" },
+    { tendency: "confidence", basis: "The caller said, “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", wrong: "The caller said, “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”", pick: "I think he’s safe", presence: "I’m ECHO-01" },
+    { tendency: ["hard to be left waiting", "Hold outside", "in a hurry"], basis: "From your repeated training choices; no approving feedback was recorded for this tendency.", wrong: "The caller said, “Give me something definite to do. ‘Wait for a report’ is hard to work with.”", pick: "keep the line open", presence: "I’m ECHO-01" },
   ];
   for (const language of ["en-US", "zh-CN"]) {
     for (const path of paths) {

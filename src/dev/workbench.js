@@ -16,7 +16,7 @@ function command(name, payload = {}) {
     frame.contentWindow.postMessage({ channel, type: "command", command: name, payload, requestId }, location.origin);
   });
 }
-function run(name, payload = {}) { command(name, payload).then(() => status("已完成 · " + (current?.snapshot.state.phase ?? ""))).catch((error) => status(error.message, true)); }
+function run(name, payload = {}) { command(name, payload).then(() => status("已完成，当前阶段为 " + (current?.snapshot.state.phase ?? ""))).catch((error) => status(error.message, true)); }
 function persist() {
   if (!initialized || !current) return;
   saved = { snapshot: current.snapshot, checkpoints: current.checkpoints };
@@ -36,10 +36,10 @@ function render(view) {
   for (const item of document.querySelectorAll("button[disabled]")) item.disabled = false;
   byId("undo").disabled = view.history.index <= 0;
   byId("redo").disabled = view.history.index >= view.history.count - 1;
-  byId("history-status").textContent = `历史 ${view.history.index + 1} / ${view.history.count} · ${view.history.label || ""}`;
+  byId("history-status").textContent = `历史 ${view.history.index + 1} / ${view.history.count}  ${view.history.label || ""}`;
   populate(byId("preset"), view.presets); populate(byId("profile"), view.profiles);
   byId("language").value = view.snapshot.language;
-  byId("dialog-title").textContent = view.snapshot.panelOpen ? view.title : "当前在房间中 · 可移动或使用快捷交互";
+  byId("dialog-title").textContent = view.snapshot.panelOpen ? view.title : "当前在房间中，可以移动或使用快捷交互";
   byId("choices").replaceChildren(...view.actions.map((action, index) => {
     const item = button((action.suggested ? "◆ " : "") + action.label, () => run("choose", { index, revision: view.revision }));
     if (action.suggested) item.className = "suggested";
@@ -63,7 +63,7 @@ function render(view) {
     return row;
   }));
   const s = view.snapshot.state;
-  byId("state-summary").textContent = `phase: ${s.phase} · trial: ${s.trial} · ${view.recommendation.trait || "尚无倾向"}`;
+  byId("state-summary").textContent = `phase: ${s.phase}, trial: ${s.trial}, ${view.recommendation.trait || "尚无倾向"}`;
   byId("state-view").textContent = JSON.stringify(view.snapshot, null, 2);
 }
 window.addEventListener("message", async (event) => {
@@ -82,7 +82,7 @@ window.addEventListener("message", async (event) => {
     try {
       if (workspace?.snapshot) await command("restore", { snapshot: workspace.snapshot });
       if (workspace?.checkpoints?.length) await command("import-checkpoints", { entries: workspace.checkpoints });
-      status(workspace ? "已恢复上次的开发状态" : "已连接 · 选择阶段开始调试");
+      status(workspace ? "已恢复上次的开发状态" : "已连接，请选择阶段开始调试");
     } catch (error) { status("保存的状态无法恢复：" + error.message, true); }
     finally { initialized = true; initializing = false; persist(); }
   } else persist();

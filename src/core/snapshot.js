@@ -1,8 +1,8 @@
 // Saved progress and development snapshots share one validator: state is data,
 // never executable code or authored dialogue markup.
-import { phases, evidenceIds, initialState, handoverNotes } from "./state.js?v=playtest-round-23";
-import { canStand } from "./world.js?v=playtest-round-23";
-import { quietReplies } from "../data/conversation.js?v=playtest-round-23";
+import { phases, evidenceIds, initialState, handoverNotes } from "./state.js?v=playtest-round-24";
+import { canStand } from "./world.js?v=playtest-round-24";
+import { quietReplies } from "../data/conversation.js?v=playtest-round-24";
 
 const traits = ["warmth", "caution", "confidence", "help"];
 const object = (value) => value && typeof value === "object" && !Array.isArray(value);
@@ -43,6 +43,14 @@ export function validateSnapshot(input) {
   if (s.finalReply !== null) assert(object(s.finalReply) && traits.includes(s.finalReply.trait) && typeof s.finalReply.text === "string" && object(s.finalReply.suggestion) && (s.finalReply.suggestion.text === null || typeof s.finalReply.suggestion.text === "string") && typeof s.finalReply.recheckedAtSend === "boolean" && typeof s.finalReply.reportAtSend === "boolean", "回复快照无效");
   if (s.pendingReason !== null) assert(object(s.pendingReason) && typeof s.pendingReason.text === "string" && typeof s.pendingReason.response === "string", "理由无效");
   if (s.reportSnapshot !== null) assert(object(s.reportSnapshot) && ["coverage", "sourceKnown", "rescueChecked"].every((key) => typeof s.reportSnapshot[key] === "boolean") && [undefined, true, false].includes(s.reportSnapshot.priority) && (!s.reportSnapshot.priority || s.reportSnapshot.coverage), "报告快照无效");
+  // Older saves included a separator in the feedback translation key.
+  // Keep the actual quoted words from the recorded call.
+  const suggestion = s.finalReply?.suggestion;
+  if (typeof suggestion?.basis === "string") {
+    suggestion.basis = suggestion.basis
+      .replace(/^Mara’s sample reply \u00b7 /, "Mara suggested, ")
+      .replace(/^Caller feedback \u00b7 /, "The caller said, ");
+  }
   assert(s.handoverNote === null || handoverNotes.includes(s.handoverNote), "交接记录无效");
   assert(!s.reportSent || (s.reportSnapshot !== null && s.evidence.includes("report") && s.evidence.includes("live")), "已发送报告必须包含录音和报告快照");
   assert(!s.evidence.includes("report") || s.reportSent, "报告证据与发送状态不一致");

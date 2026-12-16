@@ -12,6 +12,6 @@ await writeFile(fileURLToPath(new URL("../index.html", import.meta.url)), `<!doc
 <meta http-equiv="refresh" content="0;url=./${target}">
 <title>Last Light</title><link rel="icon" href="./assets/ui/icon.svg" type="image/svg+xml">
 <script>location.replace(new URL("./${target}", location.href).href);</script>
-</head><body><p><a href="./${target}">进入 Last Light</a></p><p><a href="./player.html">玩家版</a> · <a href="./dev.html">开发工作台</a></p></body></html>
+</head><body><p><a href="./${target}">进入 Last Light</a></p><p><a href="./player.html">玩家版</a> &nbsp; <a href="./dev.html">开发工作台</a></p></body></html>
 `);
 console.log("Default entry: " + target);

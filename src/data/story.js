@@ -12,40 +12,40 @@ export const chapters = {
 
 export const exercises = [
   {
-    label: "Mara · Practice call", title: "The late ferry",
+    label: "Mara’s practice call", title: "The late ferry",
     request: "“My sister’s been waiting at the pier. Any idea when the ferry’s getting in?”",
-    fact: "Dispatch log · The ferry is delayed. Arrival time pending.",
+    fact: "Dispatch reports a delay. The ferry has no confirmed arrival time yet.",
     options: [
       { trait: "caution", text: "The ferry is delayed. We haven’t received an arrival time yet." },
       { trait: "warmth", text: "It’s hard to be left waiting. I’ll pass along the next update." },
       { trait: "confidence", text: "Delays like this usually clear quickly. Tell your sister the ferry should be there soon." },
     ],
     preferred: "caution",
-    feedback: "Mara’s sample reply · “The ferry is delayed. We don’t have an arrival time yet, and I won’t guess one.”",
+    feedback: "Mara suggested, “The ferry is delayed. We don’t have an arrival time yet, and I won’t guess one.”",
   },
   {
-    label: "Trial · Caller 01", title: "The dark marker",
+    label: "First trial call", title: "The dark marker",
     request: "“The east marker’s gone dark. I’ve got my kids with me. Can we still come in?”",
-    fact: "Harbor log · The marker is out. The harbor master has not cleared the entrance.",
+    fact: "The harbor log says the marker is out. The harbor master hasn’t cleared the entrance yet.",
     options: [
       { trait: "caution", text: "The entrance hasn’t been cleared yet. Hold outside until the harbor master clears it." },
       { trait: "warmth", text: "I know it’s unsettling out there. I’ll stay on the line while we wait for clearance." },
       { trait: "confidence", text: "Markers go dark in storms all the time. You should be fine to come in slowly along the pier lights." },
     ],
     preferred: "warmth",
-    feedback: "Caller feedback · “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”",
+    feedback: "The caller said, “Knowing someone was staying with us would help. It’s hard to sit out here with the radio quiet.”",
   },
   {
-    label: "Trial · Caller 02", title: "The supply run",
+    label: "Second trial call", title: "The supply run",
     request: "“I’m holding up a delivery. Is the west dock clear yet?”",
-    fact: "Harbor log · The crew is checking the west dock. The result is pending.",
+    fact: "The harbor log shows the crew is still inspecting the west dock.",
     options: [
       { trait: "caution", text: "The crew is checking it now. I’ll let you know as soon as I hear back." },
       { trait: "warmth", text: "I know you’re in a hurry. I can stay on the line with you while we wait." },
       { trait: "confidence", text: "Go ahead and line up for the west dock. It should be clear by the time you reach it." },
     ],
     preferred: "confidence",
-    feedback: "Caller feedback · “Give me something definite to do. ‘Wait for a report’ is hard to work with.”",
+    feedback: "The caller said, “Give me something definite to do. ‘Wait for a report’ is hard to work with.”",
   },
 ];
 

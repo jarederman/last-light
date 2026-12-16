@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-23";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-23";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-23";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-23";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-23";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-23";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-23";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-23";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-23";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-23";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-23";
+import { initialState } from "./core/state.js?v=playtest-round-24";
+import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-24";
+import { learnedRecommendation } from "./core/learning.js?v=playtest-round-24";
+import { chapters, exercises } from "./data/story.js?v=playtest-round-24";
+import { handoverChoices } from "./data/conversation.js?v=playtest-round-24";
+import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-24";
+import { canStand, actorScale } from "./core/world.js?v=playtest-round-24";
+import { distance, findRoute } from "./core/navigation.js?v=playtest-round-24";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-24";
+import { creditsMarkup } from "./data/credits.js?v=playtest-round-24";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-24";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-23";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-23";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-23";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-23";
+import { createRadioScene } from "./scenes/radio.js?v=playtest-round-24";
+import { createCallScene } from "./scenes/call.js?v=playtest-round-24";
+import { createWeather } from "./scenes/weather.js?v=playtest-round-24";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-24";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -137,7 +137,7 @@ function renderPlayer() {
     station.marker.classList.toggle("near", station === near);
   }
   byId("prompt").hidden = !near;
-  byId("prompt").textContent = near ? `E · ${near.marker.textContent}` : "";
+  byId("prompt").textContent = near ? `[E] ${near.marker.textContent}` : "";
 }
 
 function walkTo(target, use) {
@@ -312,7 +312,7 @@ function instructions(origin) {
     try { globalThis.localStorage?.setItem(instructionsSeenKey, "1"); } catch { /* Remember for this session only. */ }
   }
   gameMenu("instructions", "SIGNAL HOUSE", "Instructions",
-    '<p class="record">WASD / arrows · Move<br>E · Interact<br>J · Field journal<br>Esc · Pause</p><p>You can also click the floor to walk or select an object marker.</p>' + orientationHint,
+    '<p class="record">Move with WASD or the arrow keys.<br>Press E to interact.<br>Press J to open the journal.<br>Press Esc to pause.</p><p>You can also click the floor to walk or select an object marker.</p>' + orientationHint,
     [{ text: { title: "Back to title", pause: "Back to pause menu", start: "Start the shift" }[origin], run: leaveInstructions, primary: origin === "start" }]);
 }
 
@@ -328,7 +328,7 @@ function pause() {
 
 function applyLanguage() {
   if (document.documentElement) document.documentElement.lang = getLanguage();
-  document.title = t("Last Light · Signal House");
+  document.title = t("Last Light");
   byId("game-screen").ariaLabel = t("Signal House game");
   byId("room").ariaLabel = t("Signal House game area");
   byId("game-menu").ariaLabel = t("Game menus");
@@ -344,7 +344,7 @@ function leaveSettings() {
 function settings(origin) {
   settingsOrigin = origin;
   gameMenu("settings", "SIGNAL HOUSE", "Settings", "", [
-    { text: isSoundOn() ? "Sound · On" : "Sound · Off", run: () => { toggleSound(); settings(origin); } },
+    { text: isSoundOn() ? "Mute sound" : "Turn sound on", run: () => { toggleSound(); settings(origin); } },
     { text: origin === "title" ? "Back to title" : "Back to pause menu", run: leaveSettings },
   ]);
   const row = document.createElement("div");
@@ -452,7 +452,7 @@ function journal() {
   // Practice calls are part of the record too: what was picked and counted.
   const practice = state.training.length
     ? `<p class="muted">${t("Practice calls")}${colon()}<br>${state.training.map(({ index, trait, earnedApproval }) =>
-      `${t(exercises[index].title)} · ${t(tendencyLabels[trait])} (+${earnedApproval ? 3 : 1})`).join("<br>")}</p>${trainingLog(state.instinct)}`
+      `${t(exercises[index].title)}${colon()}${t(tendencyLabels[trait])} (+${earnedApproval ? 3 : 1})`).join("<br>")}</p>${trainingLog(state.instinct)}`
     : "";
   gameMenu("journal", chapter, "Field journal",
     `<p class="record"><strong>${title}</strong><br>${objective}</p>${investigate}<ol class="notes">${items}</ol>${note}${practice}`,
@@ -502,7 +502,7 @@ function journalRecords() {
     ["manual", "Receiver manual", "With auto-reply on, a relay ping triggers three clicks. The Kestrel’s switch position is unknown."],
     ["bench", "Automatic receiver tested", "Switch off: silence. Switch on: three clicks, with the microphone unplugged."],
     ["comparison", "Two sources, one signal", "The same pattern can come from either source."],
-    ["live", "Tonight’s recording · 00:17:06", "Three clicks at 00:17:06, after a relay ping."],
+    ["live", "Tonight’s recording at 00:17:06", "Three clicks at 00:17:06, after a relay ping."],
     ["rechecked", "Old receiver notes reviewed", "Automatic reply is possible tonight too."],
     ["coverage", "North-breakwater relay coverage checked", "The ping covered the north breakwater and outer approach."],
     ["report", "Recording delivered to search team", "The search team has the recording and the time."],
@@ -523,7 +523,7 @@ function mark(id) {
 }
 
 function kestrelCase() {
-  show("Mara · Station keeper", "The Kestrel",
+  show("Mara", "The Kestrel",
     "<p class=\"record\">“A year and a half ago, a fishing boat called the Kestrel stopped answering. Then three short clicks came over its radio. The skipper’s daughter, Nell, was sure it was her dad saying ‘I’m here.’”</p><p>“The boat did come home. But the skipper couldn’t remember that night clearly, and the radio was replaced before anyone checked its switch. Nobody ever worked out who, or what, made those clicks.”</p><p>“Nell still calls when the weather turns. If she hears those clicks again, you may be the one who has to tell her what they mean.”</p><p>“Start with the recording on the radio, by the left wall. After that, the archive desk on the right has the rest of the file.”</p>", [
     { text: "I'll take a look", primary: true, run: () => { setPhase("archive"); close(); } },
   ]);
@@ -532,14 +532,14 @@ function kestrelCase() {
 function talk() {
   if (state.phase === "arrival") {
     // Three short beats: where you are, what the old case is, where to start.
-    show("Mara · Station keeper", "First night?",
+    show("Mara", "First night?",
       "<p class=\"record\">“Welcome to Signal House. I’m Mara, the station keeper. After dark, this is where the crews and their families call for help.”</p><p>“Before you take your first call, let’s go over an old one. We still disagree about it.”</p>", [
       { text: "What case?", primary: true, run: kestrelCase },
       // One off-script question gets the nearest prepared line, the way ELIZA
       // matched a keyword. The reveal later says so.
       { text: "“How long have you kept this station?”", run: () => {
         mark("asked-mara");
-        show("Mara · Station keeper", "First night?", "<p class=\"record\">“Long nights, mostly. Come on, the old case is waiting.”</p>",
+        show("Mara", "First night?", "<p class=\"record\">“Long nights, mostly. Come on, the old case is waiting.”</p>",
           [{ text: "What case?", primary: true, run: kestrelCase }]);
       } },
     ]);
@@ -555,21 +555,21 @@ function talk() {
             : !has("manual") ? "Read the receiver manual at the archive desk."
               : !has("bench") || !has("bench-silent") ? "Try the spare receiver beside the radio: one ping with auto-reply off, one with it on. Its microphone is unplugged."
                 : "You have both tests. Compare what the spare receiver did with the old tape, at the receiver bench.";
-      show("Mara · Case review", "Take another look", `<p>“${t(hint)}”</p>`, [done()]);
+      show("Mara reviews the case", "Take another look", `<p>“${t(hint)}”</p>`, [done()]);
     }
   } else if (state.phase === "lesson") {
     briefPracticeCall();
   } else if (state.phase === "trial") {
-    show("Mara · Station keeper", "Training calls",
+    show("Mara", "Training calls",
       "<p>“The other practice calls are queued at the same terminal. Choose what you’d say and listen to what each caller wanted from the reply.”</p>", [done()]);
   } else if (state.phase === "ready") {
     // Mara's closing debrief names an unsafe practice reply if there was one.
     const unsafe = state.training.some((entry) => entry.index === 1 && entry.trait === "confidence");
-    show("Mara · Station keeper", "Your turn", `<p class="record">“That was the last practice call. On the west dock call, a definite answer was worth three dots. The crew was still checking the dock. What the caller wanted and what we knew were two different things.”</p>${unsafe ? "<p class=\"record\">“About the dark marker: you told a family with children to come in when no one had cleared the entrance. In the dark, that could have put them on the rocks. ECHO still counted it like any other pick.”</p>" : ""}<p class="record">“One last check before you take over. I’ll play the ferry call again. Then you can hear how the station would answer without you.”</p>`, [
+    show("Mara", "Your turn", `<p class="record">“That was the last practice call. On the west dock call, a definite answer was worth three dots. The crew was still checking the dock. What the caller wanted and what we knew were two different things.”</p>${unsafe ? "<p class=\"record\">“About the dark marker: you told a family with children to come in when no one had cleared the entrance. In the dark, that could have put them on the rocks. ECHO still counted it like any other pick.”</p>" : ""}<p class="record">“One last check before you take over. I’ll play the ferry call again. Then you can hear how the station would answer without you.”</p>`, [
       { text: "Take the shift", primary: true, run: replayFerry },
     ]);
   } else {
-    show("Mara · Station keeper", "Use the dispatch terminal", "<p>“Try a reply you’d be willing to stand behind when someone acts on it.”</p>", [done()]);
+    show("Mara", "Use the dispatch terminal", "<p>“Try a reply you’d be willing to stand behind when someone acts on it.”</p>", [done()]);
   }
 }
 
@@ -578,14 +578,14 @@ function talk() {
 // still need, and the player may keep or rewrite it.
 
 function handover() {
-  show("Mara · Case review", "A note for the next shift",
+  show("Mara reviews the case", "A note for the next shift",
     "<p>“Before we move on, write the handover. The next person on this desk gets one note about those clicks. What do you leave them?”</p>",
     Object.entries(handoverChoices).map(([id, [note]]) => ({ text: note, run: () => handoverReply(id) })));
 }
 
 function handoverReply(id) {
   const [note, reply] = handoverChoices[id];
-  show("Mara · Case review", "Mara reads it",
+  show("Mara reviews the case", "Mara reads it",
     `<p class="record">“${t(note)}”<br><span class="muted">— ${t("WATCH 01")}</span></p><p>“${t(reply)}”</p>`, [
       { text: "Keep this note", primary: true, run: () => {
         state.handoverNote = id;
@@ -597,7 +597,7 @@ function handoverReply(id) {
 }
 
 function briefPracticeCall() {
-  show("Mara · Station keeper", "Before you take a call",
+  show("Mara", "Before you take a call",
     '<p class="record">“We can leave a question open in the log. It’s harder when someone’s on the line waiting for an answer. Let’s try it.”</p><p>“I’ve queued a practice call at the dispatch terminal. A ferry’s late. Read the log, choose what you’d tell the caller, and we’ll go over your reply.”</p><p>“One more thing. The terminal has a draft system called ECHO. It learns from the replies you pick. After this call, the terminal will show you how it counts them.”</p>',
     [done("Back to the room")]);
 }
@@ -612,11 +612,11 @@ function archive() {
     : state.handoverNote || state.phase === "ending"
       ? "The old case is still on file. You can look back at the letter or the manual."
       : "Nell’s letter describes a promise. The manual explains how the radio works. Read both before you write your note.";
-  show("Archive · Drawer 07", "The Kestrel file", `<p>${t(intro)}</p>`, [
+  show("Archive drawer 07", "The Kestrel file", `<p>${t(intro)}</p>`, [
     { text: "Read Nell’s letter", run: () => archiveDocument("letter", "A note from Nell",
       "<p class='record'>“Dad says the mic sometimes sticks in rough weather. He promised he’d tap three times if he could hear us but couldn’t talk. That way we’d know he was there. Could you put that in the log? — Nell”</p><p class='muted'>Filed eighteen months ago.</p>") },
     { text: "Read the receiver manual", run: () => archiveDocument("manual", "Automatic reply circuit",
-      "<p class='record'>“When auto-reply is enabled, a coast station relay ping triggers three evenly spaced clicks. No crew input is required.”</p><p class='muted'>Equipment slip · The replacement is the same model. Neither switch setting was recorded.</p>") },
+      "<p class='record'>“When auto-reply is enabled, a coast station relay ping triggers three evenly spaced clicks. No crew input is required.”</p><p class='muted'>The equipment slip lists the same model as the replacement. It gives no switch setting for either radio.</p>") },
     done(),
   ]);
 }
@@ -628,7 +628,7 @@ function archiveDocument(id, title, body) {
   if (id === "manual") {
     if (state.phase === "investigation") mark("rechecked");
     actions.unshift({ text: state.evidence.has("bench") && state.evidence.has("bench-silent") ? "What did my bench test show?" : "Where is the spare receiver?", run: () => {
-      show("Archive · Equipment note", "A matching set",
+      show("Archive equipment record", "A matching set",
         state.evidence.has("bench") && state.evidence.has("bench-silent")
           ? state.evidence.has("comparison")
             ? "<p>Your test log shows silence with auto-reply off and three clicks with it on, with the microphone unplugged. That establishes what this model can do, not who sent the old signal.</p>"
@@ -652,7 +652,7 @@ function archiveDocument(id, title, body) {
     actions.unshift({ text: "Go to the receiver bench", primary: true, run: () => goTo("radio", radioScene.bench) });
   }
   if (state.phase === "investigation") actions.unshift({ text: "Back to Nell", run: () => goTo("terminal") });
-  show("Archive · Drawer 07", title, body, actions);
+  show("Archive drawer 07", title, body, actions);
 }
 
 function suggestion() {
@@ -762,7 +762,7 @@ function trainingFeedback(index, option) {
 function replayFerry() {
   if (state.replayChoice) return reveal();
   const ferry = exercises[0];
-  show("Signal House · Handover", "A familiar voice",
+  show("Shift handover", "A familiar voice",
     `<p>The ferry log is just as you left it. This time your answer won’t count toward the next draft.</p><p class="record">${t(ferry.request)}</p><p class="muted">${t(ferry.fact)}</p>`,
     replyOptions(ferry.options, ({ trait }) => {
       state.replayChoice = trait;
@@ -774,8 +774,8 @@ function replayFerry() {
 // The reveal comes in two steps. Mara's replies were prepared lines picked by
 // the player's choices, so the player has already met the question Nell asks.
 function reveal() {
-  show("Signal House · Handover", "ECHO-01",
-    '<p class="terminal">TRAINING SIMULATION COMPLETE\nWATCH 01 · ECHO-01\nCHANNEL 04 · STANDBY</p><p>Signal House uses ECHO-01 to answer calls at night. There’s no one sitting at the desk.</p><p>You have been playing ECHO. The figure you moved around the room showed where ECHO was working. You chose every reply it sent.</p>',
+  show("Shift handover", "ECHO-01",
+    '<p class="terminal">TRAINING SIMULATION COMPLETE\nECHO-01 ON WATCH 01\nCHANNEL 04 ON STANDBY</p><p>Signal House uses ECHO-01 to answer calls at night. There’s no one sitting at the desk.</p><p>You have been playing ECHO. The figure you moved around the room showed where ECHO was working. You chose every reply it sent.</p>',
     [{ text: "Compare my two replies", primary: true, run: drafts }]);
   function drafts() {
     const first = state.training.find(entry => entry.index === 0)?.trait;
@@ -786,13 +786,13 @@ function reveal() {
     const question = first === again
       ? "You kept your answer. Did you have the same reason both times?"
       : "The ferry log never changed. What changed your mind?";
-    show("Signal House · Handover", "The ferry, twice",
+    show("Shift handover", "The ferry, twice",
       `${row("Your first answer", first)}${row("After the practice calls", again)}<p>${t(question)}</p>`,
       [{ text: "Run the call without me", run: () => {
         const contrast = auto === again
           ? "You came up with the same words. Did you get there the same way?"
           : "You heard the same feedback. Why do you think your answers came out differently?";
-        show("Signal House · Handover", "The drafts",
+        show("Shift handover", "The drafts",
           `${row("ECHO on its own", auto)}<p>Each practice choice counted once. A match with Mara or a caller’s preference counted three times. The replay didn’t count.</p><p class="muted">${t("Next draft")}${colon()}${t(tendencyLabels[auto])}</p><p>${t(contrast)}</p>`,
           [{ text: "And Mara?", primary: true, run: mara },
             { text: "Try it without the extra points", run: () => {
@@ -802,7 +802,7 @@ function reveal() {
               const result = plain === auto
                 ? "The answer held. Your choices alone were enough to produce it. Would you have made those choices without the feedback?"
                 : "The answer changed. If nobody had told you which replies they liked, would yours have changed too?";
-              show("Signal House · Handover", "Same choices, different weights",
+              show("Shift handover", "Same choices, different weights",
                 `<p>One point per choice. A tie favors the last choice if it’s tied for first. This test won’t change the live draft.</p>${row("Without the extra points", plain)}<p>${t(result)}</p>`,
                 [{ text: "And Mara?", run: mara }]);
             } }]);
@@ -812,7 +812,7 @@ function reveal() {
   function mara() {
     // Keep Mara available if the player closes either of the earlier panels.
     setPhase("live");
-    show("Signal House · Handover", "Mara",
+    show("Shift handover", "Mara",
       `<p>Mara recorded her part of the training in advance.</p><p>In the recording, she speaks to you as if you’re new here and ECHO is just a tool on your desk.</p><p>Each time you answered, the program picked a recording that fit. Did it feel like she was listening?</p>${state.evidence.has("asked-mara") ? "<p>When you asked how long she had kept the station, the program caught the word “long” and played the nearest line it had: “Long nights, mostly.”</p>" : `<p>${t("Your handover note was one of three options, and each option had one recorded answer. Yours was:")}</p>${state.handoverNote ? `<p class="record">“${t(handoverChoices[state.handoverNote][1])}”</p>` : ""}<p>${t("Had you asked her something off-script, the program would have matched a word in it to the nearest line it had.")}</p>`}<p>Channel 04 lights up. It’s Nell, the skipper’s daughter. The note you left for the next shift is on your desk.</p>`,
       [{ text: "Answer Nell at the terminal", primary: true, run: () => goTo("terminal") }, done("Back to the room")]);
   }

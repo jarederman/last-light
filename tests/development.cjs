@@ -30,6 +30,8 @@ const root = path.resolve(__dirname, '..');
   const valid = snap(fixture('full').state);
   const legacy = snap(fixture('full').state);
   delete legacy.state.firstDraft;
+  legacy.state.finalReply.suggestion.basis = 'Caller feedback \u00b7 “Earlier words”';
+  assert.equal(validateSnapshot(legacy).state.finalReply.suggestion.basis, 'The caller said, “Earlier words”');
   assert.equal(validateSnapshot(legacy).state.firstDraft, 'skipped');
   const fresh = snap(fixture('arrival').state);
   delete fresh.state.firstDraft;

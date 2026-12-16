@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-23";
-import { t, translateHtml } from "../i18n/index.js?v=playtest-round-23";
+import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-24";
+import { t, translateHtml } from "../i18n/index.js?v=playtest-round-24";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -16,7 +16,7 @@ function surfaceFor(label) {
   if (label.startsWith("Mara")) return "dialogue";
   if (label.startsWith("Radio")) return "radio";
   if (label.startsWith("Archive")) return "archive";
-  if (label.startsWith("Live terminal") || label.startsWith("Dispatch") || label.startsWith("Signal House · Handover")) return "terminal";
+  if (["Live call on channel 04", "Rescue board", "Draft reply", "Unsent reply"].includes(label) || label.startsWith("Dispatch") || label.startsWith("Shift handover")) return "terminal";
   if (label.startsWith("Chapter complete")) return "terminal";
   if (label.startsWith("After the line")) return "archive";
   return "wood";
