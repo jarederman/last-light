@@ -353,6 +353,7 @@ export const zhCN = {
   "Back to pause menu": "返回暂停菜单",
   "Start the shift": "开始值班",
   "More below": "下方还有内容",
+  "A final project by Weifeng Jiang for Minds and Machines": "Weifeng Jiang 的《Minds and Machines》期末项目",
   "The harbor is quiet. Your first night shift is about to begin.": "港口静了下来。你的第一个夜班就要开始了。",
   "You can also click the floor to walk or select an object marker.": "也可以点击地面行走，或点击物体上的标记前往互动。",
   "For a larger view, turn your phone sideways.": "将手机横过来，可以获得更大的游戏画面。",

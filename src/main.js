@@ -279,7 +279,7 @@ function gameMenu(kind, label, title, body, actions) {
 function titleScreen() {
   const saved = loadSave();
   gameMenu("title", "SIGNAL HOUSE", "Last Light",
-    '<p>The harbor is quiet. Your first night shift is about to begin.</p>',
+    '<p>The harbor is quiet. Your first night shift is about to begin.</p><p class="muted">A final project by Weifeng Jiang for Minds and Machines</p>',
     [...(saved ? [{ text: "Continue shift", run: () => continueShift(saved), primary: true }] : []),
       { text: saved ? "Start a new shift" : "Begin night shift", run: () => { clearSave(); reset(); beginShift(); }, primary: !saved },
       { text: "Instructions", run: () => instructions("title") },
