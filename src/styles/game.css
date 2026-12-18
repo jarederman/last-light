@@ -478,62 +478,56 @@ dialog[data-menu="sources"] h3 { margin:1em 0 .25em; color:var(--amber) }
 dialog details { margin-top:1em; border-top:1px solid #9ab7aa44; padding:.7em 0 }
 dialog summary { cursor:pointer; color:var(--aqua); font-weight:600 }
 dialog details[open] summary { margin-bottom:12px }
-dialog[data-surface="finale"] {
+
+/* Move the room as one layer so the rain stays aligned with the windows. */
+body:has(dialog[open][data-surface="curtain"]) .game-screen { background:#060b10; overflow:hidden }
+body:has(dialog[open][data-surface="curtain"]) :is(.sprite,.objects,.prompt,.next-step,.touch-menu,.orientation-tip) { display:none }
+body:has(dialog[open][data-surface="curtain"]) .room {
+  transform:scale(1.2); transform-origin:50% 16%;
+  transition:transform 1.6s ease, transform-origin 1.6s ease, filter 2.3s ease;
+}
+body:has(dialog[open][data-shot="tape"][data-surface="curtain"]) .room { transform:scale(2.35); transform-origin:10% 45% }
+body:has(dialog[open][data-shot="log"][data-surface="curtain"]) .room { transform:scale(2.35); transform-origin:100% 51% }
+body:has(dialog[open][data-shot="end"][data-surface="curtain"]) .room { transform:scale(1); filter:brightness(.34) saturate(.55) }
+body:has(dialog[open][data-shot="tape"][data-surface="curtain"]) .lamp-signal { left:22.7%; top:39%; animation:taps 1.55s steps(1) both; z-index:365 }
+@keyframes taps {
+  0%,26%,52% { opacity:1; box-shadow:0 0 10px 4px #ffca68; background:#ffe8b3 }
+  12%,38%,64%,100% { opacity:.18 }
+}
+dialog[data-surface="curtain"] {
   inset:0; margin:0; width:100%; max-width:none; height:100dvh; max-height:none;
-  overflow:auto; border:0; background:linear-gradient(105deg,#09151cee,#0d2229ea 57%,#241e1bd9),
-    url("../../assets/scenes/station-night.webp") center / cover fixed;
+  border:none; box-shadow:none; overflow:auto; color:#fff1d6;
+  background:linear-gradient(#04090e 0 5%,transparent 22% 40%,#04090ec9 65%,#04090e 95%);
 }
-dialog[data-surface="finale"]::backdrop { background:#0a141a }
-dialog[data-surface="finale"] .panel {
-  box-sizing:border-box; margin:auto; width:min(1060px,100%); min-height:100%;
-  padding:clamp(24px,6vh,78px) clamp(20px,5vw,70px);
-  display:flex; flex-direction:column; justify-content:center;
+dialog[data-surface="curtain"]::backdrop { background:transparent }
+dialog[data-surface="curtain"] :is(.close,.more-cue), dialog[data-surface="curtain"] .panel::after { display:none }
+dialog[data-surface="curtain"] .panel {
+  display:flex; flex-direction:column; justify-content:flex-end; margin:auto;
+  min-height:100%; width:min(880px,90%); padding:5vh 0 7vh; text-shadow:0 2px 6px #000;
 }
-dialog[data-surface="finale"] .panel::after, dialog[data-surface="finale"] .close,
-dialog[data-surface="finale"] .more-cue { display:none }
-dialog[data-surface="finale"] .eyebrow { color:var(--aqua); font:600 13px var(--ui-mono); text-transform:uppercase }
-dialog[data-surface="finale"] h2 { font-size:clamp(38px,5.2vw,68px); letter-spacing:-.025em }
-dialog[data-surface="finale"] #panel-body {
-  margin:22px 0; padding-top:22px; border-top:1px solid #e8d1ab55;
-  display:grid; grid-template-columns:1.14fr 1fr; gap:24px clamp(26px,5vw,72px);
+dialog[data-surface="curtain"] #panel-title { font:500 clamp(15px,2vh,20px) var(--ui-mono); color:#ffc67f; letter-spacing:.09em }
+dialog[data-surface="curtain"] #panel-body { margin:12px 0 18px; font:clamp(21px,3.2vh,32px)/1.42 var(--ui-serif); text-wrap:pretty }
+dialog[data-surface="curtain"] .actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+dialog[data-surface="curtain"] .action { background:none; border:none; padding:9px 4px; color:#ffdb9f; font:16px/1.4 var(--ui-sans) }
+dialog[data-surface="curtain"] .action::before { content:"▸"; display:inline-block; width:1.2em; color:#ffbc64 }
+dialog[data-surface="curtain"] .action:is(:hover,:focus-visible) { color:white; text-shadow:0 0 10px #ffb85b80; outline:none }
+dialog[data-surface="curtain"] .action:is(:hover,:focus-visible)::before { transform:translateX(4px) }
+dialog[data-menu="closing"] .action:last-child { position:fixed; right:3vw; top:1vh; font-size:13px; color:#ccc7bc; text-shadow:0 1px 4px black }
+dialog[data-menu="closing"] .action:last-child:not(:focus-visible,:hover)::before { visibility:hidden }
+dialog[data-menu="end"] .panel { justify-content:center; align-items:center; text-align:center; animation:lights-out 2.7s ease both }
+dialog[data-menu="end"] #panel-label { display:block; margin:0 0 3vh; color:#ecc78f; letter-spacing:.38em; text-transform:uppercase }
+dialog[data-menu="end"] #panel-title { font:normal clamp(49px,10vmin,108px)/1 var(--ui-serif); letter-spacing:.025em; color:#fff1d6 }
+dialog[data-menu="end"] #panel-body { font-style:italic; margin:2vh 0 7vh; color:#d6e0d7 }
+dialog[data-menu="end"] .actions { flex-direction:column; gap:0 }
+dialog[data-menu="end"] .action:not(:hover,:focus-visible)::before { visibility:hidden }
+dialog[data-menu="end"] .action { padding-right:1.2em }
+@keyframes lights-out { 0%,25% { opacity:0 } 100% { opacity:1 } }
+@media (max-height:520px) {
+  dialog[data-surface="curtain"] .panel { padding:40px 0 4vh }
+  dialog[data-surface="curtain"] #panel-body { font-size:19px; margin:6px 0 }
+  dialog[data-surface="curtain"] { background:linear-gradient(#04090e,transparent 25%,#04090ee8 67%) }
 }
-.final-story h3 { margin:0 0 .6em; color:var(--amber); font:normal 26px/1.2 var(--ui-serif) }
-.final-story p { line-height:1.5 }
-.final-question { color:#ffdfae; font:normal clamp(22px,2.1vw,32px)/1.32 var(--ui-serif); text-wrap:pretty }
-.final-thought .followup { color:var(--amber) }
-dialog[data-surface="finale"] footer { grid-column:1/-1; color:#c9cec6; font-size:14px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px }
-dialog[data-surface="finale"] footer b { font:normal 22px var(--ui-serif); color:#f4e9d4 }
-dialog[data-surface="finale"] .actions { grid-template-columns:repeat(3,minmax(0,1fr)) }
-dialog[data-surface="finale"] .action { text-align:center; min-height:44px; font-size:15px; line-height:1.3 }
-dialog[data-surface="finale"] .action:focus-visible { outline-offset:1px }
-.watch-fade {
-  position:fixed; inset:0; z-index:10; width:100%; height:100%; border:0; padding:20px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
-  background:linear-gradient(#06132166,#08151d96 40%,#061118f5),url("../../assets/scenes/station-night.webp") center / cover;
-  color:#fff2d7; text-shadow:0 3px 12px #000; font:16px var(--ui-mono);
-  animation:watch-end 4.2s ease both;
-}
-.watch-fade strong { font:normal clamp(38px,7vw,96px)/1.15 var(--ui-serif) }
-.watch-fade small { position:absolute; bottom:7vh; padding:10px 15px; border:1px solid #ffffff66; border-radius:4px }
-.pulses { display:flex; gap:15px }
-.pulses i { width:7px; height:7px; border-radius:50%; background:#ffd999; animation:watch-light 1s both }
-.pulses i:nth-child(2) { animation-delay:.28s }
-.pulses i:nth-child(3) { animation-delay:.56s }
-@keyframes watch-light { 0% {opacity:.1} 18% {opacity:1;box-shadow:0 0 18px 4px #ffbb54} 100% {opacity:.7} }
-@keyframes watch-end { 0%,72% {opacity:1} 100% {opacity:0} }
-@media(max-width:740px) {
-  dialog[data-surface="finale"] #panel-body { grid-template-columns:1fr; gap:18px }
-  dialog[data-surface="finale"] .actions { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  dialog[data-surface="finale"] .panel { padding-bottom:48px }
-}
-@media(prefers-reduced-motion:reduce) { .watch-fade { display:none } }
-dialog[data-surface="finale"] #panel-label { display:block; margin:0 0 7px }
-@media(min-width:741px) and (max-height:780px) {
-  dialog[data-surface="finale"] .panel { padding:18px 4vw }
-  dialog[data-surface="finale"] #panel-body { margin:12px 0; padding-top:12px; gap:14px 4vw }
-  dialog[data-surface="finale"] h2 { font-size:39px }
-  dialog[data-surface="finale"] .action { min-height:38px; padding:6px 8px; font-size:14px }
-  dialog[data-surface="finale"] .final-story p { font-size:14px; line-height:1.42 }
-  dialog[data-surface="finale"] .final-story p + p { margin-top:7px }
-  .final-story h3 { margin-bottom:8px; font-size:22px }
+@media (prefers-reduced-motion:reduce) {
+  body:has(dialog[open][data-surface="curtain"]) .room { transform:none !important; transition:none }
+  dialog[data-menu="end"] .panel, body:has(dialog[open][data-surface="curtain"]) .lamp-signal { animation:none }
 }

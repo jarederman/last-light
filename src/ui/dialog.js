@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=watch-25";
-import { t, translateHtml } from "../i18n/index.js?v=watch-25";
+import { stopSignal, playEffect } from "../audio/sound.js?v=watch-26";
+import { t, translateHtml } from "../i18n/index.js?v=watch-26";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -122,7 +122,11 @@ dialog.addEventListener("close", () => {
   (available ? opener : byId("room")).focus({ preventScroll: true });
 });
 dialog.addEventListener("cancel", (event) => {
-  if (dialog.dataset.menu === "title") event.preventDefault();
+  if (["title", "end"].includes(dialog.dataset.menu)) event.preventDefault();
+  if (dialog.dataset.menu === "closing") {
+    event.preventDefault();
+    currentPanel.actions[1].run();
+  }
   if (dialog.dataset.menu === "last-moment") {
     event.preventDefault();
     currentPanel.actions[0].run();

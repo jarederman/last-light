@@ -316,7 +316,7 @@ async function testGroundedReport() {
   assert.equal(title(), "The report arrived");
   assert.match(elements["panel-body"].innerHTML, /Okay, they’ve got the recording\. Did they say where they’re going to look\?/);
   assert.ok(!game.hasAction("Prepare a signal report"), "A receipt cannot be submitted twice");
-  action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift"); assert.equal(title(), "The words you leave behind");
+  action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); finishWatch(action); action("Review this shift"); assert.equal(title(), "The words you leave behind");
   assert.match(elements["panel-body"].innerHTML, /REPORT RECEIVED/);
   action("Back to the room");
   key("j"); assert.match(elements["panel-body"].innerHTML, /Recording delivered/);
@@ -335,7 +335,7 @@ async function testOptionalInvestigation() {
   action("keep the line open"); action("Send reply");
   assert.equal(title(), "Nell listens");
   assert.ok(!game.hasAction("Prepare a signal report"), "Cannot attach a recording that was not captured");
-  action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift");
+  action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); finishWatch(action); action("Review this shift");
   assert.match(elements["panel-body"].innerHTML, /NO SIGNAL REPORT SENT/);
 }
 
@@ -440,7 +440,7 @@ async function testBilingualShift() {
   assert.ok(elements["panel-body"].innerHTML.includes("尚未确认有船员操作"));
   action("Back to Nell"); action("Prepare a signal report"); action("Send recording and report");
   assert.equal(title(), "报告已收到");
-  action("Tell Nell the report arrived"); action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch"); action("Review this shift");
+  action("Tell Nell the report arrived"); action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); finishWatch(action); action("Review this shift");
   assert.equal(title(), "留下的话语");
   action("Back to the room"); key("j");
   assert.ok(elements["panel-body"].innerHTML.includes(t("Recording delivered to search team")));
@@ -514,7 +514,7 @@ async function testConsequences() {
         ? "Oh. I thought there was someone at the desk. If I call back, will it be you again?"
         : "Oh. I didn’t know. Does that change what you meant by ‘I’m here’? I asked you to stay, and you did.";
       assert.ok(body().includes(t(response)), "Nell only remembers a promise to stay if it was made");
-      action("End this watch"); action("Review this shift");
+      finishWatch(action); action("Review this shift");
       assert.equal(title(), t("The words you leave behind"));
       const summary = body();
       assert.ok(summary.includes(t(["silent", "available"].includes(route) ? "No answer about his safety was sent." : route === "full" ? "The team has the recording and timestamp. We still don’t know who sent the clicks." : "That sounds like your dad’s signal. I think he’s safe.")));
@@ -537,7 +537,7 @@ async function testReportSnapshot() {
   use("Live terminal"); action("Prepare a signal report"); action("Send recording and report"); action("Close");
   use("Archive"); action("Read the receiver"); action("Close");
   use("Radio"); action("Tonight’s relay log"); action("Close");
-  use("Live terminal"); action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); action("End this watch");
+  use("Live terminal"); action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m ECHO-01"); finishWatch(action);
   const ending = elements["panel-body"].innerHTML;
   assert.match(ending, /request the relay coverage log/);
   assert.doesNotMatch(ending, /north breakwater first/,
@@ -617,13 +617,13 @@ async function testProvenanceAndPublicNotes() {
       const presenceReaction = body();
       elements.dialog.close(); use("Live terminal");
       assert.equal(body(), presenceReaction, "A sent identity answer survives closing the final conversation");
-      action("End this watch");
+      finishWatch(action);
       assert.ok(body().includes(t("The team carries on with the search. They received no new information from your station tonight.")),
         "The ending itself shows the route's search consequence");
       assert.ok(body().includes(t(match
-        ? "Your first thought matched the draft. The callers’ reactions shaped that draft. How did they shape your answer?"
-        : keep ? "You set the draft aside. If Nell thinks ECHO understood her, does her idea of ECHO include you?"
-        : "You changed your mind and sent ECHO’s draft. Nell heard one voice. Whose judgment did she hear?")));
+        ? "The first reply you picked was the one ECHO drafted."
+        : keep ? "You sent your first reply and left ECHO’s draft unsent."
+        : "You replaced your first reply with ECHO’s draft.")));
       const end = body();
       action("What if Nell asks for quiet and news?");
       action("Interrupt for every search update");
@@ -761,7 +761,7 @@ async function testReportFirstAndQuietReplies() {
       const resumed = await startGame({ browserLanguage: language, storage });
       resumed.action("Continue shift"); resumed.use("Live terminal");
       assert.equal(resumed.elements["panel-body"].innerHTML, identityPrompt, "The quiet reply survives a reload");
-      resumed.action("I’m ECHO-01"); resumed.action("End this watch"); resumed.action("Review this shift");
+      resumed.action("I’m ECHO-01"); finishWatch(resumed.action); resumed.action("Review this shift");
       assert.ok(resumed.elements["panel-body"].innerHTML.includes(t(quietReply)), "The recap quotes the reply sent to Nell");
       assert.deepEqual([...resumed.locale.missingTranslations()], []);
     }
@@ -786,7 +786,7 @@ async function testReasonsAndReportAcknowledgment() {
     assert.ok(!elements["panel-body"].innerHTML.includes(t("Okay. Then I’m waiting for you to tell me he’s home. I’ll remember you said that.")));
     action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause"); action("I’m listening to you");
     assert.ok(elements["panel-body"].innerHTML.includes(t("You could’ve changed your mind when I asked about Dad. You didn’t. What would it take?")));
-    action("End this watch");
+    finishWatch(action);
     assert.equal(title(), t("End of watch"));
     const closingPrompt = elements["panel-body"].innerHTML;
     assert.ok(closingPrompt.includes(t("The harbor light sweeps across the water. Your shift ends with no further word from the Kestrel.")));
@@ -890,6 +890,14 @@ async function testDevelopmentRestoration() {
   assert.equal(after.snapshot.state.receiver.automatic, true);
 }
 
+function finishWatch(action) {
+  action("End this watch");
+  action("Play the tape");
+  action("Stop the tape");
+  action("Switch off the radio");
+  action("Open the logbook");
+}
+
 async function testEndingAndSources() {
   const values = new Map([["last-light.instructions-seen","1"]]);
   const storage = { getItem: k => values.get(k), setItem: (k,v) => values.set(k,v) };
@@ -908,14 +916,25 @@ async function testEndingAndSources() {
   answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause");
   action("I’m ECHO-01"); action("Say nothing");
   elements.dialog.querySelector(".close").emit("click");
-  assert.equal(elements.dialog.dataset.surface, "finale");
-  assert.ok(body().includes(t("The quiet she asked for")));
+  assert.equal(elements.dialog.dataset.surface, "curtain");
+  assert.equal(elements.dialog.dataset.shot, "line");
+  assert.match(body(), /明天再打来/);
   const resumed = await startGame({storage, browserLanguage:"zh-CN"});
   resumed.action("Continue shift");
-  assert.equal(resumed.title(), t("End of watch"));
   assert.equal(resumed.elements["panel-body"].innerHTML, body());
+  action("Play the tape");
+  assert.equal(elements.dialog.dataset.shot, "tape");
+  action("Stop the tape");
+  assert.equal(elements.dialog.dataset.shot, "log");
+  action("Switch off the radio");
+  assert.equal(elements.dialog.dataset.shot, "end");
+  assert.ok(body().includes(t("The quiet she asked for")));
+  resumed.action("Skip to the end");
+  assert.equal(resumed.elements["panel-body"].innerHTML, body());
+  resumed.action("Open the logbook");
   resumed.action("Review this shift"); resumed.action("Replay this ending");
-  assert.equal(resumed.title(), t("End of watch"));
+  assert.equal(resumed.elements.dialog.dataset.shot, "line");
+  resumed.action("Skip to the end");
   resumed.action("Return to title"); assert.equal(resumed.title(), "Last Light");
   assert.ok(!resumed.hasAction("Continue shift"));
   const mod = new vm.SourceTextModule(fs.readFileSync(path.join(root,"src/data/endings.js"),"utf8"));
@@ -1039,7 +1058,7 @@ async function testHandoverPriorityAndDraftFacts() {
   assert.match(elements["panel-body"].innerHTML, /The north breakwater\. Okay\. At least now I know where they’re looking/);
   action("Talk about staying on the line"); action("I’ll be here"); answerPing(game); action("I’ll wait for you to speak first");
   assert.match(elements["panel-body"].innerHTML, /I’m going to put the radio down for a bit/);
-  action("Skip the pause"); action("I’m listening to you"); action("End this watch");
+  action("Skip the pause"); action("I’m listening to you"); finishWatch(action);
   assert.match(elements["panel-body"].innerHTML, /north breakwater first/);
 }
 
@@ -1081,7 +1100,7 @@ async function testStoryContinuity() {
         const last = body();
         elements.dialog.close(); use("Live terminal");
         assert.equal(body(), last, "A sent last answer cannot be revised by reopening the terminal");
-        action("End this watch"); action("A second look");
+        finishWatch(action); action("A second look");
         assert.ok(body().includes(t("I’m listening to you. If you tell me I’ve got something wrong, I can change my answer.")));
         action("Imagine another call"); action("Look inside both stations"); action("What the rules show");
         assert.ok(body().includes(t("On the first call, Nell was back in thirty seconds. A would have interrupted after a minute. B would have kept waiting. You could tell that from their rules while both lines were still quiet.")));
@@ -1101,7 +1120,7 @@ async function testStoryContinuity() {
         }
         action("Keep the channel free"); answerPing(game, false); action("I’m ECHO-01"); action("Let the silence last");
         assert.ok(body().includes(t("For a moment, neither of you speaks. Then Nell says goodbye. The channel stays free in case she calls back.")));
-        action("End this watch");
+        finishWatch(action);
         assert.equal(body().includes(t("You offered to send the recording. Nell asked you to, but it never left the station.")), route === "unsent");
         action("Review this shift");
         assert.ok(body().includes(t("You left a moment of silence before saying goodbye.")));

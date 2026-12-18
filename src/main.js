@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=watch-25";
-import { validateSnapshot } from "./core/snapshot.js?v=watch-25";
-import { learnedRecommendation } from "./core/learning.js?v=watch-25";
-import { chapters, exercises } from "./data/story.js?v=watch-25";
-import { handoverChoices } from "./data/conversation.js?v=watch-25";
-import { interactionPoints, playerStart } from "./data/station.js?v=watch-25";
-import { canStand, actorScale } from "./core/world.js?v=watch-25";
-import { distance, findRoute } from "./core/navigation.js?v=watch-25";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=watch-25";
-import { creditsMarkup, sourcesMarkup } from "./data/credits.js?v=watch-25";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=watch-25";
+import { initialState } from "./core/state.js?v=watch-26";
+import { validateSnapshot } from "./core/snapshot.js?v=watch-26";
+import { learnedRecommendation } from "./core/learning.js?v=watch-26";
+import { chapters, exercises } from "./data/story.js?v=watch-26";
+import { handoverChoices } from "./data/conversation.js?v=watch-26";
+import { interactionPoints, playerStart } from "./data/station.js?v=watch-26";
+import { canStand, actorScale } from "./core/world.js?v=watch-26";
+import { distance, findRoute } from "./core/navigation.js?v=watch-26";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=watch-26";
+import { creditsMarkup, sourcesMarkup } from "./data/credits.js?v=watch-26";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=watch-26";
 
-import { createRadioScene } from "./scenes/radio.js?v=watch-25";
-import { createCallScene } from "./scenes/call.js?v=watch-25";
-import { createWeather } from "./scenes/weather.js?v=watch-25";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=watch-25";
+import { createRadioScene } from "./scenes/radio.js?v=watch-26";
+import { createCallScene } from "./scenes/call.js?v=watch-26";
+import { createWeather } from "./scenes/weather.js?v=watch-26";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=watch-26";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -82,7 +82,8 @@ function clearSave() {
 function continueShift(saved) {
   developmentAdapter().restore({ snapshot: { ...saved, panelOpen: false } });
   startAmbience();
-  if (state.phase === "ending" || state.closing?.reply) callScene.open();
+  if (state.phase === "ending") callScene.playEnding();
+  else if (state.closing?.reply) callScene.open();
 }
 dialog.addEventListener("close", () => saveProgress());
 globalThis.addEventListener?.("pagehide", () => saveProgress());

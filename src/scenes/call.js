@@ -1,11 +1,11 @@
-import { endings, endingFocus } from "../data/endings.js?v=watch-25";
-import { dialog, show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=watch-25";
-import { t, getLanguage } from "../i18n/index.js?v=watch-25";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=watch-25";
-import { reflectionMenu, tryRule } from "./reflection.js?v=watch-25";
-import { epilogue } from "../data/epilogue.js?v=watch-25";
-import { exercises } from "../data/story.js?v=watch-25";
-import { playEffect, playSignal, stopSignal, fadeWatch } from "../audio/sound.js?v=watch-25";
+import { endings, endingFocus } from "../data/endings.js?v=watch-26";
+import { byId, dialog, show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=watch-26";
+import { t, getLanguage } from "../i18n/index.js?v=watch-26";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=watch-26";
+import { reflectionMenu, tryRule } from "./reflection.js?v=watch-26";
+import { epilogue } from "../data/epilogue.js?v=watch-26";
+import { exercises } from "../data/story.js?v=watch-26";
+import { playEffect, playSignal, stopSignal, fadeWatch } from "../audio/sound.js?v=watch-26";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -477,96 +477,76 @@ export function createCallScene({ getState, setPhase, replyOptions, recommendati
     // Freeze delivery and consequences: post-chapter exploration is read-only.
     state.ending = { ...epilogue(state) };
     setPhase("ending");
-    fadeWatch();
-    reflectionScreen(true);
+    playEnding();
   }
 
-  function lastQuestion({ firstDraft, finalReply, stayed }) {
-    if (!finalReply && !stayed) return "You left the channel open for other calls. What did Nell learn about who was listening?";
-    if (!finalReply) return "Nell heard you say you were there. The station kept the line open. Who was there for her?";
-    const draft = finalReply.suggestion.trait;
-    if (firstDraft && firstDraft !== "skipped") {
-      if (firstDraft === draft && finalReply.trait !== draft) return "You chose the words. ECHO learned from your choices. When Nell asked who was listening, where did you draw the line between you and ECHO?";
-      if (firstDraft === draft && finalReply.suggestion.kind === "habit") return "The two replies matched. Would you have made the same choice before the practice calls?";
-      if (firstDraft === draft) return "Your first thought matched the draft. The callers’ reactions shaped that draft. How did they shape your answer?";
-      if (finalReply.trait === draft) return "You changed your mind and sent ECHO’s draft. Nell heard one voice. Whose judgment did she hear?";
-      if (finalReply.trait === firstDraft) return "You set the draft aside. If Nell thinks ECHO understood her, does her idea of ECHO include you?";
-      return "The first answer was yours. The suggestion came from practice. What made you choose a third reply?";
+  function shot(view) {
+    dialog.dataset.surface = "curtain";
+    dialog.dataset.shot = view;
+    dialog.dataset.menu = view === "end" ? "end" : "closing";
+    byId("panel-actions").children[0]?.focus({ preventScroll: true });
+  }
+
+  function playEnding() {
+    const state = getState();
+    const [, detail] = endings[endingFocus(state)];
+    const goodbye = !state.stayed ? "Nell doesn’t call back. Rain rattles against the window."
+      : state.closing.reply?.id === "system" ? "“ECHO? …If I call tomorrow, can I ask for you?”"
+      : "“Which channel do I call tomorrow if I want to talk to you?”";
+    function frame(view, speaker, line, action, next) {
+      show("Channel 04", speaker, `<p>${t(line)}</p>`, [
+        { text: action, run: next },
+        { text: "Skip to the end", run: endCard },
+      ], () => shot(view));
     }
-    return "You chose the words. ECHO learned from your choices. When Nell asked who was listening, where did you draw the line between you and ECHO?";
+    function tape() {
+      frame("tape", "00:17:06", "Three clicks. No voice.", "Stop the tape", log);
+      playSignal();
+    }
+    function log() {
+      stopSignal();
+      playEffect("switch");
+      frame("log", "The night log", detail, "Switch off the radio", endCard);
+    }
+    frame("line", state.stayed ? "Nell" : "Channel 04", goodbye, "Play the tape from 00:17:06", tape);
   }
 
-  // Keep the actual words from the call. Looking around after the ending
-  // must never change either the recorded suggestion or the outcome.
-  function reflectionScreen(animate = false) {
+  function endCard() {
+    stopSignal();
+    playEffect("switch");
+    fadeWatch();
+    const [name] = endings[endingFocus(getState())];
+    show("The end", "Last Light", `<p>${t(name)}</p>`, [
+      { text: "Open the logbook", run: reflectionScreen },
+      { text: "Return to title", run: returnToTitle },
+    ], () => shot("end"));
+  }
+
+  function draftNote({ firstDraft, finalReply }) {
+    if (!finalReply || !firstDraft || firstDraft === "skipped") return "";
+    const draft = finalReply.suggestion.trait;
+    if (firstDraft === draft) return "The first reply you picked was the one ECHO drafted.";
+    if (finalReply.trait === draft) return "You replaced your first reply with ECHO’s draft.";
+    if (finalReply.trait === firstDraft) return "You sent your first reply and left ECHO’s draft unsent.";
+    return "";
+  }
+
+  function reflectionScreen() {
     const state = getState();
     const { search, company, trust } = state.ending;
-    const [heading, question] = endings[endingFocus(state)];
-    const reply = state.finalReply;
-    const safe = value => t(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-    const suggestion = reply?.suggestion;
-    const draft = suggestion?.text
-      ? `<p><strong>ECHO’s suggestion</strong></p><p>“${safe(suggestion.text)}”</p>` : "";
-    const words = reply ? `<p><strong>What you sent</strong></p><p>“${safe(reply.text)}”</p>`
-      : "<p>No answer about his safety was sent.</p>";
-    const training = suggestion?.trait ? state.training.filter(x => x.trait === suggestion.trait) : [];
-    const source = training.length ? `<p class="muted">${safe(draftOrigin(suggestion))}</p>` : "";
-    show("Game complete", "End of watch",
-      `<div class="final-story">
-        <h3>${t(heading)}</h3>
-        <p class="muted">${t("The harbor light sweeps across the water. Your shift ends with no further word from the Kestrel.")}</p>
-        <p>${t(search)}</p><p>${t(trust)}</p><p>${t(company)}</p>
-      </div>
-      <div class="final-thought">
-        <p class="final-question">${t(question)}</p>
-        <details><summary>How did I get here?</summary>
-          ${draft}${source}${words}
-          <p class="followup">${t(lastQuestion(state))}</p>
-        </details>
-      </div>
-      <footer><b>Last Light</b><span>A game by Weifeng Jiang for Minds and Machines</span></footer>`, [
+    const note = draftNote(state);
+    show("The night log", "End of watch",
+      `<p>The harbor light sweeps across the water. Your shift ends with no further word from the Kestrel.</p>
+       <p>${t(search)}</p><p>${t(trust)}</p><p>${t(company)}</p>
+       ${note ? `<p class="muted">${t(note)}</p>` : ""}`, [
+        { text: "Back to the last scene", run: endCard },
         { text: "A second look", primary: true, run: () => reflectionMenu(reflectionScreen, "Back to the end of the watch", state.closing) },
         { text: "Review this shift", run: recap },
         { text: "What if Nell asks for quiet and news?", run: () => tryRule(reflectionScreen) },
         { text: "Replay from the beginning", run: restart },
         { text: "Return to title", run: returnToTitle },
         done("Back to the room"),
-      ], () => {
-        dialog.dataset.surface = "finale";
-        dialog.scrollTop = 0;
-        dialog.dataset.grid = "";
-        if (animate === true) closingTransition(state.stayed);
-      });
-  }
-
-  // A short, skippable fade. The underlying ending is already complete,
-  // so there is no delayed callback that could reopen it after a restart.
-  function closingTransition(stayed) {
-    if (!dialog.querySelector || !globalThis.matchMedia ||
-        globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const body = dialog.querySelector("#panel-body");
-    if (!body?.appendChild) return;
-    const curtain = document.createElement("button");
-    curtain.type = "button";
-    curtain.className = "watch-fade";
-    curtain.innerHTML = `<span>Last Light</span><strong>${t("End of watch")}</strong>
-      <span class="pulses" aria-hidden="true"><i></i><i></i><i></i></span>
-      <small>${t("Skip transition")}</small>`;
-    const dismiss = () => {
-      if (!curtain.isConnected) return;
-      const focused = document.activeElement === curtain;
-      if (stayed) stopSignal();
-      curtain.remove();
-      if (focused) dialog.querySelector("#panel-title").focus({preventScroll:true});
-    };
-    curtain.addEventListener("click", dismiss);
-    curtain.addEventListener("animationend", event => { if (event.target === curtain) dismiss(); });
-    curtain.addEventListener("keydown", event => {
-      if (event.key === "Escape" || event.key === "Tab") { event.preventDefault(); dismiss(); }
-    });
-    body.appendChild(curtain);
-    curtain.focus({preventScroll:true});
-    if (stayed) playSignal();
+      ]);
   }
 
   function recap() {
@@ -588,7 +568,7 @@ export function createCallScene({ getState, setPhase, replyOptions, recommendati
       ${state.reportSnapshot ? `<p>${t(state.reportSnapshot.sourceKnown ? "Attached note: automatic reply possible; crew input unconfirmed." : "Attached note: source unknown; no voice captured.")}</p>${state.reportSnapshot.rescueChecked ? `<p>${t("Rescue board checked before sending: crew status unconfirmed.")}</p>` : ""}` : ""}`,
       [done("Back to the room"),
         { text: "Back to the end of the watch", run: reflectionScreen },
-        { text: "Replay this ending", run: () => reflectionScreen(true) },
+        { text: "Replay this ending", run: playEnding },
         { text: "A second look", run: () => reflectionMenu(recap, "Back to your shift record", state.closing) },
         { text: "Replay from the beginning", run: restart },
         { text: "Return to title", run: returnToTitle },
@@ -610,5 +590,5 @@ export function createCallScene({ getState, setPhase, replyOptions, recommendati
     return `${lead}${space}${backing}${said ? `${space}“${said}”` : ""}`;
   }
 
-  return { open, recap };
+  return { open, recap, playEnding };
 }
