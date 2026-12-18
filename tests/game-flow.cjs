@@ -890,6 +890,52 @@ async function testDevelopmentRestoration() {
   assert.equal(after.snapshot.state.receiver.automatic, true);
 }
 
+async function testEndingAndSources() {
+  const values = new Map([["last-light.instructions-seen","1"]]);
+  const storage = { getItem: k => values.get(k), setItem: (k,v) => values.set(k,v) };
+  const game = await startGame({storage, browserLanguage:"zh-CN"});
+  const { action, elements, key, title, t, use } = game;
+  action("Credits"); action("Asset sources and credits");
+  const body = () => elements["panel-body"].innerHTML;
+  assert.doesNotMatch(body(), /github.com/);
+  assert.match(body(), /Pixabay/);
+  assert.match(body(), /<details>/);
+  key("Escape"); assert.equal(title(), t("Credits"));
+  key("Escape"); assert.equal(title(), "Last Light");
+  assert.deepEqual([...game.locale.missingTranslations()], []);
+  await train(game);
+  use("Live terminal"); action("Talk about staying on the line"); action("I’ll be here");
+  answerPing(game); action("I’ll wait for you to speak first"); action("Skip the pause");
+  action("I’m ECHO-01"); action("Say nothing");
+  elements.dialog.querySelector(".close").emit("click");
+  assert.equal(elements.dialog.dataset.surface, "finale");
+  assert.ok(body().includes(t("The quiet she asked for")));
+  const resumed = await startGame({storage, browserLanguage:"zh-CN"});
+  resumed.action("Continue shift");
+  assert.equal(resumed.title(), t("End of watch"));
+  assert.equal(resumed.elements["panel-body"].innerHTML, body());
+  resumed.action("Review this shift"); resumed.action("Replay this ending");
+  assert.equal(resumed.title(), t("End of watch"));
+  resumed.action("Return to title"); assert.equal(resumed.title(), "Last Light");
+  assert.ok(!resumed.hasAction("Continue shift"));
+  const mod = new vm.SourceTextModule(fs.readFileSync(path.join(root,"src/data/endings.js"),"utf8"));
+  await mod.link(() => {}); await mod.evaluate();
+  const {endings, endingFocus} = mod.namespace;
+  const base = {stayed:true, closing:{signal:{mode:"manual"}}};
+  const cases = {
+    unsent:{finalReply:{trait:"help"}}, corrected:{accountability:"corrected"}, insisted:{accountability:"insisted"},
+    avoided:{accountability:"avoided"}, north:{reportSent:true,reportSnapshot:{priority:true}},
+    report:{reportSent:true,reportSnapshot:{}}, circuit:{closing:{signal:{creditCircuit:true}}},
+    away:{stayed:false}, silent:{closing:{quietReplyId:"wait",last:"silent"}},
+    name:{closing:{reply:{id:"system"}}}, auto:{closing:{signal:{mode:"auto"}}}, key:{}
+  };
+  assert.equal(Object.keys(endings).length,Object.keys(cases).length);
+  for(const [id, changes] of Object.entries(cases)) {
+    assert.equal(endingFocus({...base,...changes}),id);
+    for(const message of endings[id]) assert.notEqual(t(message),message);
+  }
+}
+
 async function testFirstRunInstructions() {
   const preferences = new Map();
   const storage = { getItem: (key) => preferences.get(key), setItem: (key, value) => preferences.set(key, value) };
@@ -1066,6 +1112,7 @@ async function testStoryContinuity() {
 }
 
 (async () => {
+  await testEndingAndSources();
   await testFirstRunInstructions();
   await testStoryContinuity();
   await testSaveAndContinue();

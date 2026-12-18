@@ -1,19 +1,19 @@
-import { initialState } from "./core/state.js?v=playtest-round-24";
-import { validateSnapshot } from "./core/snapshot.js?v=playtest-round-24";
-import { learnedRecommendation } from "./core/learning.js?v=playtest-round-24";
-import { chapters, exercises } from "./data/story.js?v=playtest-round-24";
-import { handoverChoices } from "./data/conversation.js?v=playtest-round-24";
-import { interactionPoints, playerStart } from "./data/station.js?v=playtest-round-24";
-import { canStand, actorScale } from "./core/world.js?v=playtest-round-24";
-import { distance, findRoute } from "./core/navigation.js?v=playtest-round-24";
-import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=playtest-round-24";
-import { creditsMarkup } from "./data/credits.js?v=playtest-round-24";
-import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=playtest-round-24";
+import { initialState } from "./core/state.js?v=watch-25";
+import { validateSnapshot } from "./core/snapshot.js?v=watch-25";
+import { learnedRecommendation } from "./core/learning.js?v=watch-25";
+import { chapters, exercises } from "./data/story.js?v=watch-25";
+import { handoverChoices } from "./data/conversation.js?v=watch-25";
+import { interactionPoints, playerStart } from "./data/station.js?v=watch-25";
+import { canStand, actorScale } from "./core/world.js?v=watch-25";
+import { distance, findRoute } from "./core/navigation.js?v=watch-25";
+import { isSoundOn, toggleSound, startAmbience, stopAmbience, footstep, playEffect } from "./audio/sound.js?v=watch-25";
+import { creditsMarkup, sourcesMarkup } from "./data/credits.js?v=watch-25";
+import { byId, dialog, show, close, done, configureDialog, capturePanel } from "./ui/dialog.js?v=watch-25";
 
-import { createRadioScene } from "./scenes/radio.js?v=playtest-round-24";
-import { createCallScene } from "./scenes/call.js?v=playtest-round-24";
-import { createWeather } from "./scenes/weather.js?v=playtest-round-24";
-import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=playtest-round-24";
+import { createRadioScene } from "./scenes/radio.js?v=watch-25";
+import { createCallScene } from "./scenes/call.js?v=watch-25";
+import { createWeather } from "./scenes/weather.js?v=watch-25";
+import { t, getLanguage, setLanguage, languages } from "./i18n/index.js?v=watch-25";
 
 configureDialog(() => { stopWalking(); const hint = document.getElementById("next-step"); if (hint) hint.hidden = true; });
 
@@ -82,6 +82,7 @@ function clearSave() {
 function continueShift(saved) {
   developmentAdapter().restore({ snapshot: { ...saved, panelOpen: false } });
   startAmbience();
+  if (state.phase === "ending" || state.closing?.reply) callScene.open();
 }
 dialog.addEventListener("close", () => saveProgress());
 globalThis.addEventListener?.("pagehide", () => saveProgress());
@@ -240,6 +241,10 @@ document.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
   if (dialog.open) {
     if (dialog.dataset.menu === "title" && key === "escape") event.preventDefault();
+    if (dialog.dataset.menu === "sources" && key === "escape") {
+      event.preventDefault();
+      return credits();
+    }
     if (dialog.dataset.menu === "credits" && key === "escape") {
       event.preventDefault();
       titleScreen();
@@ -276,6 +281,18 @@ function gameMenu(kind, label, title, body, actions) {
   dialog.dataset.menu = kind;
 }
 
+function credits() {
+  gameMenu("credits", "LAST LIGHT", "Credits", creditsMarkup, [
+    { text: "Asset sources and credits", run: sources },
+    { text: "Back to title", run: titleScreen },
+  ]);
+}
+function sources() {
+  gameMenu("sources", "LAST LIGHT", "Asset sources and credits", sourcesMarkup, [
+    { text: "Back to credits", run: credits },
+  ]);
+}
+
 function titleScreen() {
   const saved = loadSave();
   gameMenu("title", "SIGNAL HOUSE", "Last Light",
@@ -284,7 +301,7 @@ function titleScreen() {
       { text: saved ? "Start a new shift" : "Begin night shift", run: () => { clearSave(); reset(); beginShift(); }, primary: !saved },
       { text: "Instructions", run: () => instructions("title") },
       { text: "Settings", run: () => settings("title") },
-      { text: "Credits", run: () => gameMenu("credits", "LAST LIGHT", "Credits", creditsMarkup, [{ text: "Back to title", run: titleScreen }]) }]);
+      { text: "Credits", run: credits }]);
 }
 
 const instructionsSeenKey = "last-light.instructions-seen";
@@ -462,6 +479,8 @@ function journal() {
 byId("pause-key").addEventListener("click", pause);
 byId("journal-key").addEventListener("click", journal);
 dialog.addEventListener("cancel", (event) => {
+  if (dialog.dataset.menu === "sources") { event.preventDefault(); return credits(); }
+  if (dialog.dataset.menu === "credits") { event.preventDefault(); return titleScreen(); }
   if (dialog.dataset.menu === "settings") {
     event.preventDefault();
     leaveSettings();

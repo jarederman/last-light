@@ -1,5 +1,5 @@
-import { stopSignal, playEffect } from "../audio/sound.js?v=playtest-round-24";
-import { t, translateHtml } from "../i18n/index.js?v=playtest-round-24";
+import { stopSignal, playEffect } from "../audio/sound.js?v=watch-25";
+import { t, translateHtml } from "../i18n/index.js?v=watch-25";
 
 export const byId = (id) => document.getElementById(id);
 export const dialog = byId("dialog");
@@ -123,6 +123,10 @@ dialog.addEventListener("close", () => {
 });
 dialog.addEventListener("cancel", (event) => {
   if (dialog.dataset.menu === "title") event.preventDefault();
+  if (dialog.dataset.menu === "last-moment") {
+    event.preventDefault();
+    currentPanel.actions[0].run();
+  }
 });
 
 let shownAt = 0;
@@ -178,5 +182,8 @@ export function show(label, title, body, actions, afterOpen) {
 
 export const close = () => dialog.close();
 export const done = (text = "Close") => ({ text, run: close });
-dialog.querySelector(".close").addEventListener("click", close);
+dialog.querySelector(".close").addEventListener("click", () => {
+  if (dialog.dataset.menu === "last-moment") currentPanel.actions[0].run();
+  else close();
+});
 

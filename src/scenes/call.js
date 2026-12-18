@@ -1,10 +1,11 @@
-import { show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=playtest-round-24";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-24";
-import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=playtest-round-24";
-import { reflectionMenu, tryRule } from "./reflection.js?v=playtest-round-24";
-import { epilogue } from "../data/epilogue.js?v=playtest-round-24";
-import { exercises } from "../data/story.js?v=playtest-round-24";
-import { playEffect, playSignal } from "../audio/sound.js?v=playtest-round-24";
+import { endings, endingFocus } from "../data/endings.js?v=watch-25";
+import { dialog, show, done, capturePanel, holdClicks } from "../ui/dialog.js?v=watch-25";
+import { t, getLanguage } from "../i18n/index.js?v=watch-25";
+import { assuranceReasons, correctionText, insistenceText, deferText, quietReplies, presenceReplies, presenceQuestion, handoverChoices } from "../data/conversation.js?v=watch-25";
+import { reflectionMenu, tryRule } from "./reflection.js?v=watch-25";
+import { epilogue } from "../data/epilogue.js?v=watch-25";
+import { exercises } from "../data/story.js?v=watch-25";
+import { playEffect, playSignal, stopSignal, fadeWatch } from "../audio/sound.js?v=watch-25";
 
 // Caller reactions and report delivery share one session state so closing a
 // panel never discards a sent reply or submits the same report twice.
@@ -14,10 +15,7 @@ export function createCallScene({ getState, setPhase, replyOptions, recommendati
   function open() {
     const state = getState();
     if (state.phase === "ending") {
-      show("Live call on channel 04", "Call ended",
-        `<p class="terminal">LAST CALL ENDED
-${state.reportSent ? "KESTREL SIGNAL REPORT RECEIVED" : "NO SIGNAL REPORT SENT"}
-WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done()]);
+      reflectionScreen();
     } else if (state.closing) {
       closingQuestion();
     } else if (state.phase === "live") {
@@ -469,7 +467,8 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
         : "You stay on the line. Through the rain, you hear a kettle whistle in Nell’s kitchen.";
     show("Live call on channel 04", "The open line",
       `${answered ? `<p class="record">“${t("…Okay.")}”</p>` : ""}<p>${t(scene)}</p>`,
-      [{ text: "End this watch", primary: true, run: () => finish(closing.stayed) }]);
+      [{ text: "End this watch", primary: true, run: () => finish(closing.stayed) }],
+      () => { dialog.dataset.menu = "last-moment"; });
   }
 
   function finish(stayed) {
@@ -478,29 +477,96 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
     // Freeze delivery and consequences: post-chapter exploration is read-only.
     state.ending = { ...epilogue(state) };
     setPhase("ending");
-    reflectionScreen();
+    fadeWatch();
+    reflectionScreen(true);
   }
 
-  function lastQuestion({ firstDraft, finalReply }) {
+  function lastQuestion({ firstDraft, finalReply, stayed }) {
+    if (!finalReply && !stayed) return "You left the channel open for other calls. What did Nell learn about who was listening?";
     if (!finalReply) return "Nell heard you say you were there. The station kept the line open. Who was there for her?";
     const draft = finalReply.suggestion.trait;
     if (firstDraft && firstDraft !== "skipped") {
+      if (firstDraft === draft && finalReply.trait !== draft) return "You chose the words. ECHO learned from your choices. When Nell asked who was listening, where did you draw the line between you and ECHO?";
+      if (firstDraft === draft && finalReply.suggestion.kind === "habit") return "The two replies matched. Would you have made the same choice before the practice calls?";
       if (firstDraft === draft) return "Your first thought matched the draft. The callers’ reactions shaped that draft. How did they shape your answer?";
       if (finalReply.trait === draft) return "You changed your mind and sent ECHO’s draft. Nell heard one voice. Whose judgment did she hear?";
       if (finalReply.trait === firstDraft) return "You set the draft aside. If Nell thinks ECHO understood her, does her idea of ECHO include you?";
+      return "The first answer was yours. The suggestion came from practice. What made you choose a third reply?";
     }
     return "You chose the words. ECHO learned from your choices. When Nell asked who was listening, where did you draw the line between you and ECHO?";
   }
 
-  function reflectionScreen() {
-    const { search, company, trust } = getState().ending;
-    show("Chapter complete", "End of watch",
-      `<p>${t("The harbor light sweeps across the water. Your shift ends with no further word from the Kestrel.")}</p><p>${t(search)}</p><p>${t(company)}</p><p>${t(trust)}</p><p class="muted">${t(lastQuestion(getState()))}</p>`, [
-        { text: "What if Nell asks for quiet and news?", primary: true, run: () => tryRule(reflectionScreen) },
-        { text: "A second look", run: () => reflectionMenu(reflectionScreen, "Back to the end of the watch", getState().closing) },
+  // Keep the actual words from the call. Looking around after the ending
+  // must never change either the recorded suggestion or the outcome.
+  function reflectionScreen(animate = false) {
+    const state = getState();
+    const { search, company, trust } = state.ending;
+    const [heading, question] = endings[endingFocus(state)];
+    const reply = state.finalReply;
+    const safe = value => t(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    const suggestion = reply?.suggestion;
+    const draft = suggestion?.text
+      ? `<p><strong>ECHO’s suggestion</strong></p><p>“${safe(suggestion.text)}”</p>` : "";
+    const words = reply ? `<p><strong>What you sent</strong></p><p>“${safe(reply.text)}”</p>`
+      : "<p>No answer about his safety was sent.</p>";
+    const training = suggestion?.trait ? state.training.filter(x => x.trait === suggestion.trait) : [];
+    const source = training.length ? `<p class="muted">${safe(draftOrigin(suggestion))}</p>` : "";
+    show("Game complete", "End of watch",
+      `<div class="final-story">
+        <h3>${t(heading)}</h3>
+        <p class="muted">${t("The harbor light sweeps across the water. Your shift ends with no further word from the Kestrel.")}</p>
+        <p>${t(search)}</p><p>${t(trust)}</p><p>${t(company)}</p>
+      </div>
+      <div class="final-thought">
+        <p class="final-question">${t(question)}</p>
+        <details><summary>How did I get here?</summary>
+          ${draft}${source}${words}
+          <p class="followup">${t(lastQuestion(state))}</p>
+        </details>
+      </div>
+      <footer><b>Last Light</b><span>A game by Weifeng Jiang for Minds and Machines</span></footer>`, [
+        { text: "A second look", primary: true, run: () => reflectionMenu(reflectionScreen, "Back to the end of the watch", state.closing) },
         { text: "Review this shift", run: recap },
+        { text: "What if Nell asks for quiet and news?", run: () => tryRule(reflectionScreen) },
+        { text: "Replay from the beginning", run: restart },
+        { text: "Return to title", run: returnToTitle },
         done("Back to the room"),
-      ]);
+      ], () => {
+        dialog.dataset.surface = "finale";
+        dialog.scrollTop = 0;
+        dialog.dataset.grid = "";
+        if (animate === true) closingTransition(state.stayed);
+      });
+  }
+
+  // A short, skippable fade. The underlying ending is already complete,
+  // so there is no delayed callback that could reopen it after a restart.
+  function closingTransition(stayed) {
+    if (!dialog.querySelector || !globalThis.matchMedia ||
+        globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const body = dialog.querySelector("#panel-body");
+    if (!body?.appendChild) return;
+    const curtain = document.createElement("button");
+    curtain.type = "button";
+    curtain.className = "watch-fade";
+    curtain.innerHTML = `<span>Last Light</span><strong>${t("End of watch")}</strong>
+      <span class="pulses" aria-hidden="true"><i></i><i></i><i></i></span>
+      <small>${t("Skip transition")}</small>`;
+    const dismiss = () => {
+      if (!curtain.isConnected) return;
+      const focused = document.activeElement === curtain;
+      if (stayed) stopSignal();
+      curtain.remove();
+      if (focused) dialog.querySelector("#panel-title").focus({preventScroll:true});
+    };
+    curtain.addEventListener("click", dismiss);
+    curtain.addEventListener("animationend", event => { if (event.target === curtain) dismiss(); });
+    curtain.addEventListener("keydown", event => {
+      if (event.key === "Escape" || event.key === "Tab") { event.preventDefault(); dismiss(); }
+    });
+    body.appendChild(curtain);
+    curtain.focus({preventScroll:true});
+    if (stayed) playSignal();
   }
 
   function recap() {
@@ -522,6 +588,7 @@ WAITING FOR THE NEXT CALL</p>`, [{ text: "Review this shift", run: recap }, done
       ${state.reportSnapshot ? `<p>${t(state.reportSnapshot.sourceKnown ? "Attached note: automatic reply possible; crew input unconfirmed." : "Attached note: source unknown; no voice captured.")}</p>${state.reportSnapshot.rescueChecked ? `<p>${t("Rescue board checked before sending: crew status unconfirmed.")}</p>` : ""}` : ""}`,
       [done("Back to the room"),
         { text: "Back to the end of the watch", run: reflectionScreen },
+        { text: "Replay this ending", run: () => reflectionScreen(true) },
         { text: "A second look", run: () => reflectionMenu(recap, "Back to your shift record", state.closing) },
         { text: "Replay from the beginning", run: restart },
         { text: "Return to title", run: returnToTitle },

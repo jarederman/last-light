@@ -1,6 +1,6 @@
-import { show } from "../ui/dialog.js?v=playtest-round-24";
-import { t, getLanguage } from "../i18n/index.js?v=playtest-round-24";
-import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=playtest-round-24";
+import { show } from "../ui/dialog.js?v=watch-25";
+import { t, getLanguage } from "../i18n/index.js?v=watch-25";
+import { reflections, makerNote, stationRequests, stationRules, insideNotes } from "../data/reflections.js?v=watch-25";
 
 export function reflectionMenu(back, backText = "Back to the end of the watch", closing = null) {
   const sep = () => getLanguage() === "zh-CN" ? "：" : ": ";

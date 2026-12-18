@@ -34,7 +34,28 @@ function updateAmbience() {
   }
 }
 
+let fadeId;
+function cancelFade() {
+  if (fadeId !== undefined) globalThis.cancelAnimationFrame?.(fadeId);
+  fadeId = undefined;
+  ambience.forEach((clip, i) => { clip.volume = ambientTracks[i][1]; });
+}
+
+export function fadeWatch() {
+  if (!ambience.length || !globalThis.requestAnimationFrame) return;
+  cancelFade();
+  const start = performance.now();
+  function fade(now) {
+    const fraction = Math.min(1, Math.max(0, (now - start) / 3200));
+    ambience.forEach((clip, i) => { clip.volume = ambientTracks[i][1] * (1 - fraction); });
+    if (fraction < 1) fadeId = requestAnimationFrame(fade);
+    else { fadeId = undefined; started = false; updateAmbience(); }
+  }
+  fadeId = requestAnimationFrame(fade);
+}
+
 export function startAmbience() {
+  cancelFade();
   if (!supported()) return;
   started = true;
   if (!ambience.length) ambience = ambientTracks.map(([filename, volume]) => {
@@ -47,6 +68,7 @@ export function startAmbience() {
 }
 
 export function stopAmbience() {
+  cancelFade();
   started = false;
   for (const clip of ambience) clip.pause();
   stopSignal();
